@@ -211,8 +211,7 @@ function updateCaption() {
   $('sourcePic').alt=pair(s,2)+' · '+t('Input','原图');
   $('details').textContent=({
     helicopter:t('Illustrative trial from a paused experiment.','已暂停实验中的开发示例。'),
-    kowloon:t('Development example with a revised lighting request.','开发示例，灯光要求在实验中有调整。'),
-    rain:t('Early experiment on a synthetic street scene.','早期合成街景实验。')
+    kowloon:t('Development example with a revised lighting request.','开发示例，灯光要求在实验中有调整。')
   })[s[0]] || t('Selected development examples with abridged requests.','开发阶段的场景示例，编辑指令已简写。');
   [...$('strip').children].forEach((b,i)=>{
     b.setAttribute('aria-current',String(i===current));
@@ -221,6 +220,7 @@ function updateCaption() {
   });
 }
 function thumbs(){
+  $('sceneTotal').textContent=pad(scenes.length);
   scenes.forEach((s,i)=>{
     const b=document.createElement('button');
     b.className='thumb';

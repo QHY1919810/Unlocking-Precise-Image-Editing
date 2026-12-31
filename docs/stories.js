@@ -1,17 +1,13 @@
 // All pairs are recorded development outputs. The English and Chinese captions condense the requests.
 const scenes = [
+  ["helicopter", 45, "Helicopter flyover", "直升机飞越", "Fly past the EAST / 07 skybridge and bank 20° left. Show the middle tank exploding in the center of the windshield, with a smoke trail from the right.", "飞过 EAST / 07 玻璃连廊后向左倾斜 20°。让中间的坦克在前窗正中央爆炸，尾烟从前窗右侧延伸至命中点。"],
   ["hangar", 40, "Biplane at dusk", "黄昏机库", "At dusk, outline the wings in cool light and reflect warm work lights on the metal. Keep the framing and lettering unchanged.", "把时间改到蓝调黄昏。让棚外余光勾出机翼轮廓，棚内检修灯在金属上投下暖色反光。保持机位和原有文字不变。"],
   ["cockpit", 49, "Banking over the fjord", "飞越峡湾", "Bank 30° right, roll back 20° left and pitch up 5°. Keep the camera fixed to the cockpit. Match the horizon in every window to the instruments.", "先右倾 30°，再向左回滚 20°，同时抬头 5°。相机固定在座舱内，各扇窗外的地平线和姿态仪要反映同一姿态。"],
-  ["helicopter", 45, "Helicopter flyover", "直升机飞越", "Fly past the EAST / 07 skybridge and bank 20° left. Show the middle tank exploding in the center of the windshield, with a smoke trail from the right.", "飞过 EAST / 07 玻璃连廊后向左倾斜 20°。让中间的坦克在前窗正中央爆炸，尾烟从前窗右侧延伸至命中点。"],
   ["wave", 44, "A wave reaches the city", "海啸抵达街口", "Keep the hotel balcony view fixed. Show the surge flowing inland along the main road just as it reaches the seaward crosswalk at the second intersection.", "保持酒店阳台的机位。让海水沿主路连续涌入内陆，定格在水头刚触及第二个路口靠海一侧斑马线的瞬间。"],
   ["kowloon", 42, "Neon in Kowloon", "九龙霓虹", "On a clear, dry night, light every visible sign except the main signs for 金海茶餐廳 and 德安大藥房. Keep both readable in ambient light.", "改为晴朗干燥的夜晚。除「金海茶餐廳」和「德安大藥房」两块门头主招牌外，点亮所有可见招牌。两块熄灯的招牌仍需借环境光读清。"],
   ["park", 45, "Twenty years later", "停业二十年的游乐园", "Show the park after twenty years of closure. Remove visitors, merchandise and queue barriers, weather the rides and grow grass between the paving stones.", "呈现游乐园停业二十年后的样子。移走游客、商品和临时排队设施，给游乐设备添上海风侵蚀的痕迹，让砖缝长出青草。"],
-  ["studio", 44, "Late-night broadcast", "深夜直播间", "Show a nighttime downpour on both live feeds but keep the replay in daylight. Change only the clock beside ON AIR to 23:08:45.", "让两路直播同步显示深夜暴雨，保留回放里的白天。只把 ON AIR 旁的当前时钟改为 23:08:45。"],
   ["station", 48, "Sunlight on the platform", "火车站的斜阳", "Bring low sunlight through the roof from the left. Cast long shadows from the steel arches across the dry platform. Keep clock and display readings unchanged.", "让低角度日光从左侧斜穿站顶，在干燥的站台上投下钢梁长影。保持站钟与屏幕上的读数不变。"],
-  ["chess", 58, "One move, two boards", "一步棋，两块棋盘", "Light table one for a night final. Move the white knight from b1 to c3 on the board and the live display. Leave the other pieces and clocks unchanged.", "改为夜场决赛，集中照亮一号桌。白马从 b1 跳到 c3，同步更新实盘和转播屏。其余棋子和棋钟读数保持不变。"],
-  ["orrery", 52, "A mechanical solar system", "机械天体仪", "Turn Earth 90° counterclockwise as seen from above. Move the other planets and Moon with the gears, keeping the base and camera fixed.", "从上方看，让地球绕太阳逆时针转过 90°。其他行星和月球按齿轮关系联动，底座和相机保持不动。"],
-  ["concert", 44, "After the rain", "雨后的音乐厅", "Set the scene at night after rain. Reflect streetlights on the wet plaza and music stands faintly in the windows. Keep the stage dry.", "改为雨停后的夜晚。窗外湿广场映出路灯，玻璃上微微映出室内谱架，舞台地板保持干燥。"],
-  ["rain", 49, "Rain on Rongan Street", "雨夜榕安街", "Show the street at night just after heavy rain. Let open shops cast reflections in puddles. Preserve vehicle positions, sign lettering and prices.", "改为大雨刚停的夜晚，路面积水映出仍在营业的店铺灯光。保留车辆位置、招牌文字和价格。"]
+  ["chess", 58, "One move, two boards", "一步棋，两块棋盘", "Light table one for a night final. Move the white knight from b1 to c3 on the board and the live display. Leave the other pieces and clocks unchanged.", "改为夜场决赛，集中照亮一号桌。白马从 b1 跳到 c3，同步更新实盘和转播屏。其余棋子和棋钟读数保持不变。"]
 ];
 const trials = [
   ['001','camera-1','Lock the viewpoint','固定机位',
@@ -34,7 +30,7 @@ const citation = `@unpublished{qiu_precise_image_editing,
 }`;
 const about = [
   ['Each scene pairs a synthetic input with an image saved during development. Captions summarize each editing request. Some requests evolved during development, and some trials used human feedback.', '每组场景展示一张自制的合成输入图和一张开发过程中保存的编辑图。图下文字概述每组实验的编辑指令。部分任务在开发中更新过要求，并参考了人工反馈。'],
-  ['The helicopter view is an illustrative trial from a paused run. Rongan Street is an early prototype. For Kowloon, the request to keep two signs dark came later.', '直升机选自一次已暂停实验中的演示轮，榕安街是早期原型。九龙街景要求两块主招牌保持熄灭的指令在后续加入。'],
+  ['The helicopter view is an illustrative trial from a paused run. For Kowloon, the request to keep two signs dark came later.', '直升机选自一次已暂停实验中的演示轮。九龙街景要求两块主招牌保持熄灭的指令在后续加入。'],
   ['The animation fades between two saved images. Select the expand icon to see the uncropped frame. Some fine text and geometry remain imperfect. These scenes are outside the benchmark scores.', '动画在两张保存的图片间淡入淡出。点击右上角可查看完整构图。部分细小文字和几何细节仍有误差。这些场景不计入基准分数。']
 ];
 

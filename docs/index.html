@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unlocking Precise Image Editing in Diffusion Models · Haoyu Qiu</title>
-  <meta name="description" content="Haoyu Qiu, Zhejiang University. Explore 19 scenes, follow a Chain of Experiments and inspect edits from C3-Edit, VeriEdit-Bench and PaintBench.">
+  <meta name="description" content="Haoyu Qiu, Zhejiang University. Explore 15 scenes, follow a Chain of Experiments and inspect edits from C3-Edit, VeriEdit-Bench and PaintBench.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/hangar-ours.png" as="image">
+  <link rel="preload" href="assets/helicopter-ours.png" as="image">
   <link rel="stylesheet" href="style.css">
   <script src="stories.js" defer></script>
   <script src="main.js" defer></script>
@@ -52,20 +52,20 @@
  <section class="wrap gallery" id="gallery" aria-label="Image gallery">
    <div class="stage" id="stage" tabindex="0" role="group" aria-label="Gallery. Arrow keys change scene. Space pauses playback.">
     <div class="bench-tools scene-tools">
-     <h2 id="sceneName" aria-live="polite">Biplane at dusk</h2>
+     <h2 id="sceneName" aria-live="polite">Helicopter flyover</h2>
      <div class="switch"><button id="sourceBtn" aria-pressed="false" data-zh="原图">Input</button><button id="resultBtn" aria-pressed="true" data-zh="编辑结果">Edited</button></div>
      <button id="play" class="round" aria-label="Pause animation"><svg><use href="#i-pause"/></svg></button>
      <button id="expand" class="round" aria-label="View full frame"><svg><use href="#i-expand"/></svg></button>
-     <span class="position"><b id="index">01</b><span>/</span>12</span>
+     <span class="position"><b id="index">01</b><span>/</span><span id="sceneTotal">08</span></span>
      <button id="prev" class="round" aria-label="Previous scene"><svg><use href="#i-left"/></svg></button>
      <button id="next" class="round" aria-label="Next scene"><svg><use href="#i-right"/></svg></button>
     </div>
-    <div id="pictures" class="pictures"><img id="resultPic" class="shown" src="assets/hangar-ours.png" alt="A yellow biplane in a hangar at dusk" fetchpriority="high"><img id="sourcePic" src="assets/hangar-input.png" alt="" aria-hidden="true"></div>
+    <div id="pictures" class="pictures"><img id="resultPic" class="shown" src="assets/helicopter-ours.png" alt="View through a helicopter windshield as the middle tank explodes at an intersection" fetchpriority="high"><img id="sourcePic" src="assets/helicopter-input.png" alt="" aria-hidden="true"></div>
    </div>
    <div class="bench-instruction scene-instructions" aria-live="polite" aria-atomic="true">
     <h3 data-zh="编辑指令">Editing instruction</h3>
     <strong class="enhancement" data-zh="画质增强">Image enhancement</strong>
-    <p id="request">At dusk, outline the wings in cool light and reflect warm work lights on the metal. Keep the framing and lettering unchanged.</p>
+    <p id="request">Fly past the EAST / 07 skybridge and bank 20° left. Show the middle tank exploding in the center of the windshield, with a smoke trail from the right.</p>
    </div>
    <div class="strip" id="strip" aria-label="Choose a scene"></div>
    <div class="gallery-notes"><span id="details"></span><div class="more"><a href="#archive" data-zh="早期实验">Earlier studies</a><button id="notesBtn" data-zh="关于这些场景">About these scenes</button></div></div>

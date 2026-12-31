@@ -25,7 +25,7 @@ See [setup and replay](inference/README.md) for GPU and model requirements, the 
 
 ## Project page
 
-Browse 19 development scenes, four recorded cockpit trials, two geometric measurements and four examples each from [C3-Edit](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#c3-edit), [VeriEdit-Bench](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#veriedit-bench) and [PaintBench](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#paintbench). To view the bilingual page offline, download the repository and open [docs/index.html](docs/index.html). The download link under the measurements gives the experimental snapshot of 31 December 2026 (UTC+8).
+Browse 15 development scenes, four recorded cockpit trials, two geometric measurements and four examples each from [C3-Edit](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#c3-edit), [VeriEdit-Bench](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#veriedit-bench) and [PaintBench](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#paintbench). To view the bilingual page offline, download the repository and open [docs/index.html](docs/index.html). The download link under the measurements gives the experimental snapshot of 31 December 2026 (UTC+8).
 
 Each benchmark example alternates between its input and selected edit, with the instruction below the image. Select either frame to hold it, or use the play button to resume. The page respects the browser’s reduced motion setting.
 
