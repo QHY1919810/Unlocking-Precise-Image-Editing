@@ -2,7 +2,7 @@
 
 **Haoyu Qiu · Zhejiang University**
 
-[**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [Inference and experiments](inference/) · [Program index](inference/CASES.md) · [Analysis files](docs/files/analysis.zip?raw=1)
+[**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [**Hugging Face Space**](https://huggingface.co/spaces/QHY111/Unlocking-Precise-Image-Editing) · [Inference and experiments](inference/) · [Program index](inference/CASES.md) · [Analysis files](docs/files/analysis.zip?raw=1)
 
 **Frozen base model · Qwen-Image-Edit-2511**
 
