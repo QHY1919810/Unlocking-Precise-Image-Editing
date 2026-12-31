@@ -1,0 +1,6 @@
+{
+  "prompt": "Give the photograph a rich twilight-purple evening atmosphere. Replace the original speakers high at top left with antique brass gramophone horns. All red market umbrellas are tightly furled upright behind the shoppers. Make only the right cathedral spire a solid transparent crystal-glass obelisk. The front table has a vibrant magenta textured cloth. Among the oranges are three large glowing amethyst crystals in total, each a single tall violet prism. Print \"FRESH POTIONS\" in white Gothic blackletter on the blank green sign near the scale.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

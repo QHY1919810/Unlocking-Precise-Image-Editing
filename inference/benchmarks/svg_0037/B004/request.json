@@ -1,0 +1,6 @@
+{
+  "prompt": "Only recolor the very darkest outer border bands of both butterfly wings, upper and lower, from navy #002244 to flat coral red #E74C3C. The inset medium blue bands stay blue, the large bright cyan inner areas stay cyan. Preserve the near-black antennae, head, thorax and body, golden yellow square, white side margins and every contour. Exact same flat vector logo.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

@@ -1,0 +1,6 @@
+{
+  "prompt": "Transform the entire photo into moody deep purple twilight with violet evening light. Keep the red market umbrellas tightly folded shut behind the people. Replace the high lamppost speakers with two small antique brass gramophone horns mounted directly on the pole. Make the right cathedral spire one solid block of clear refracting glass. Dye all blue cloth on the fruit table vivid magenta. Exactly three separate large glowing amethyst crystals, single hexagonal purple quartz points among the oranges on the front table. Add \"FRESH POTIONS\" in Gothic white lettering to the blank green card immediately to the right of the scale.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

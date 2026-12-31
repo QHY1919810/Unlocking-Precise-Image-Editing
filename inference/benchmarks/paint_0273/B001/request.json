@@ -1,0 +1,6 @@
+{
+  "prompt": "Scale the yellow triangle horizontally so its bounding box width is 47% of its current width, keeping its bounding box center fixed.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

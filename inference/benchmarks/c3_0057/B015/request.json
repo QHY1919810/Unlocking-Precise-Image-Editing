@@ -1,0 +1,6 @@
+{
+  "prompt": "Make the large tree on the left completely leafless. Replace the small Italian flag at the left corner of the blue building with a tattered black pirate flag with white skull and crossbones waving right from that same pole. Change the facade of the bright blue building in the middle left to match the exact terracotta color of the large plant pots in the foreground. Change all white patio umbrellas including the closed parasols to be made of transparent multicolored stained glass. Add a row of THREE sleeping orange tabby cats beside the black menu board: one curled up on the left, one in the middle, and one on the right, all three with their eyes closed, three separate heads and three striped tails. Change the text on the black menu board to read 'FREE PIZZA' written in glowing neon pink letters.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

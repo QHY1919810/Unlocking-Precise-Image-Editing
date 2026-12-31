@@ -1,0 +1,6 @@
+{
+  "prompt": "Replace both loudspeakers at the very top left with vintage brass gramophone horns, keep the red market umbrellas tightly folded shut. Change the overall tone of the image to a moody twilight purple. Change the right cathedral spire into solid glass. Change the blue cloth on the front table to vibrant magenta, add three large glowing amethyst crystals among the oranges on the front table, and add the text 'FRESH POTIONS' in gothic white font to the blank green sign on the front table.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

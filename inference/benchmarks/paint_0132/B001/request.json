@@ -1,0 +1,6 @@
+{
+  "prompt": "Draw a filled yellow (#FFFF00) circle centered at (91.52%, 41.29%) with its edge passing through (5.91%, 54.49%). Place it underneath any existing shapes. Clip any parts that may extend beyond the image boundary.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

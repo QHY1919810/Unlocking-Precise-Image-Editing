@@ -1,0 +1,6 @@
+{
+  "pixels_off": true,
+  "prompt": "Apply the legend at the left of the image. Recolor shapes whose color points to a new color, and remove shapes whose color points to an X. Keep the legend in place.",
+  "negative_prompt": "",
+  "cfg_scale": 4
+}

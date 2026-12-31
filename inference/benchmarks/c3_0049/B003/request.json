@@ -1,0 +1,6 @@
+{
+  "prompt": "Change this photo to moody violet purple twilight. The red market parasols behind the shoppers are tightly folded closed around their own poles. Replace the upper left loudspeakers with two vintage brass gramophone horns. Make the right cathedral spire solid clear glass. Change the blue front tablecloth to vibrant magenta. Add exactly three large glowing amethyst crystals amid the oranges. On the original little green square card immediately right of the weighing scale write \"FRESH POTIONS\" in ornate Gothic white font. Retain all people, stalls, signs and buildings.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

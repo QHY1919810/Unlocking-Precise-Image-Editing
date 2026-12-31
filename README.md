@@ -2,15 +2,30 @@
 
 **Haoyu Qiu · Zhejiang University**
 
-[**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [Gallery](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#gallery) · [Analysis files](docs/files/analysis.zip?raw=1)
+[**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [Inference and experiments](inference/) · [Program index](inference/CASES.md) · [Analysis files](docs/files/analysis.zip?raw=1)
 
 Can an editor move an object by the requested distance and still preserve its color and the background behind it? We study this question with a **Chain of Experiments (CoE)**. A coding agent tests and revises the denoising program for one editing request at a time. The weights of Qwen-Image-Edit-2511 stay frozen.
 
 [Results](#paired-results) · [Run the analysis](#run-the-analysis) · [Data dictionary](analysis/README.md) · [Method history](analysis/method_history.md)
 
+## Inference code
+
+The [code release](inference/) contains **64 recorded programs for 26 editing requests**, including intermediate revisions. Each program implements the denoising loop for its own request. The [local experiment driver](inference/study.py) supports a cycle of generation, itemized review, revision and selection. The reviewer supplies the visual judgments and a person or coding agent writes the next program.
+
+Start with the [biplane](inference/scenes/hangar/AK101/program.py), the [four cockpit trials](inference/scenes/cockpit/), the [chess move](inference/scenes/chess/AL103/program.py) or the [mechanical solar system](inference/scenes/orrery/AP102/program.py). For C³-Edit item 1187, inspect [all 34 image-producing trials](inference/benchmarks/c3_0049/) and the [20 checks per image](inference/benchmarks/c3_0049/reviews.csv).
+
+Run these checks from the repository root with Python 3.10+ and no model weights.
+
+```sh
+python inference/run.py check
+python inference/trace.py --compare B017 B018
+```
+
+See [setup and replay](inference/README.md) for GPU and model requirements, the public runtime adapter and the scope of the release.
+
 ## Project page
 
-Browse 19 development scenes, four recorded cockpit trials, two geometric measurements and four examples each from [C3-Edit](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#c3-edit), [VeriEdit-Bench](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#veriedit-bench) and [PaintBench](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#paintbench). To view the bilingual page offline, download the repository and open [docs/index.html](docs/index.html). The Analysis link downloads the experimental snapshot of 31 December 2026 (UTC+8).
+Browse 19 development scenes, four recorded cockpit trials, two geometric measurements and four examples each from [C3-Edit](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#c3-edit), [VeriEdit-Bench](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#veriedit-bench) and [PaintBench](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#paintbench). To view the bilingual page offline, download the repository and open [docs/index.html](docs/index.html). The download link under the measurements gives the experimental snapshot of 31 December 2026 (UTC+8).
 
 Each benchmark example alternates between its input and selected edit, with the instruction below the image. Select either frame to hold it, or use the play button to resume. The page respects the browser’s reduced motion setting.
 
@@ -62,7 +77,7 @@ The verifier checks the file digests in `SHA256SUMS`, recomputes the headline fi
 
 ## Scope and attribution
 
-The [analysis directory](analysis/) contains the manuscript's 26 ancillary files. They support recalculation from stored measurements. Running the editing agent or regenerating images would require the underlying inference service, model, programs and original inputs. The optional [pixel measurement functions](analysis/pixel_metrics.py) require NumPy, aligned images and the PaintBench color conversion function.
+The [analysis directory](analysis/) contains the manuscript's 26 ancillary files for recalculation from stored measurements. The separate inference release covers selected cases. Generating images requires compatible GPUs, the specified model weights and the original input. The optional [pixel measurement functions](analysis/pixel_metrics.py) require NumPy, aligned images and the PaintBench color conversion function.
 
 See the [source and measurement notes](analysis/README.md) for benchmark versions and evaluation details. The analysis snapshot excludes benchmark images. The project page separately includes 12 benchmark inputs, their original instructions, the selected outputs and two additional PaintBench pairs, with source information in the page footer. Private correspondence and model weights are excluded. The [method history](analysis/method_history.md) describes the author's research decisions, the role of coding assistants and how the protocol evolved.
 

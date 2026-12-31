@@ -1,0 +1,6 @@
+{
+  "prompt": "Edit this exact photograph. Replace the oval red taillight on the right rear fender with a compact round sci-fi ion thruster mounted flush into the same socket. A machined metal jet nozzle with radial fins, a dark recessed cavity and glowing neon blue concentric energy rings INSIDE the nozzle. Bright blue light shines out from the center, softly illuminating the nearby fender. Replace the pavement with natural pale silver-gray granite cobblestones matching the off-white truck, slightly rounded individual stones with narrow gray joints, in perspective with the existing shadows. Repaint all lime-green body panels of the Volkswagen Beetle matte metallic violet purple. Keep the original continuous black rubber strip and black end cap on the rear bumper, change the metal above and below the strip to reflective polished gold. The white rear license plate reads only \"RETRO-99\" in large black letters on one line, blank underneath. On the center of the large rear windshield are three crisp, vertical straight metallic silver racing stripes with even spacing, running from the top glass edge to the bottom glass edge. Retain unmarked side windows, original body contours, chrome details, wheels, exhausts and the background truck unchanged. Preserve photographic realism and framing.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

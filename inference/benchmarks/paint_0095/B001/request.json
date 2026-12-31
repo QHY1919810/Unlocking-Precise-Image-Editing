@@ -1,0 +1,6 @@
+{
+  "prompt": "Fill in the missing shape in this 3×6 pattern.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

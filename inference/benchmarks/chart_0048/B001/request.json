@@ -1,0 +1,7 @@
+{
+  "prompt": "Recolor exactly the 4 data series currently drawn in #1f77b4, #ff7f0e, #2ca02c, and #d62728, changing #1f77b4 to #2c3e50, #ff7f0e to #5d6d7e, #2ca02c to #7f8c8d, and #d62728 to #95a5a6. Keep everything else exactly the same.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true,
+  "iterations": 80
+}

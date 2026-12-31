@@ -1,0 +1,6 @@
+{
+  "prompt": "A photorealistic market at moody purple twilight. All red market umbrellas are tightly closed, each a slim vertical red fabric bundle cinched to its pole, left and background. Two vintage flower-shaped brass gramophone horns mounted on the lamppost instead of loudspeakers. Turn only the right cathedral spire into solid transparent glass. The front tablecloth is vibrant magenta linen. Add three large luminous faceted amethyst crystals nestled among the oranges. On the existing green sign in front write \"FRESH POTIONS\" in white elaborate Gothic blackletter. Preserve people and details in luminous dusk light.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

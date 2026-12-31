@@ -1,0 +1,6 @@
+{
+  "prompt": "Translate the yellow heart right by 15.23% of the image width. Place the transformed shape on top of any possible overlapping shapes. Clip any parts that may extend beyond the image boundary.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

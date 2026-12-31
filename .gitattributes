@@ -3,3 +3,4 @@
 *.zip binary
 *.woff2 binary
 RESEARCH-COMMITMENT*.txt -text
+inference/**/program.py -text

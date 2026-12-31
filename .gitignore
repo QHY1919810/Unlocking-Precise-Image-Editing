@@ -4,6 +4,10 @@ __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
+/runs/
+/.backend/
+/.wheel/
+/weights/
 
 # Local settings, credentials, and private research material
 .env

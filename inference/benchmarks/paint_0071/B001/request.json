@@ -1,0 +1,6 @@
+{
+  "prompt": "Rotate the red shape by 246° clockwise about its highest point. Place the transformed shape underneath any possible overlapping shapes. Clip any parts that may extend beyond the image boundary.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

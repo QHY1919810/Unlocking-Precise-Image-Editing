@@ -1,0 +1,6 @@
+{
+  "prompt": "In the main heading (\"STUDIO CHROMA_ _\"), change the text \"STUDIO\" to \"NEW IN\". Keep everything else exactly the same.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

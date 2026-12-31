@@ -1,0 +1,6 @@
+{
+  "prompt": "Add an inset 6px #27AE60 frame around exactly these 2 white cards on the slide: the middle card positioned at left=557,top=240 and the right card positioned at left=1037,top=240, drawing the 6px #27AE60 border inset within each card's edges. Keep everything else exactly the same.",
+  "negative_prompt": "",
+  "cfg_scale": 4,
+  "pixels_off": true
+}

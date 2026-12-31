@@ -1,0 +1,6 @@
+{
+  "pixels_off": true,
+  "prompt": "Recolor only these elements: change the Mobile data line and its markers, the corresponding legend symbols from #0000ff to #e74c3c; change the Desktop data line and its markers, the corresponding legend symbols from #008000 to #8e44ad; change the API data line and its markers, the corresponding legend symbols from #ff0000 to #16a085; change the axis tick marks from #808080 to #f39c12. Keep all other colors, data, text, positions, and line widths unchanged.",
+  "negative_prompt": "",
+  "cfg_scale": 4
+}

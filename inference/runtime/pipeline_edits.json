@@ -1,0 +1,62 @@
+[
+  [
+    2,
+    3,
+    "from typing import Union, Optional, Callable, Any\n"
+  ],
+  [
+    143,
+    143,
+    "        # Direct injected initial noise\n        injected_noise: Optional[torch.Tensor] = None,\n        # Optional callback to warp/blend intermediate latents during denoising.\n        # Signature: fn(progress_id: int, timestep: torch.Tensor, latents: torch.Tensor, inputs_shared: dict) -> torch.Tensor\n        latent_warp_callback: Optional[Callable[..., torch.Tensor]] = None,\n        # Optional callback to transport block-level hidden states during denoising.\n        # Signature: fn(progress_id: int, block_id: int, image_tokens: torch.Tensor, height: int, width: int, inputs_shared: dict) -> torch.Tensor\n        hidden_transport_callback: Optional[Callable[..., torch.Tensor]] = None,\n        # Return post-step latent trajectory for the caller.\n        return_step_latents: bool = False,\n"
+  ],
+  [
+    160,
+    160,
+    "            \"injected_noise\": injected_noise,\n"
+  ],
+  [
+    169,
+    169,
+    "            \"hidden_transport_callback\": hidden_transport_callback,\n"
+  ],
+  [
+    176,
+    176,
+    "        step_latents = []\n"
+  ],
+  [
+    184,
+    184,
+    "            if latent_warp_callback is not None:\n                warped_latents = latent_warp_callback(progress_id, timestep, inputs_shared[\"latents\"], inputs_shared)\n                if warped_latents is not None:\n                    inputs_shared[\"latents\"] = warped_latents\n            if return_step_latents:\n                step_latents.append(inputs_shared[\"latents\"].detach().clone())\n"
+  ],
+  [
+    194,
+    194,
+    "        if return_step_latents:\n            return image, step_latents\n"
+  ],
+  [
+    242,
+    243,
+    "            input_params=(\"height\", \"width\", \"seed\", \"rand_device\", \"layer_num\", \"injected_noise\"),\n"
+  ],
+  [
+    246,
+    249,
+    "    def process(self, pipe: QwenImagePipeline, height, width, seed, rand_device, layer_num, injected_noise=None):\n        expected_shape = (1, 16, height // 8, width // 8) if layer_num is None else (layer_num + 1, 16, height // 8, width // 8)\n        if injected_noise is not None:\n            if tuple(injected_noise.shape) != tuple(expected_shape):\n                raise ValueError(f\"injected_noise shape mismatch: got {tuple(injected_noise.shape)}, expected {tuple(expected_shape)}\")\n            noise = injected_noise.to(device=pipe.device, dtype=pipe.torch_dtype)\n"
+  ],
+  [
+    250,
+    251,
+    "            noise = pipe.generate_noise(expected_shape, seed=seed, rand_device=rand_device, rand_torch_dtype=pipe.torch_dtype)\n"
+  ],
+  [
+    723,
+    723,
+    "    hidden_transport_callback=None,\n"
+  ],
+  [
+    806,
+    806,
+    "\n        if hidden_transport_callback is not None:\n            image_slice = image[:, :image_seq_len].clone()\n            transported = hidden_transport_callback(\n                progress_id=progress_id,\n                block_id=block_id,\n                image_tokens=image_slice,\n                height=height,\n                width=width,\n                inputs_shared=kwargs,\n            )\n            if transported is not None:\n                image[:, :image_seq_len] = transported\n"
+  ]
+]
