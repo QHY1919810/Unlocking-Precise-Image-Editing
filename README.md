@@ -241,4 +241,16 @@ The [analysis directory](analysis/) contains the manuscript's 26 ancillary files
 
 See the [source and measurement notes](analysis/README.md) for benchmark versions and evaluation details. The analysis snapshot excludes benchmark images. The project page separately includes 12 benchmark inputs, their original instructions, the selected outputs and two additional PaintBench pairs, with source information in the page footer. Private correspondence and model weights are excluded. The [method history](analysis/method_history.md) describes the author's research decisions, the role of coding assistants and how the protocol evolved.
 
-When referring to this work, cite Haoyu Qiu, *Unlocking Precise Image Editing in Diffusion Models*, Zhejiang University. The [citation metadata](CITATION.cff) identifies the analysis companion.
+## License
+
+The original source code in this repository is available under the [MIT License](LICENSE). You may use, modify and distribute it, including for commercial purposes. Include the copyright and permission notices in all copies or substantial portions of the software.
+
+The MIT License here covers only the project's original code. Third-party code, model weights, benchmark datasets, images and other materials remain subject to their respective terms. See the [inference documentation](inference/README.md) and [benchmark sources](analysis/README.md) for details.
+
+## Citation
+
+If you use this work in your research, please cite the project.
+
+> Haoyu Qiu. *Unlocking Precise Image Editing in Diffusion Models*. Zhejiang University, 2027.
+
+[Citation metadata for the analysis companion](CITATION.cff)
