@@ -16,7 +16,7 @@ Can an editor move an object by the requested distance and still preserve its co
 
 ## Benchmark results
 
-<!-- verified-scores-v1 {"c3":{"h":37,"n":66,"passed":42,"time":"2027-01-01 06:32","v":["91.83","62.35","3.74","92.02","72.97","3.86","91.63","51.72","3.62","91.85","63.64","3.76"],"x":29},"pb":{"b":"5.91","d":"41.23","diag":17,"edit":"84.19","keep":"91.68","n":361,"pilot":20,"s":"47.14","time":"2027-01-01 06:46"},"ve":{"b":"18.63","d":"61.23","l":2,"n":201,"pilot":8,"s":"79.86","t":9,"time":"2027-01-01 06:28","w":190}} -->
+<!-- verified-scores-v1 {"c3":{"h":37,"n":66,"passed":42,"time":"2027-01-01 06:32","v":["91.83","62.35","3.74","92.02","72.97","3.86","91.63","51.72","3.62","91.85","63.64","3.76"],"x":29},"pb":{"b":"5.93","d":"41.14","diag":17,"edit":"84.18","keep":"91.67","n":362,"pilot":20,"s":"47.07","time":"2027-01-01 06:50"},"ve":{"b":"18.63","d":"61.23","l":2,"n":201,"pilot":8,"s":"79.86","t":9,"time":"2027-01-01 06:28","w":190}} -->
 **Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
@@ -66,23 +66,23 @@ H is the harmonic mean of edit fidelity, preservation, localization and magnitud
 
 #### PaintBench
 
-2027-01-01 06:46 UTC+8 · 361 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 17 diagnostic cases from mIoU. The published main track covers 1,920 requests.
+2027-01-01 06:50 UTC+8 · 362 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 17 diagnostic cases from mIoU. The published main track covers 1,920 requests.
 
 | Model | Cases | mIoU |
 | --- | ---: | ---: |
-| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **361** | **47.14%** |
+| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **362** | **47.07%** |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 1,920 | 17.10% |
 | GPT-Image-2 | 1,920 | 16.30% |
 | Nano Banana 1<br>Gemini 2.5 Flash Image | 1,920 | 11.10% |
 | Qwen-Image-Edit-2511 | 1,920 | 6.70% |
-| Native Qwen-Image-Edit-2511 | 361 | 5.91% |
+| Native Qwen-Image-Edit-2511 | 362 | 5.93% |
 | BAGEL | 1,920 | 5.00% |
 | FLUX.2-dev | 1,920 | 4.60% |
 | FLUX.1-Kontext-dev | 1,920 | 3.90% |
 | LongCat-Image-Edit | 1,920 | 3.60% |
 | FLUX.2-klein-9B | 1,920 | 3.50% |
 
-The change in mIoU versus native Qwen-Image-Edit-2511 was +41.23 percentage points. The selected edits reached 84.19% editing accuracy and 91.68% preservation accuracy.
+The change in mIoU versus native Qwen-Image-Edit-2511 was +41.14 percentage points. The selected edits reached 84.18% editing accuracy and 91.67% preservation accuracy.
 
 [Paper sample · 31 Dec 2026](analysis/paintbench.csv) · [Benchmark paper](https://arxiv.org/pdf/2606.00188v1#page=9) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
 
