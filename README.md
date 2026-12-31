@@ -16,7 +16,7 @@ Can an editor move an object by the requested distance and still preserve its co
 
 ## Benchmark results
 
-<!-- verified-scores-v1 {"c3":{"h":37,"n":66,"passed":42,"time":"2027-01-01 06:32","v":["91.83","62.35","3.74","92.02","72.97","3.86","91.63","51.72","3.62","91.85","63.64","3.76"],"x":29},"pb":{"b":"5.96","d":"41.20","diag":17,"edit":"84.20","keep":"91.68","n":364,"pilot":20,"s":"47.15","time":"2027-01-01 07:12"},"ve":{"b":"18.61","d":"61.29","l":2,"n":202,"pilot":8,"s":"79.90","t":9,"time":"2027-01-01 07:00","w":191}} -->
+<!-- verified-scores-v1 {"c3":{"h":37,"n":66,"passed":42,"time":"2027-01-01 06:32","v":["91.83","62.35","3.74","92.02","72.97","3.86","91.63","51.72","3.62","91.85","63.64","3.76"],"x":29},"pb":{"b":"5.96","d":"41.20","diag":17,"edit":"84.20","keep":"91.68","n":364,"pilot":20,"s":"47.15","time":"2027-01-01 07:12"},"ve":{"b":"18.60","d":"61.09","l":2,"n":203,"pilot":8,"s":"79.69","t":9,"time":"2027-01-01 07:16","w":192}} -->
 **Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
@@ -25,19 +25,19 @@ We compare our selected edits with native Qwen on the same requests in VeriEdit-
 
 #### VeriEdit-Bench
 
-2027-01-01 07:00 UTC+8 · 202 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
+2027-01-01 07:16 UTC+8 · 203 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
 
 | Model | Cases | Cell-mean H |
 | --- | ---: | ---: |
-| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **202** | **79.90** |
+| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **203** | **79.69** |
 | GPT-Image-2 | 1,740 | 47.13 |
 | FireRed-Edit | 1,740 | 21.85 |
 | Qwen-Image-Edit-2511 | 1,740 | 20.47 |
-| Native Qwen-Image-Edit-2511 | 202 | 18.61 |
+| Native Qwen-Image-Edit-2511 | 203 | 18.60 |
 | Qwen-Image-Edit | 1,740 | 16.26 |
 | FLUX.2-dev | 1,740 | 13.11 |
 
-Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.29 points. Our edits won 191 times, tied 9 times and lost 2 times.
+Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.09 points. Our edits won 192 times, tied 9 times and lost 2 times.
 
 [Paper sample · 31 Dec 2026](analysis/veriedit.csv) · [Benchmark paper](https://arxiv.org/pdf/2610.04381v1#page=14)
 
