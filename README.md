@@ -6,7 +6,124 @@
 
 Can an editor move an object by the requested distance and still preserve its color and the background behind it? We study this question with a **Chain of Experiments (CoE)**. A coding agent tests and revises the denoising program for one editing request at a time. The weights of Qwen-Image-Edit-2511 stay frozen.
 
-[Results](#paired-results) · [Run the analysis](#run-the-analysis) · [Data dictionary](analysis/README.md) · [Method history](analysis/method_history.md)
+[Benchmark results](#benchmark-results) · [Published baselines](#published-baselines) · [Paired results](#paired-results) · [Run the analysis](#run-the-analysis) · [Data dictionary](analysis/README.md) · [Method history](analysis/method_history.md)
+
+**[Subpixel positioning in a PaintBench edit](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#geometry)** · The requested shift was 146.208 px. The program rounded it to 146 px and the heart’s [centroid](analysis/geometry.csv) moved 146.000 px, an absolute error of **0.208 px**. Position is only one part of the edit. [Boundary F1](analysis/pixels.csv) was 15.15% at a one-pixel tolerance and a CIE76 threshold of 5.
+
+## Benchmark results
+
+**Evaluation in progress · Scores through 31 December 2026 (UTC+8).** We track evaluation progress in real time and will update these results as each new batch is verified.
+
+### Our evaluated subsets
+
+| Method | VeriEdit-Bench<br>H · n=177 | PaintBench<br>mIoU · n=293 | C³-Edit<br>ISR · n=54 | C³-Edit<br>SIA · n=54 |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen-Image-Edit-2511 | 19.31 | 5.60% | — | — |
+| Denoising as Autoresearch | 80.26 | 46.58% | 92.88% | 66.67% |
+
+We scored 177 VeriEdit-Bench and 293 PaintBench cases after excluding pilots. On C³-Edit, only the selected edits received scores across 30 Hard and 24 Extreme cases. The [paired comparison](#paired-results) uses the first native edit and the selected edit on the same requests. The agent can spend additional computation.
+
+**How we chose the subsets.** The full benchmarks were too large to finish in the time available. We asked an AI agent to schedule cases so that early batches would reflect a range of difficulties across each dataset. We used task coverage and visual conditions as proxies for difficulty. We have not established that the subsets match the full difficulty distributions.
+
+- **VeriEdit-Bench** · Each early batch scheduled one case per asset type and operation combination. The 177 scored cases span 100 source assets and all 22 groups, with 7–9 cases per group.
+- **PaintBench** · Each batch rotated through the 20 tasks with staggered starting points. The 293 cases cover all eight visual conditions and 14–15 cases per task, spanning 40 of 160 task and condition combinations.
+- **C³-Edit** · We prioritized Hard and Extreme. The pilot sampled across scene types, operation counts and constraint counts. Later batches interleaved the two levels in proportion to their remaining sizes. The 54 scored edits include 22 pilot cases.
+
+### Published baselines
+
+The benchmark papers report results on 1,740 VeriEdit-Bench, 1,920 PaintBench and 1,300 C³-Edit cases. Differences in coverage and compute budgets preclude ranking our subsets against these results.
+
+| Model | VeriEdit-Bench<br>H · n=1,740 | PaintBench<br>mIoU · n=1,920 | C³-Edit<br>ISR · n=1,300 | C³-Edit<br>SIA · n=1,300 |
+| --- | ---: | ---: | ---: | ---: |
+| GPT Image 2 | 47.13 | 16.3% | 89.35% | 61.61% |
+| Nano Banana 2<br>Gemini 3.1 Flash Image | — | 17.1% | 84.34% | 46.85% |
+| Nano Banana Pro<br>Gemini 3 Pro Image | — | — | 84.26% | 47.51% |
+| Nano Banana 1<br>Gemini 2.5 Flash Image | — | 11.1% | — | — |
+| GPT Image 1.5 | — | — | 81.67% | 45.03% |
+| Qwen-Image-Edit-2511 | 20.47 | 6.7% | 66.96% | 20.00% |
+
+H averages 22 groups. mIoU averages 20 tasks. ISR averages the fraction of instructions met per case. SIA is the fraction of cases that pass every check. A dash means no score was reported. The [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation) identify the corresponding Nano Banana models.
+
+[VeriEdit-Bench, Table 3](https://arxiv.org/pdf/2610.04381v1#page=14) · [PaintBench, Table 1](https://arxiv.org/pdf/2606.00188v1#page=9) · [C³-Edit, Table 2](https://arxiv.org/html/2612.16893v1#S5.T2) · [C³-Edit, Table 3](https://arxiv.org/html/2612.16893v1#S5.T3)
+
+<details>
+<summary>VeriEdit-Bench · 11 systems · 1,740 cases</summary>
+
+H is the harmonic mean of edit fidelity, preservation, localization and magnitude. The main score weights all 22 groups equally.
+
+| Model | Cell-mean H | Case-mean H |
+| --- | ---: | ---: |
+| GPT-Image-2 | 47.13 | 44.90 |
+| FireRed-Edit | 21.85 | 17.76 |
+| Qwen-Image-Edit-2511 | 20.47 | 16.29 |
+| Qwen-Image-Edit | 16.26 | 11.49 |
+| FLUX.2-dev | 13.11 | 11.34 |
+| BAGEL | 10.81 | 9.09 |
+| Step1X-Edit | 9.78 | 7.31 |
+| FLUX.1-Kontext | 8.78 | 5.73 |
+| FLUX.2-klein | 8.42 | 7.02 |
+| OmniGen2 | 7.32 | 6.12 |
+| InstructPix2Pix | 3.83 | 3.66 |
+
+[Table 3](https://arxiv.org/pdf/2610.04381v1#page=14) · [Scores as CSV](analysis/published-ve.csv)
+
+</details>
+
+<details>
+<summary>PaintBench · 11 systems · 1,920 cases</summary>
+
+All scores are percentages. The main track weights 20 tasks equally and excludes 96 preservation diagnostics.
+
+| Model | mIoU (%) | Geometry | Structure | Color | Symbolic |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nano-Banana-2 | 17.1 | 6.1 | 22.7 | 17.2 | 22.6 |
+| GPT-Image-2 | 16.3 | 11.1 | 24.5 | 13.8 | 15.9 |
+| Nano-Banana-1 | 11.1 | 6.2 | 14.0 | 6.4 | 18.0 |
+| Qwen-Image-Edit-2511 | 6.7 | 3.4 | 10.3 | 5.4 | 7.7 |
+| BAGEL | 5.0 | 2.4 | 10.0 | 2.6 | 5.1 |
+| FLUX.2-dev | 4.6 | 3.3 | 8.2 | 2.7 | 4.1 |
+| FLUX.1-Kontext-dev | 3.9 | 2.4 | 7.9 | 1.6 | 3.6 |
+| LongCat-Image-Edit | 3.6 | 2.2 | 7.1 | 1.8 | 3.5 |
+| FLUX.2-klein-9B | 3.5 | 1.4 | 7.2 | 2.4 | 3.2 |
+| HunyuanImage-3.0 | 0.4 | 0.1 | 0.8 | 0.2 | 0.3 |
+| InstructPix2Pix | 0.3 | 0.0 | 0.9 | 0.2 | 0.1 |
+
+[Table 1](https://arxiv.org/pdf/2606.00188v1#page=9) · [Scores as CSV](analysis/published-pb.csv)
+
+</details>
+
+<details>
+<summary>C³-Edit · 21 systems · 1,300 cases</summary>
+
+The first three scores cover all four levels. TAP measures target attribute preservation on a 1–5 scale. Hard and Extreme cover 384 and 285 cases respectively.
+
+| Model | ISR (%) | SIA (%) | TAP | Hard ISR (%) | Hard SIA (%) | Extreme ISR (%) | Extreme SIA (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT Image 2 | 89.35 | 61.61 | 3.26 | 87.80 | 54.45 | 87.28 | 41.38 |
+| Nano Banana 2 | 84.34 | 46.85 | 3.36 | 83.32 | 39.32 | 81.50 | 26.32 |
+| Nano Banana Pro | 84.26 | 47.51 | 3.58 | 81.38 | 38.80 | 81.06 | 24.39 |
+| Qwen-Image-3.0 | 82.84 | 45.03 | 3.52 | 80.30 | 35.94 | 80.74 | 21.05 |
+| GPT Image 1.5 | 81.67 | 45.03 | 2.62 | 79.38 | 35.77 | 73.82 | 15.14 |
+| Seedream 5.0 Lite | 77.21 | 33.62 | 3.48 | 75.24 | 22.92 | 72.24 | 11.93 |
+| HunyuanImage-3.5 | 76.71 | 33.08 | 3.85 | 74.53 | 21.09 | 69.76 | 7.72 |
+| HunyuanImage-3.0 | 78.82 | 36.08 | 3.17 | 78.50 | 29.43 | 73.56 | 11.23 |
+| JoyAI-Image-Edit | 70.41 | 24.00 | 2.94 | 69.81 | 17.71 | 68.97 | 6.67 |
+| Qwen-Image-2.1 | 70.14 | 22.62 | 3.30 | 69.25 | 15.36 | 72.70 | 8.42 |
+| SenseNova-U1 | 68.96 | 22.77 | 2.55 | 66.92 | 13.02 | 67.16 | 5.61 |
+| Boogu-Image-0.1-Edit | 68.45 | 22.31 | 3.01 | 69.07 | 18.49 | 70.66 | 10.53 |
+| FireRed-Image-Edit-1.0 | 67.83 | 22.31 | 3.13 | 67.15 | 15.36 | 67.15 | 7.37 |
+| Qwen-Image-Edit-2511 | 66.96 | 20.00 | 3.02 | 65.76 | 12.24 | 65.33 | 6.32 |
+| FLUX.2 [dev] | 62.72 | 15.85 | 2.75 | 60.83 | 8.59 | 63.18 | 3.16 |
+| LongCat-Image-Edit | 61.54 | 14.54 | 2.98 | 61.17 | 8.07 | 59.95 | 2.11 |
+| Step1X-Edit | 36.13 | 4.38 | 3.11 | 33.28 | 0.52 | 30.27 | 0.00 |
+| C³-Edit Agent | 84.39 | 47.34 | 3.70 | 83.99 | 41.25 | 81.74 | 23.94 |
+| RISE-Agent | 71.13 | 25.31 | 3.04 | 69.60 | 15.89 | 64.34 | 3.51 |
+| IMAGAgent | 58.59 | 14.42 | 2.19 | 60.83 | 8.36 | 48.03 | 0.00 |
+| EditThinker | 36.01 | 4.23 | 2.40 | 32.90 | 0.52 | 30.75 | 0.00 |
+
+[Table 2](https://arxiv.org/html/2612.16893v1#S5.T2) · [Table 3](https://arxiv.org/html/2612.16893v1#S5.T3) · [Scores as CSV](analysis/published-c3.csv)
+
+</details>
 
 ## Inference code
 

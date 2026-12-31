@@ -303,3 +303,63 @@ html[lang=zh] .scene-instructions .enhancement{margin-top:4px}
  .scene-tools .switch button{padding-inline:7px;min-width:50px}
  .scene-tools h2{font-size:1rem}
 }
+.precision-link{display:inline-flex;gap:6px 10px;justify-content:center;align-items:baseline;flex-wrap:wrap;margin-top:15px;font-size:1rem;line-height:1.4;color:var(--sub)}
+.precision-link strong{color:var(--blue);font-weight:610}
+.precision-link:hover strong,.scores a:hover,.measure-link:hover{text-decoration:underline;text-underline-offset:3px}
+.precision-link span:last-child,.scores a,.measure-link{color:var(--blue)}
+.scores .section-head{max-width:820px}
+.score-block{margin:42px auto 0;max-width:1020px}
+.score-block h3{font-size:clamp(1.35rem,2.2vw,1.72rem);letter-spacing:-.025em;margin:0 0 12px;font-weight:660}
+.score-block p,.sample-note li{font-size:.97rem;line-height:1.58;color:var(--sub);margin:6px 0;text-wrap:pretty}
+.score-block table{border-spacing:0;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:1rem}
+.score-block th,.score-block td{text-align:right;padding:12px 16px;border-bottom:1px solid var(--hair)}
+.score-block th:first-child{text-align:left}
+.score-block th{font-weight:600}
+.score-block thead th{background:var(--wash);font-size:.91rem}
+.score-block small{display:block;color:var(--sub);font-weight:460;font-size:.845rem;margin-top:2px;line-height:1.4}
+.score-block tbody tr:hover{background:#f8faff}
+.score-block .selected-score{color:#2648cf;background:#f0f4ff;font-weight:670}
+.score-matrix{margin:18px 0 14px;table-layout:fixed}
+.score-matrix th:first-child{width:32%}
+.score-matrix .cell-key{display:none}
+.scores summary{cursor:pointer;line-height:1.45;font-weight:590}
+.scores summary:focus-visible,.score-scroll:focus-visible{outline:3px solid #85a5ff;outline-offset:2px}
+.sample-note summary{color:var(--blue);padding:5px 0}
+.sample-note ul{padding-left:22px;margin:8px 0}
+.sample-note li b{color:var(--ink)}
+.score-block .score-sources{display:flex;gap:5px 22px;flex-wrap:wrap;font-weight:550;margin-top:12px;font-size:.92rem}
+.full-scores{border-top:1px solid var(--hair)}
+.full-scores:last-child{border-bottom:1px solid var(--hair)}
+.full-scores summary{padding:17px 0;font-size:1.05rem}
+.full-scores summary::marker{color:var(--blue)}
+.full-scores summary span{font-weight:460;color:var(--sub);font-size:.92rem;margin-left:10px}
+.full-scores[open]{padding-bottom:17px}
+.score-scroll{overflow:auto;margin:13px 0;scrollbar-width:thin}
+.score-scroll th,.score-scroll td{padding:10px 11px;font-size:.92rem}
+.score-scroll tbody th{white-space:nowrap}
+.score-scroll th:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 var(--hair)}
+.score-scroll thead th:first-child{background:var(--wash)}
+@media(max-width:950px){
+ .score-matrix th,.score-matrix td{padding:10px 8px}
+ .score-matrix th:first-child{width:29%}
+ .score-block thead th{font-size:.83rem}
+}
+@media(max-width:740px){
+ .precision-link{gap:2px 6px;font-size:.92rem;margin-top:12px}
+ .precision-link strong{flex-basis:100%}
+ .score-block{margin-top:30px}
+ .score-block p,.sample-note li{font-size:.93rem}
+ .scores .eyebrow{font-size:.75rem;letter-spacing:.035em}
+ .score-matrix{display:block}
+ .score-matrix thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .score-matrix tbody{display:block;border-top:1px solid var(--hair)}
+ .score-matrix tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:13px 9px;border-bottom:1px solid var(--hair)}
+ .score-matrix tbody th:first-child{grid-column:1/-1;width:auto}
+ .score-matrix td,.score-matrix th{padding:0;border:none;text-align:left}
+ .score-matrix .cell-key{display:block;line-height:1.5;font-size:.78rem;font-weight:450;color:var(--sub)}
+ .score-matrix td{font-weight:620;font-size:1.06rem}
+ .full-scores summary span{display:block;margin:3px 0 0 18px}
+ .score-scroll th,.score-scroll td{font-size:.84rem;padding:8px}
+ .score-scroll tbody th{min-width:112px;max-width:33vw;white-space:normal;overflow-wrap:anywhere}
+ .score-scroll td{min-width:74px}
+}
