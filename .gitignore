@@ -1,0 +1,37 @@
+# Generated tables and Python caches
+/analysis/ref-*.tex
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local settings, credentials, and private research material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+.codex/
+.vscode/
+.idea/
+private/
+outputs/
+evidence/
+*.zip
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.jsonl
+
+# Curated static project page
+!/docs/assets/*.png
+!/docs/files/analysis.zip
+.DS_Store
+Thumbs.db

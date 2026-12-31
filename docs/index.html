@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unlocking Precise Image Editing in Diffusion Models · Haoyu Qiu</title>
+  <meta name="description" content="Haoyu Qiu, Zhejiang University. Explore 19 scenes, follow a Chain of Experiments and inspect edits from C3-Edit, VeriEdit-Bench and PaintBench.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/hangar-ours.png" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="stories.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a3 3 0 0 0-3 3v3a3 3 0 0 1-3 3 3 3 0 0 1 3 3v3a3 3 0 0 0 3 3h1m8-18h1a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3 3 3 0 0 0-3 3v3a3 3 0 0 1-3 3h-1"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></g></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+</svg>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top"><img src="mark.svg" alt="" width="36" height="36">Denoising as Autoresearch</a>
+    <nav aria-label="Project">
+      <a href="#gallery" data-zh="图集">Gallery</a><a href="#method" data-zh="方法">Method</a><a href="#c3-edit" data-zh="示例">Examples</a><a href="#results" data-zh="实验">Experiments</a>
+    </nav>
+    <button class="lang" id="lang"><svg><use href="#i-globe"/></svg><span data-zh="EN">中文</span></button>
+  </div>
+</header>
+
+<main>
+ <section class="hero wrap">
+   <h1>Unlocking <em>Precise Image Editing</em><br> in Diffusion Models</h1>
+   <div class="author"><strong>Haoyu Qiu</strong><span aria-hidden="true"></span><span data-zh="浙江大学">Zhejiang University</span></div>
+   <div class="actions">
+    <button class="btn solid" id="paper"><svg><use href="#i-paper"/></svg><span data-zh="论文摘要">Abstract</span></button>
+    <a class="btn" href="files/analysis.zip" download="analysis-companion.zip"><svg><use href="#i-code"/></svg><span data-zh="分析包">Analysis</span></a>
+    <button class="btn" id="cite"><svg><use href="#i-braces"/></svg>BibTeX</button>
+   </div>
+ </section>
+ <section class="wrap gallery" id="gallery" aria-label="Image gallery">
+   <div class="stage" id="stage" tabindex="0" role="group" aria-label="Gallery. Arrow keys change scene. Space pauses playback.">
+    <div class="bench-tools scene-tools">
+     <h2 id="sceneName" aria-live="polite">Biplane at dusk</h2>
+     <div class="switch"><button id="sourceBtn" aria-pressed="false" data-zh="原图">Input</button><button id="resultBtn" aria-pressed="true" data-zh="编辑结果">Edited</button></div>
+     <button id="play" class="round" aria-label="Pause animation"><svg><use href="#i-pause"/></svg></button>
+     <button id="expand" class="round" aria-label="View full frame"><svg><use href="#i-expand"/></svg></button>
+     <span class="position"><b id="index">01</b><span>/</span>12</span>
+     <button id="prev" class="round" aria-label="Previous scene"><svg><use href="#i-left"/></svg></button>
+     <button id="next" class="round" aria-label="Next scene"><svg><use href="#i-right"/></svg></button>
+    </div>
+    <div id="pictures" class="pictures"><img id="resultPic" class="shown" src="assets/hangar-ours.png" alt="A yellow biplane in a hangar at dusk" fetchpriority="high"><img id="sourcePic" src="assets/hangar-input.png" alt="" aria-hidden="true"></div>
+   </div>
+   <div class="bench-instruction scene-instructions" aria-live="polite" aria-atomic="true">
+    <h3 data-zh="编辑指令">Editing instruction</h3>
+    <strong class="enhancement" data-zh="画质增强">Image enhancement</strong>
+    <p id="request">At dusk, outline the wings in cool light and reflect warm work lights on the metal. Keep the framing and lettering unchanged.</p>
+   </div>
+   <div class="strip" id="strip" aria-label="Choose a scene"></div>
+   <div class="gallery-notes"><span id="details"></span><div class="more"><a href="#archive" data-zh="早期实验">Earlier studies</a><button id="notesBtn" data-zh="关于这些场景">About these scenes</button></div></div>
+   <div class="bench-links">
+    <span data-zh="基准示例">Benchmark examples</span>
+    <a href="#c3-edit">C3-Edit</a>
+    <a href="#veriedit-bench">VeriEdit-Bench</a>
+    <a href="#paintbench">PaintBench</a>
+   </div>
+ </section>
+
+ <section id="method" class="section wrap">
+  <div class="section-head">
+   <div class="eyebrow" data-zh="方法">Method</div>
+   <h2 data-zh="一张图上的连续实验">A Chain of Experiments</h2>
+   <p data-zh="智能体逐项核对编辑要求，找到局部偏差后修改去噪程序，再用相同的初始噪声重跑。模型权重始终冻结。每轮可以查看解码结果，但不能修改像素后送回生成过程。">A coding agent checks each detail against the request, revises the denoising program and reruns it from the same noise. The model weights stay fixed. The agent can inspect decoded images, but edited pixels cannot enter the generation process.</p>
+  </div>
+  <div class="trace">
+   <div class="trace-visual">
+    <div id="traceImages"><img src="assets/camera-1.png" alt="View from a fixed cockpit camera" loading="lazy"></div>
+    <div class="trace-hud"><span id="runLabel" class="glass">Trial 001</span><button id="trackPlay" aria-label="Play trials" class="round glass"><svg><use href="#i-play"/></svg></button></div>
+   </div>
+   <div class="trace-story">
+    <h3 data-zh="让飞机倾斜，同时固定相机">Bank the plane. Keep the camera fixed.</h3>
+    <p data-zh="向右倾斜 10°，抬头 5°。窗外的地平线和座舱仪表需要同步变化。">Bank 10° right and pitch up 5°. The horizon and instruments should reflect the same maneuver.</p>
+    <div class="steps" id="steps"></div>
+   </div>
+  </div>
+  <p class="note" data-zh="这里选取了开发过程中四次独立实验的输出。播放时省略了中间实验，过渡效果只用于展示。">These four images come from separate trials. The animation skips intervening runs.</p>
+ </section>
+
+ <template id="benchmarkPair">
+  <div class="bench-pair">
+   <div class="bench-media">
+    <div class="bench-tools">
+     <div class="switch">
+      <button class="bench-input" aria-pressed="false" data-zh="原图">Input</button>
+      <button class="bench-result" aria-pressed="true" data-zh="编辑结果">Edited</button>
+     </div>
+     <button class="round bench-play" aria-label="Pause animation"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+     <button class="round bench-expand" aria-haspopup="dialog" aria-label="View full frame"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+    <button class="bench-photo" aria-haspopup="dialog">
+     <img class="bench-edited-image" loading="lazy" alt="">
+     <img class="bench-input-image" loading="lazy" aria-hidden="true" alt="">
+    </button>
+   </div>
+   <div class="bench-instruction">
+     <h3 data-zh="编辑指令">Editing instruction</h3>
+     <p aria-live="polite" aria-atomic="true"></p>
+   </div>
+  </div>
+ </template>
+ <section id="c3-edit" class="section wrap benchmark" aria-labelledby="c3-edit-title">
+  <div class="section-head bench-head">
+    <div class="eyebrow" data-zh="多项编辑">Multi-instruction editing</div>
+    <h2 id="c3-edit-title">C3-Edit</h2>
+    <div class="bench-choices" role="group" aria-labelledby="c3-edit-title"></div>
+  </div>
+ </section>
+ <section id="veriedit-bench" class="section wrap benchmark" aria-labelledby="veriedit-bench-title">
+  <div class="section-head bench-head">
+    <div class="eyebrow" data-zh="图文编辑">Graphics and text</div>
+    <h2 id="veriedit-bench-title">VeriEdit-Bench</h2>
+    <div class="bench-choices" role="group" aria-labelledby="veriedit-bench-title"></div>
+  </div>
+ </section>
+ <section id="paintbench" class="section wrap benchmark" aria-labelledby="paintbench-title">
+  <div class="section-head bench-head">
+    <div class="eyebrow" data-zh="图形与规律">Shapes and patterns</div>
+    <h2 id="paintbench-title">PaintBench</h2>
+    <div class="bench-choices" role="group" aria-labelledby="paintbench-title"></div>
+  </div>
+ </section>
+ <section id="results" class="section wrap">
+   <div class="section-head">
+    <div class="eyebrow" data-zh="几何测量">Geometry</div>
+    <h2 data-zh="指令中的数字，画面里的距离">Measuring the edit</h2>
+    <p data-zh="两道 PaintBench 任务分别指定了位移和宽度。点击图形切换原图与编辑结果，查看测量位置。">Two PaintBench requests specify a distance or a width. Select a shape to see where the measurement comes from.</p>
+   </div>
+   <div class="measures" id="measures"></div>
+   <p class="note" data-zh="这两例在原始内容网格上按颜色阈值测量。位置或宽度接近目标，并不代表颜色和边缘逐像素吻合。完整测量见论文第 6 节。">These examples use a color threshold on the unpadded output grid. Accurate placement or width can coexist with color and boundary errors. See Section 6 for the full measurements.</p>
+   <div class="scope">
+    <div><div class="eyebrow" data-zh="研究范围">Study scope</div><h3 data-zh="逐题评测与重放">Evaluation and replay</h3></div>
+    <p data-zh="重放实验涵盖 VeriEdit-Bench 的 177 道题和 PaintBench 的 293 道题。每题从头重放一次选定程序。C3-Edit 和开发场景单独展示。">The replay study covers 177 VeriEdit-Bench requests and 293 PaintBench requests. Each selected program ran once more from scratch. The C3-Edit examples and development scenes are shown separately.</p>
+   </div>
+   <div class="figures">
+    <div><b>470</b><span data-zh="条编辑指令">Editing requests</span></div>
+    <div><b>42</b><span data-zh="个任务组">Task groups</span></div>
+    <div><b>28</b><span data-zh="步完整去噪">Updates per full run</span></div>
+    <div><b>470</b><span data-zh="次独立重放">Program replays</span></div>
+   </div>
+   <a class="text-link" href="files/analysis.zip" download="analysis-companion.zip"><svg><use href="#i-down"/></svg><span data-zh="下载逐题数据和分析脚本">Download measurements and analysis scripts</span></a>
+ </section>
+ <section id="archive" class="section wrap">
+  <div class="section-head">
+    <div class="eyebrow" data-zh="实验档案">Archive</div>
+    <h2 data-zh="早期场景实验">Earlier studies</h2>
+    <p data-zh="这七组场景来自早期探索。当时的规则允许将处理过的图像作为下一轮输入。它们采用单独的实验流程，未计入论文评测。">These seven studies used an earlier protocol that allowed processed images as inputs to later trials. They are separate from the paper’s evaluation.</p>
+  </div>
+  <div id="earlyGrid" class="early-grid"></div>
+ </section>
+</main>
+<footer class="wrap"><span>Haoyu Qiu · <span data-zh="浙江大学">Zhejiang University</span></span><button id="credits" data-zh="来源与说明">Sources &amp; notes</button><button id="citeFoot">BibTeX</button><a href="#top" aria-label="Back to top"><svg><use href="#i-up"/></svg></a></footer>
+
+<dialog id="info"><div class="info-inner"><button class="round close" aria-label="Close"><svg><use href="#i-close"/></svg></button><div id="infoText"></div></div></dialog>
+<dialog id="viewer">
+ <div class="viewer-tools"><strong id="viewerTitle"></strong><div class="switch glass"><button id="vInput" data-zh="原图">Input</button><button id="vEdit" data-zh="编辑后">Edited</button></div><button class="round glass close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+ <div class="big-image"><img alt="" id="viewImage"></div>
+ <div class="viewer-nav"><button class="round glass" id="vPrev" aria-label="Previous scene"><svg><use href="#i-left"/></svg></button><p id="viewerText"></p><button class="round glass" id="vNext" aria-label="Next scene"><svg><use href="#i-right"/></svg></button></div>
+</dialog>
+</body></html>

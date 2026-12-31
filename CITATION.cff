@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript by Haoyu Qiu when using these analysis files."
+type: software
+title: "Unlocking Precise Image Editing in Diffusion Models — Analysis Companion"
+authors:
+  - family-names: Qiu
+    given-names: Haoyu
+    affiliation: Zhejiang University
+abstract: >-
+  Scripts and per-case measurements for studying revision of diffusion
+  inference programs on individual editing requests. The analysis covers
+  paired results on VeriEdit-Bench and PaintBench and independent
+  instruction checks on selected C³-Edit outputs.
+keywords:
+  - image editing
+  - diffusion models
+  - inference-time computation
+  - evaluation

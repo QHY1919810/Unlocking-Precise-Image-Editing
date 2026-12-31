@@ -1,0 +1,12 @@
+model,geometric,structural,color,symbolic,mIoU,source,location
+Nano-Banana-2,6.1,22.7,17.2,22.6,17.1,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1
+GPT-Image-2,11.1,24.5,13.8,15.9,16.3,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1
+Nano-Banana-1,6.2,14.0,6.4,18.0,11.1,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1
+Qwen-Image-Edit-2511,3.4,10.3,5.4,7.7,6.7,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1
+BAGEL,2.4,10.0,2.6,5.1,5.0,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1
+FLUX.2-dev,3.3,8.2,2.7,4.1,4.6,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1
+FLUX.1-Kontext-dev,2.4,7.9,1.6,3.6,3.9,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1
+LongCat-Image-Edit,2.2,7.1,1.8,3.5,3.6,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1
+FLUX.2-klein-9B,1.4,7.2,2.4,3.2,3.5,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1
+HunyuanImage-3.0,0.1,0.8,0.2,0.3,0.4,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1
+InstructPix2Pix,0.0,0.9,0.2,0.1,0.3,https://arxiv.org/pdf/2606.00188v1#page=9,Table 1

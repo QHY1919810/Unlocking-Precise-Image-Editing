@@ -1,0 +1,12 @@
+model,cell_mean_H,case_mean_H,source,location
+GPT-Image-2,47.13,44.90,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3
+FireRed-Edit,21.85,17.76,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3
+Qwen-Image-Edit-2511,20.47,16.29,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3
+Qwen-Image-Edit,16.26,11.49,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3
+FLUX.2-dev,13.11,11.34,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3
+BAGEL,10.81,9.09,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3
+Step1X-Edit,9.78,7.31,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3
+FLUX.1-Kontext,8.78,5.73,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3
+FLUX.2-klein,8.42,7.02,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3
+OmniGen2,7.32,6.12,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3
+InstructPix2Pix,3.83,3.66,https://arxiv.org/pdf/2610.04381v1#page=14,Table 3

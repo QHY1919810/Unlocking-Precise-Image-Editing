@@ -1,0 +1,5 @@
+stage,margin_pixels,below_230,min_channel
+source,551520,0,255
+B000,551520,785,5
+B001,551520,396,89
+B002,551520,0,253

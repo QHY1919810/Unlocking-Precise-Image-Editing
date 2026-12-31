@@ -1,0 +1,3 @@
+benchmark,n,pilot_n,metric,native,selected
+VeriEdit,185,8,H,18.90673953282828,79.88235838105076
+PaintBench,313,20,mIoU_percent,5.537547828834588,46.86788357582876
