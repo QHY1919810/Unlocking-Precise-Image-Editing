@@ -43,6 +43,7 @@
  <section class="hero wrap">
    <h1>Unlocking <em>Precise Image Editing</em><br> in Diffusion Models</h1>
    <div class="author"><strong>Haoyu Qiu</strong><span aria-hidden="true"></span><span data-zh="浙江大学">Zhejiang University</span></div>
+   <div style="margin-top:12px;color:var(--blue);font-weight:650"><span data-zh="冻结基模">Frozen base model</span> · Qwen-Image-Edit-2511</div>
    <a class="precision-link" href="#geometry"><strong data-zh="心形平移实现亚像素级定位">Subpixel positioning in a PaintBench edit</strong><span data-zh="质心位移误差 0.208 像素">0.208 px centroid error</span><span aria-hidden="true">↓</span></a>
    <div class="actions">
     <button class="btn solid" id="paper"><svg><use href="#i-paper"/></svg><span data-zh="论文摘要">Abstract</span></button>
@@ -145,43 +146,45 @@
  </section>
  <section id="results" class="section wrap scores" aria-labelledby="scores-title">
   <div class="section-head">
-   <div class="eyebrow" data-zh="评测进行中 · 数据截至 2026 年 12 月 31 日（UTC+8）">In progress · Scores through 31 Dec 2026 (UTC+8)</div>
+  <!-- verified-scores-v1 {"c3":{"h":34,"n":61,"passed":40,"time":"2027-01-01 04:10","v":["92.38","64.55","3.79","92.30","73.53","3.88","92.46","55.56","3.70","92.37","65.57","3.80"],"x":27},"pb":{"b":"5.72","d":"41.33","diag":16,"edit":"84.22","keep":"91.70","n":343,"pilot":20,"s":"47.05","time":"2027-01-01 04:02"},"ve":{"b":"18.90","d":"61.02","l":2,"n":192,"pilot":8,"s":"79.92","t":9,"time":"2027-01-01 04:02","w":181}} -->
+   <div class="eyebrow" data-zh="评测进行中 · 科研简报同步">In progress · Research briefing</div>
    <h2 id="scores-title" data-zh="基准评测结果">Benchmark results</h2>
-   <p data-zh="我们实时跟进评测进度，每批结果核验后都会更新本页。">We track evaluation progress in real time and will update these results as each new batch is verified.</p>
+   <p data-zh="实时跟进评测进度。科研简报有新的核验成绩时同步更新，每张表分别标注数据时间。">We update each table when the research briefing reports newly verified results. Each table shows its own timestamp.</p>
   </div>
   <div class="score-block" id="baselines">
    <h3 data-zh="分基准对比">Published baselines</h3>
+   <p><span data-zh="在两项官方全量评测中，基模 Qwen-Image-Edit-2511 均明显落后于 GPT-Image-2。VeriEdit-Bench 的 H 分别为 20.47 和 47.13，PaintBench 的 mIoU 分别为 6.70% 和 16.30%。我们全程冻结基模权重。">Our base model trails GPT-Image-2 by a wide margin in two published full-benchmark evaluations. Qwen-Image-Edit-2511 scores 20.47 versus 47.13 on VeriEdit-Bench (H) and 6.70% versus 16.30% on PaintBench (mIoU). We keep every model weight fixed.</span></p>
    <p><span data-zh="在 VeriEdit-Bench 和 PaintBench 上，我们将入选结果与同题原生 Qwen 比较，智能体可以投入额外计算。各模型的评测范围与预算不同，公开成绩供参考，不能据此推算全榜排名。">We compare our selected edits with native Qwen on the same requests in VeriEdit-Bench and PaintBench. The agent can spend extra computation. The published models cover different case sets and budgets, so these tables cannot establish full-benchmark rankings.</span></p>
-   <p><span data-zh="VeriEdit-Bench 和 PaintBench 的配对样本均排除了先导题。">The VeriEdit-Bench and PaintBench pairs exclude pilot cases.</span></p>
+   <p><span data-zh="简报累计成绩中，先导题只计一次。逐题数据和重放实验保留 2026 年 12 月 31 日的论文样本。">The rolling results count pilot cases once. The linked case files and replay study preserve the 31 December 2026 paper sample.</span></p>
    <p data-zh="受时间限制，我们请 AI 排定评测顺序，希望先完成的批次也能尽量反映各数据集的难度范围。">With limited time, we asked AI to plan the order of evaluation so early batches would cover a range of difficulty levels.</p>
    <details class="sample-note">
     <summary data-zh="AI 如何安排评测顺序">How AI helped schedule the evaluation</summary>
     <p data-zh="我们用任务类型、视觉条件等因素近似衡量难度，尚未验证子集与全量数据的难度分布是否一致。">We used task types and visual conditions as proxies for difficulty. We have not verified that the subsets match the full difficulty distributions.</p>
     <ul>
-     <li><b>VeriEdit-Bench</b> · <span data-zh="前期每批按素材类型与操作组合各排一题。177 题来自 100 份素材，覆盖全部 22 组，每组 7–9 题。">Each early batch scheduled one case per asset type and operation combination. The 177 scored cases span 100 source assets and all 22 groups, with 7–9 cases per group.</span></li>
-     <li><b>PaintBench</b> · <span data-zh="每批轮转 20 个任务，错开各任务的起点。293 题覆盖全部 8 种视觉条件，每个任务 14–15 题，共覆盖 160 种任务与条件组合中的 40 种。">Each batch rotated through the 20 tasks with staggered starting points. The 293 cases cover all eight visual conditions and 14–15 cases per task, spanning 40 of 160 task and condition combinations.</span></li>
-     <li><b>C³-Edit</b> · <span data-zh="优先评测困难和极难两档。先导按场景分层，兼顾操作数和约束数，后续按两档剩余题量比例交错排题。54 个已评分样本中有 22 个先导样本。">We prioritized Hard and Extreme. The pilot sampled across scene types, operation counts and constraint counts. Later batches interleaved the two levels in proportion to their remaining sizes. The 54 scored edits include 22 pilot cases.</span></li>
+     <li><b>VeriEdit-Bench</b> · <span data-zh="前期每批按素材类型与操作组合各排一题。论文中的 177 题来自 100 份素材，覆盖全部 22 组，每组 7–9 题。">Each early batch scheduled one case per asset type and operation combination. The 177 paper cases span 100 source assets and all 22 groups, with 7–9 cases per group.</span></li>
+     <li><b>PaintBench</b> · <span data-zh="每批轮转 20 个任务，错开各任务的起点。论文中的 293 题覆盖全部 8 种视觉条件，每个任务 14–15 题，共覆盖 160 种任务与条件组合中的 40 种。">Each batch rotated through the 20 tasks with staggered starting points. The 293 paper cases cover all eight visual conditions and 14–15 cases per task, spanning 40 of 160 task and condition combinations.</span></li>
+     <li><b>C³-Edit</b> · <span data-zh="优先评测困难和极难两档。先导按场景分层，兼顾操作数和约束数，后续按两档剩余题量比例交错排题。论文的 54 个样本中有 22 个先导样本。">We prioritized Hard and Extreme. The pilot sampled across scene types, operation counts and constraint counts. Later batches interleaved the two levels in proportion to their remaining sizes. The 54 edits in the paper include 22 pilot cases.</span></li>
     </ul>
    </details>
    <p class="score-sources score-jump"><a href="#report-ve">VeriEdit-Bench</a><a href="#report-pb">PaintBench</a><a href="#report-c3">C³-Edit</a></p>
   </div>
   <article id="report-ve" class="score-block brief-report" aria-labelledby="report-ve-title">
    <h3 id="report-ve-title"><span class="report-no">01</span>VeriEdit-Bench</h3>
-   <p><span data-zh="我们评测了 177 题，覆盖全部 22 组。官方成绩覆盖 1,740 题。H 对各组等权平均。">We evaluated 177 requests across all 22 groups. The published scores cover 1,740 requests. Each group contributes equally to H.</span></p>
+   <p><span data-zh="2027-01-01 04:02（UTC+8）· 同题对比 192 题，含 8 道先导题。H 对全部 22 组等权平均。官方成绩覆盖 1,740 题。">2027-01-01 04:02 UTC+8 · 192 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.</span></p>
    <table class="brief-table single-score" aria-labelledby="report-ve-title">
     <thead><tr><th scope="col"><span data-zh="模型">Model</span></th><th scope="col"><span data-zh="题数">Cases</span></th><th scope="col">Cell-mean H</th></tr></thead>
     <tbody>
-     <tr class="selected-score"><th scope="row">Denoising as Autoresearch</th><td>177</td><td>80.26</td></tr>
+     <tr class="selected-score"><th scope="row">Denoising as Autoresearch<small><span data-zh="冻结基模 Qwen-Image-Edit-2511">Frozen Qwen-Image-Edit-2511</span></small></th><td>192</td><td>79.92</td></tr>
      <tr><th scope="row">GPT-Image-2</th><td>1,740</td><td>47.13</td></tr>
      <tr><th scope="row">FireRed-Edit</th><td>1,740</td><td>21.85</td></tr>
      <tr><th scope="row">Qwen-Image-Edit-2511</th><td>1,740</td><td>20.47</td></tr>
-     <tr class="native-score"><th scope="row"><span data-zh="原生 Qwen-Image-Edit-2511">Native Qwen-Image-Edit-2511</span></th><td>177</td><td>19.31</td></tr>
+     <tr class="native-score"><th scope="row"><span data-zh="原生 Qwen-Image-Edit-2511">Native Qwen-Image-Edit-2511</span></th><td>192</td><td>18.90</td></tr>
      <tr><th scope="row">Qwen-Image-Edit</th><td>1,740</td><td>16.26</td></tr>
      <tr><th scope="row">FLUX.2-dev</th><td>1,740</td><td>13.11</td></tr>
     </tbody>
    </table>
-   <p><span data-zh="同题对比原生 Qwen，H 提升 60.95 分，168 胜、8 平、1 负。">On the same 177 requests, our edits gained 60.95 points over native Qwen, with 168 wins, 8 ties and 1 loss.</span></p>
-   <p class="score-sources"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/veriedit.csv"><span data-zh="逐题数据">Our cases</span></a><a href="https://arxiv.org/pdf/2610.04381v1#page=14"><span data-zh="基准论文">Benchmark paper</span></a></p>
+   <p><span data-zh="同题对比原生 Qwen-Image-Edit-2511，H 变化 +61.02 分，181 胜、9 平、2 负。">Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.02 points. Our edits won 181 times, tied 9 times and lost 2 times.</span></p>
+   <p class="score-sources"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/veriedit.csv"><span data-zh="论文样本 · 2026 年 12 月 31 日">Paper sample · 31 Dec 2026</span></a><a href="https://arxiv.org/pdf/2610.04381v1#page=14"><span data-zh="基准论文">Benchmark paper</span></a></p>
    <details class="full-scores" id="scores-ve">
     <summary id="scores-ve-title"><span data-zh="完整官方结果">All published results</span> <span data-zh="11 个系统 · 1,740 题">11 systems · 1,740 cases</span></summary>
     <p data-zh="H 是编辑保真度、保留度、定位和幅度的调和平均值。主指标对 22 组等权平均。">H is the harmonic mean of edit fidelity, preservation, localization and magnitude. The main score weights all 22 groups equally.</p>
@@ -208,16 +211,16 @@
   </article>
   <article id="report-pb" class="score-block brief-report" aria-labelledby="report-pb-title">
    <h3 id="report-pb-title"><span class="report-no">02</span>PaintBench</h3>
-   <p><span data-zh="我们评测了 293 题，覆盖全部 20 类任务。官方主榜共 1,920 题。mIoU 对各任务等权平均。">Our 293 requests span all 20 tasks. The published main track covers 1,920 requests. Each task contributes equally to mIoU.</span></p>
+   <p><span data-zh="2027-01-01 04:02（UTC+8）· 主榜同题对比 343 题，含 20 道先导题。mIoU 对 20 类任务等权平均，另有 16 道诊断题不计入主榜。官方主榜共 1,920 题。">2027-01-01 04:02 UTC+8 · 343 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 16 diagnostic cases from mIoU. The published main track covers 1,920 requests.</span></p>
    <table class="brief-table single-score" aria-labelledby="report-pb-title">
     <thead><tr><th scope="col"><span data-zh="模型">Model</span></th><th scope="col"><span data-zh="题数">Cases</span></th><th scope="col">mIoU</th></tr></thead>
     <tbody>
-     <tr class="selected-score"><th scope="row">Denoising as Autoresearch</th><td>293</td><td>46.58%</td></tr>
+     <tr class="selected-score"><th scope="row">Denoising as Autoresearch<small><span data-zh="冻结基模 Qwen-Image-Edit-2511">Frozen Qwen-Image-Edit-2511</span></small></th><td>343</td><td>47.05%</td></tr>
      <tr><th scope="row">Nano Banana 2<small>Gemini 3.1 Flash Image</small></th><td>1,920</td><td>17.10%</td></tr>
      <tr><th scope="row">GPT-Image-2</th><td>1,920</td><td>16.30%</td></tr>
      <tr><th scope="row">Nano Banana 1<small>Gemini 2.5 Flash Image</small></th><td>1,920</td><td>11.10%</td></tr>
      <tr><th scope="row">Qwen-Image-Edit-2511</th><td>1,920</td><td>6.70%</td></tr>
-     <tr class="native-score"><th scope="row"><span data-zh="原生 Qwen-Image-Edit-2511">Native Qwen-Image-Edit-2511</span></th><td>293</td><td>5.60%</td></tr>
+     <tr class="native-score"><th scope="row"><span data-zh="原生 Qwen-Image-Edit-2511">Native Qwen-Image-Edit-2511</span></th><td>343</td><td>5.72%</td></tr>
      <tr><th scope="row">BAGEL</th><td>1,920</td><td>5.00%</td></tr>
      <tr><th scope="row">FLUX.2-dev</th><td>1,920</td><td>4.60%</td></tr>
      <tr><th scope="row">FLUX.1-Kontext-dev</th><td>1,920</td><td>3.90%</td></tr>
@@ -225,8 +228,8 @@
      <tr><th scope="row">FLUX.2-klein-9B</th><td>1,920</td><td>3.50%</td></tr>
     </tbody>
    </table>
-   <p><span data-zh="同题对比原生 Qwen，mIoU 提升 40.98 个百分点，283 胜、10 平、0 负。">On the same 293 requests, mIoU rose by 40.98 percentage points over native Qwen, with 283 wins, 10 ties and no losses.</span></p>
-   <p class="score-sources"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/paintbench.csv"><span data-zh="逐题数据">Our cases</span></a><a href="https://arxiv.org/pdf/2606.00188v1#page=9"><span data-zh="基准论文">Benchmark paper</span></a><a href="https://ai.google.dev/gemini-api/docs/image-generation"><span data-zh="Gemini 型号对照">Gemini model names</span></a></p>
+   <p><span data-zh="同题对比原生 Qwen-Image-Edit-2511，mIoU 变化 +41.33 个百分点。入选结果的编辑准确率为 84.22%，保留准确率为 91.70%。">The change in mIoU versus native Qwen-Image-Edit-2511 was +41.33 percentage points. The selected edits reached 84.22% editing accuracy and 91.70% preservation accuracy.</span></p>
+   <p class="score-sources"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/paintbench.csv"><span data-zh="论文样本 · 2026 年 12 月 31 日">Paper sample · 31 Dec 2026</span></a><a href="https://arxiv.org/pdf/2606.00188v1#page=9"><span data-zh="基准论文">Benchmark paper</span></a><a href="https://ai.google.dev/gemini-api/docs/image-generation"><span data-zh="Gemini 型号对照">Gemini model names</span></a></p>
    <details class="full-scores" id="scores-pb">
     <summary id="scores-pb-title"><span data-zh="完整官方结果">All published results</span> <span data-zh="11 个系统 · 1,920 题">11 systems · 1,920 cases</span></summary>
     <p data-zh="各项均为百分数。主榜对 20 个任务等权平均，另有 96 道保留度诊断题不计入主榜。">All scores are percentages. The main track weights 20 tasks equally and excludes 96 preservation diagnostics.</p>
@@ -253,11 +256,11 @@
   </article>
   <article id="report-c3" class="score-block brief-report" aria-labelledby="report-c3-title">
    <h3 id="report-c3-title"><span class="report-no">03</span>C³-Edit</h3>
-   <p><span data-zh="我们评测了 30 道困难题和 24 道极难题。官方两档分别有 384 题和 285 题。表中平均值对两档各赋 50% 权重，其他模型的均值由已发表的分档成绩计算。">We evaluated 30 Hard and 24 Extreme cases. The published splits contain 384 Hard and 285 Extreme cases. We give each level 50% weight and compute the reference means from the published split scores.</span></p>
+   <p><span data-zh="2027-01-01 04:10（UTC+8）· 已评分 34 道困难题、27 道极难题。官方两档分别有 384 和 285 题。表中均值由展示的两档成绩各按 50% 权重计算。">2027-01-01 04:10 UTC+8 · 34 Hard and 27 Extreme cases scored. The published splits contain 384 and 285 cases. Each mean gives equal weight to the two displayed split scores.</span></p>
    <table class="brief-table level-scores" aria-labelledby="report-c3-title">
     <thead><tr><th rowspan="2" scope="col"><span data-zh="模型">Model</span></th><th colspan="3" scope="colgroup"><span data-zh="等权平均">Mean</span></th><th colspan="3" scope="colgroup"><span data-zh="困难">Hard</span></th><th colspan="3" scope="colgroup"><span data-zh="极难">Extreme</span></th></tr><tr><th scope="col">ISR</th><th scope="col">SIA</th><th scope="col">TAP</th><th scope="col">ISR</th><th scope="col">SIA</th><th scope="col">TAP</th><th scope="col">ISR</th><th scope="col">SIA</th><th scope="col">TAP</th></tr></thead>
     <tbody>
-     <tr class="selected-score"><th scope="row">Denoising as Autoresearch<small><span data-zh="54 题">54 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>92.92%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>65.83%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>3.81</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>92.60%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>73.33%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>3.87</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>93.23%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>58.33%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>3.75</td></tr>
+     <tr class="selected-score"><th scope="row">Denoising as Autoresearch<small><span data-zh="冻结基模 Qwen-Image-Edit-2511 · 61 题">Frozen Qwen-Image-Edit-2511 · 61 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>92.38%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>64.55%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>3.79</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>92.30%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>73.53%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>3.88</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>92.46%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>55.56%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>3.70</td></tr>
      <tr><th scope="row">GPT Image 2<small><span data-zh="669 题">669 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>87.54%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>47.92%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>2.93</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>87.80%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>54.45%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>3.05</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>87.28%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>41.38%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>2.80</td></tr>
      <tr><th scope="row">C³-Edit Agent<small><span data-zh="669 题">669 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>82.87%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>32.60%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>3.43</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>83.99%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>41.25%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>3.49</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>81.74%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>23.94%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>3.37</td></tr>
      <tr><th scope="row">Nano Banana 2<small>Gemini 3.1 Flash Image</small><small><span data-zh="669 题">669 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>82.41%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>32.82%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>3.09</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>83.32%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>39.32%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>3.16</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>81.50%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>26.32%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>3.02</td></tr>
@@ -266,9 +269,9 @@
      <tr><th scope="row">Qwen-Image-Edit-2511<small><span data-zh="669 题">669 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>65.55%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>9.28%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>2.72</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>65.76%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>12.24%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>2.74</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>65.33%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>6.32%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>2.69</td></tr>
     </tbody>
    </table>
-   <p><span data-zh="按 54 题逐题等权计算，ISR 为 92.88%，SIA 为 66.67%，TAP 为 3.81。其中 36 题通过全部检查，仅入选结果有评分。">Weighting all 54 cases equally gives 92.88% ISR, 66.67% SIA and 3.81 TAP. Our edits passed every check in 36 cases. Only the selected edits received scores.</span></p>
+   <p><span data-zh="按全部 61 道已评分题逐题等权计算，ISR 为 92.37%，SIA 为 65.57%，TAP 为 3.80。其中 40 题通过全部检查。仅入选结果有评分。">Across all 61 scored cases, weighting each case equally gives 92.37% ISR, 65.57% SIA and 3.80 TAP. All checks passed in 40 cases. Only the selected edits received scores.</span></p>
    <p><span data-zh="ISR 为每题满足的指令比例的平均值，SIA 为通过全部检查的题目占比，TAP 衡量目标属性保留度，范围为 1–5 分。下方可展开查看官方四档全量结果。">ISR measures the share of instructions satisfied per case. SIA measures the share of cases that pass every check. TAP scores target attribute preservation from 1 to 5. The full four-level results appear below.</span></p>
-   <p class="score-sources"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/c3edit.csv"><span data-zh="逐题数据">Our cases</span></a><a href="https://arxiv.org/html/2612.16893v1#S5.T2"><span data-zh="基准论文">Benchmark paper</span></a><a href="https://arxiv.org/html/2612.16893v1#S5.T3"><span data-zh="TAP 分数">TAP scores</span></a><a href="https://ai.google.dev/gemini-api/docs/image-generation"><span data-zh="Gemini 型号对照">Gemini model names</span></a></p>
+   <p class="score-sources"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/c3edit.csv"><span data-zh="论文样本 · 2026 年 12 月 31 日">Paper sample · 31 Dec 2026</span></a><a href="https://arxiv.org/html/2612.16893v1#S5.T2"><span data-zh="基准论文">Benchmark paper</span></a><a href="https://arxiv.org/html/2612.16893v1#S5.T3"><span data-zh="TAP 分数">TAP scores</span></a><a href="https://ai.google.dev/gemini-api/docs/image-generation"><span data-zh="Gemini 型号对照">Gemini model names</span></a></p>
    <details class="full-scores" id="scores-c3">
     <summary id="scores-c3-title"><span data-zh="全部四档结果">All four levels</span> <span data-zh="21 个系统 · 1,300 题">21 systems · 1,300 cases</span></summary>
     <p data-zh="前三项覆盖全部四档难度。TAP 是目标属性保留度，满分 5 分。困难和极难分别包含 384 和 285 题。">The first three scores cover all four levels. TAP measures target attribute preservation on a 1–5 scale. Hard and Extreme cover 384 and 285 cases respectively.</p>
@@ -314,7 +317,7 @@
    <p class="note"><span data-zh="这两例在去除填充的原始网格上进行事后测量。我们用黄色掩膜测量心形的水平质心和三角形的宽度。亚像素误差仅描述几何定位。心形这例在 1 像素容差、CIE76 色差阈值为 5 时，边界 F1 为 15.15%。">These are two examples measured after editing on the unpadded grid. We measured the heart’s horizontal centroid and the triangle’s width using a yellow mask. The subpixel error describes placement only. For the heart edit, boundary F1 was 15.15% at a one-pixel tolerance and a CIE76 threshold of 5.</span> <a class="measure-link" href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/geometry.csv"><span data-zh="测量记录">Measurements</span></a></p>
    <div class="scope">
     <div><div class="eyebrow" data-zh="研究范围">Study scope</div><h3 data-zh="逐题评测与重放">Evaluation and replay</h3></div>
-    <p data-zh="重放实验涵盖 VeriEdit-Bench 的 177 道题和 PaintBench 的 293 道题。每题从头重放一次选定程序。C3-Edit 和开发场景单独展示。">The replay study covers 177 VeriEdit-Bench requests and 293 PaintBench requests. Each selected program ran once more from scratch. The C3-Edit examples and development scenes are shown separately.</p>
+    <p data-zh="2026 年 12 月 31 日论文中的重放实验涵盖 VeriEdit-Bench 的 177 道题和 PaintBench 的 293 道题。每题从头重放一次选定程序。C3-Edit 和开发场景单独展示。">The 31 December 2026 replay study covers 177 VeriEdit-Bench requests and 293 PaintBench requests. Each selected program ran once more from scratch. The C3-Edit examples and development scenes are shown separately.</p>
    </div>
    <div class="figures">
     <div><b>470</b><span data-zh="条编辑指令">Editing requests</span></div>

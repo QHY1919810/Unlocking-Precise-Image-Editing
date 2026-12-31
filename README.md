@@ -4,7 +4,11 @@
 
 [**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [Inference and experiments](inference/) · [Program index](inference/CASES.md) · [Analysis files](docs/files/analysis.zip?raw=1)
 
-Can an editor move an object by the requested distance and still preserve its color and the background behind it? We study this question with a **Chain of Experiments (CoE)**. A coding agent tests and revises the denoising program for one editing request at a time. The weights of Qwen-Image-Edit-2511 stay frozen.
+**Frozen base model · Qwen-Image-Edit-2511**
+
+Our base model trails GPT-Image-2 by a wide margin in two published full-benchmark evaluations. Qwen-Image-Edit-2511 scores 20.47 versus 47.13 on VeriEdit-Bench (H) and 6.70% versus 16.30% on PaintBench (mIoU). We keep every model weight fixed and change only the denoising program.
+
+Can an editor move an object by the requested distance and still preserve its color and the background behind it? We study this question with a **Chain of Experiments (CoE)**. A coding agent tests and revises the denoising program for one editing request at a time.
 
 [Benchmark results](#benchmark-results) · [Published baselines](#published-baselines) · [Paired results](#paired-results) · [Run the analysis](#run-the-analysis) · [Data dictionary](analysis/README.md) · [Method history](analysis/method_history.md)
 
@@ -12,29 +16,30 @@ Can an editor move an object by the requested distance and still preserve its co
 
 ## Benchmark results
 
-**Evaluation in progress · Scores through 31 December 2026 (UTC+8).** We track evaluation progress in real time and will update these results as each new batch is verified.
+<!-- verified-scores-v1 {"c3":{"h":34,"n":61,"passed":40,"time":"2027-01-01 04:10","v":["92.38","64.55","3.79","92.30","73.53","3.88","92.46","55.56","3.70","92.37","65.57","3.80"],"x":27},"pb":{"b":"5.72","d":"41.33","diag":16,"edit":"84.22","keep":"91.70","n":343,"pilot":20,"s":"47.05","time":"2027-01-01 04:02"},"ve":{"b":"18.90","d":"61.02","l":2,"n":192,"pilot":8,"s":"79.92","t":9,"time":"2027-01-01 04:02","w":181}} -->
+**Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
 
-We compare our selected edits with native Qwen on the same requests in VeriEdit-Bench and PaintBench. The agent can spend extra computation. The published models cover different case sets and budgets, so these tables cannot establish full-benchmark rankings. The VeriEdit-Bench and PaintBench pairs exclude pilot cases.
+We compare our selected edits with native Qwen on the same requests in VeriEdit-Bench and PaintBench. The agent can spend extra computation. The published models cover different case sets and budgets, so these tables cannot establish full-benchmark rankings. The rolling results count pilot cases once. The linked case files and replay study preserve the 31 December 2026 paper sample.
 
 #### VeriEdit-Bench
 
-We evaluated 177 requests across all 22 groups. The published scores cover 1,740 requests. Each group contributes equally to H.
+2027-01-01 04:02 UTC+8 · 192 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
 
 | Model | Cases | Cell-mean H |
 | --- | ---: | ---: |
-| **Denoising as Autoresearch** | **177** | **80.26** |
+| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **192** | **79.92** |
 | GPT-Image-2 | 1,740 | 47.13 |
 | FireRed-Edit | 1,740 | 21.85 |
 | Qwen-Image-Edit-2511 | 1,740 | 20.47 |
-| Native Qwen-Image-Edit-2511 | 177 | 19.31 |
+| Native Qwen-Image-Edit-2511 | 192 | 18.90 |
 | Qwen-Image-Edit | 1,740 | 16.26 |
 | FLUX.2-dev | 1,740 | 13.11 |
 
-On the same 177 requests, our edits gained 60.95 points over native Qwen, with 168 wins, 8 ties and 1 loss.
+Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.02 points. Our edits won 181 times, tied 9 times and lost 2 times.
 
-[Our cases](analysis/veriedit.csv) · [Benchmark paper](https://arxiv.org/pdf/2610.04381v1#page=14)
+[Paper sample · 31 Dec 2026](analysis/veriedit.csv) · [Benchmark paper](https://arxiv.org/pdf/2610.04381v1#page=14)
 
 <details>
 <summary>Published results for all 11 systems · 1,740 cases</summary>
@@ -61,25 +66,25 @@ H is the harmonic mean of edit fidelity, preservation, localization and magnitud
 
 #### PaintBench
 
-Our 293 requests span all 20 tasks. The published main track covers 1,920 requests. Each task contributes equally to mIoU.
+2027-01-01 04:02 UTC+8 · 343 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 16 diagnostic cases from mIoU. The published main track covers 1,920 requests.
 
 | Model | Cases | mIoU |
 | --- | ---: | ---: |
-| **Denoising as Autoresearch** | **293** | **46.58%** |
+| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **343** | **47.05%** |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 1,920 | 17.10% |
 | GPT-Image-2 | 1,920 | 16.30% |
 | Nano Banana 1<br>Gemini 2.5 Flash Image | 1,920 | 11.10% |
 | Qwen-Image-Edit-2511 | 1,920 | 6.70% |
-| Native Qwen-Image-Edit-2511 | 293 | 5.60% |
+| Native Qwen-Image-Edit-2511 | 343 | 5.72% |
 | BAGEL | 1,920 | 5.00% |
 | FLUX.2-dev | 1,920 | 4.60% |
 | FLUX.1-Kontext-dev | 1,920 | 3.90% |
 | LongCat-Image-Edit | 1,920 | 3.60% |
 | FLUX.2-klein-9B | 1,920 | 3.50% |
 
-On the same 293 requests, mIoU rose by 40.98 percentage points over native Qwen, with 283 wins, 10 ties and no losses.
+The change in mIoU versus native Qwen-Image-Edit-2511 was +41.33 percentage points. The selected edits reached 84.22% editing accuracy and 91.70% preservation accuracy.
 
-[Our cases](analysis/paintbench.csv) · [Benchmark paper](https://arxiv.org/pdf/2606.00188v1#page=9) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
+[Paper sample · 31 Dec 2026](analysis/paintbench.csv) · [Benchmark paper](https://arxiv.org/pdf/2606.00188v1#page=9) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
 
 <details>
 <summary>Published results for all 11 systems · 1,920 cases</summary>
@@ -106,11 +111,11 @@ All scores are percentages. The main track weights 20 tasks equally and excludes
 
 #### C³-Edit
 
-We evaluated 30 Hard and 24 Extreme cases. The published splits contain 384 Hard and 285 Extreme cases. We give each level 50% weight and compute the reference means from the published split scores.
+2027-01-01 04:10 UTC+8 · 34 Hard and 27 Extreme cases scored. The published splits contain 384 and 285 cases. Each mean gives equal weight to the two displayed split scores.
 
 | Model | Mean<br>ISR | Mean<br>SIA | Mean<br>TAP | Hard<br>ISR | Hard<br>SIA | Hard<br>TAP | Extreme<br>ISR | Extreme<br>SIA | Extreme<br>TAP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Denoising as Autoresearch** | **92.92%** | **65.83%** | **3.81** | **92.60%** | **73.33%** | **3.87** | **93.23%** | **58.33%** | **3.75** |
+| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 · 61 cases | **92.38%** | **64.55%** | **3.79** | **92.30%** | **73.53%** | **3.88** | **92.46%** | **55.56%** | **3.70** |
 | GPT Image 2 | 87.54% | 47.92% | 2.93 | 87.80% | 54.45% | 3.05 | 87.28% | 41.38% | 2.80 |
 | C³-Edit Agent | 82.87% | 32.60% | 3.43 | 83.99% | 41.25% | 3.49 | 81.74% | 23.94% | 3.37 |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 82.41% | 32.82% | 3.09 | 83.32% | 39.32% | 3.16 | 81.50% | 26.32% | 3.02 |
@@ -118,11 +123,11 @@ We evaluated 30 Hard and 24 Extreme cases. The published splits contain 384 Hard
 | GPT Image 1.5 | 76.60% | 25.46% | 2.13 | 79.38% | 35.77% | 2.30 | 73.82% | 15.14% | 1.95 |
 | Qwen-Image-Edit-2511 | 65.55% | 9.28% | 2.72 | 65.76% | 12.24% | 2.74 | 65.33% | 6.32% | 2.69 |
 
-Weighting all 54 cases equally gives 92.88% ISR, 66.67% SIA and 3.81 TAP. Our edits passed every check in 36 cases. Only the selected edits received scores.
+Across all 61 scored cases, weighting each case equally gives 92.37% ISR, 65.57% SIA and 3.80 TAP. All checks passed in 40 cases. Only the selected edits received scores.
 
 ISR measures the share of instructions satisfied per case. SIA measures the share of cases that pass every check. TAP scores target attribute preservation from 1 to 5. The full four-level results appear below.
 
-[Our cases](analysis/c3edit.csv) · [Benchmark paper](https://arxiv.org/html/2612.16893v1#S5.T2) · [TAP scores](https://arxiv.org/html/2612.16893v1#S5.T3) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
+[Paper sample · 31 Dec 2026](analysis/c3edit.csv) · [Benchmark paper](https://arxiv.org/html/2612.16893v1#S5.T2) · [TAP scores](https://arxiv.org/html/2612.16893v1#S5.T3) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
 
 <details>
 <summary>Published results for all 21 systems · all four levels · 1,300 cases</summary>
@@ -159,9 +164,9 @@ The first three scores cover all four levels. TAP measures target attribute pres
 
 **How we chose the subsets.** The full benchmarks were too large to finish in the time available. We asked an AI agent to schedule cases so that early batches would reflect a range of difficulties across each dataset. We used task coverage and visual conditions as proxies for difficulty. We have not established that the subsets match the full difficulty distributions.
 
-- **VeriEdit-Bench** · Each early batch scheduled one case per asset type and operation combination. The 177 scored cases span 100 source assets and all 22 groups, with 7–9 cases per group.
-- **PaintBench** · Each batch rotated through the 20 tasks with staggered starting points. The 293 cases cover all eight visual conditions and 14–15 cases per task, spanning 40 of 160 task and condition combinations.
-- **C³-Edit** · We prioritized Hard and Extreme. The pilot sampled across scene types, operation counts and constraint counts. Later batches interleaved the two levels in proportion to their remaining sizes. The 54 scored edits include 22 pilot cases.
+- **VeriEdit-Bench** · Each early batch scheduled one case per asset type and operation combination. The 177 paper cases span 100 source assets and all 22 groups, with 7–9 cases per group.
+- **PaintBench** · Each batch rotated through the 20 tasks with staggered starting points. The 293 paper cases cover all eight visual conditions and 14–15 cases per task, spanning 40 of 160 task and condition combinations.
+- **C³-Edit** · We prioritized Hard and Extreme. The pilot sampled across scene types, operation counts and constraint counts. Later batches interleaved the two levels in proportion to their remaining sizes. The 54 edits in the paper include 22 pilot cases.
 
 ## Inference code
 
@@ -201,7 +206,7 @@ The [margin check](analysis/chart_margins.csv) covers 551,520 pixels. The second
 
 ## Paired results
 
-Each row compares the native output with the selected output for the same requests. The means give equal weight to task groups. The last three columns count individual requests.
+**Paper sample · 31 December 2026.** Each row compares the native output with the selected output for the same requests. The means give equal weight to task groups. The last three columns count individual requests.
 
 | Benchmark and metric | Pairs | Native | Selected | Higher | Equal | Lower |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
