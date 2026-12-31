@@ -1,0 +1,10 @@
+Research record 001
+Byte commitments | SHA-256
+
+A  8056e8583ec240f346f5459775d71fabed6a780126b49c9a72bd15881de6ce26
+B  49a27a5f9555a1097c87ec3e65c4135a93223e1d6dd70adfcd648108dfd217f7
+
+A identifies a fixed document. B identifies its supporting archive.
+Verification requires the exact original bytes of the relevant file.
+Only the digests are disclosed here. No claim of priority, exclusive
+authorship or independent discovery is established by this record.
