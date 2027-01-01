@@ -16,7 +16,7 @@ Can an editor move an object by the requested distance and still preserve its co
 
 ## Benchmark results
 
-<!-- verified-scores-v1 {"c3":{"h":38,"n":68,"passed":43,"time":"2027-01-01 07:37","v":["91.80","62.19","3.76","91.70","71.05","3.89","91.90","53.33","3.63","91.79","63.24","3.78"],"x":30},"pb":{"b":"5.81","d":"41.25","diag":18,"edit":"84.18","keep":"91.75","n":377,"pilot":20,"s":"47.07","time":"2027-01-01 08:55"},"ve":{"b":"18.62","d":"61.14","l":2,"n":206,"pilot":8,"s":"79.76","t":9,"time":"2027-01-01 07:56","w":195}} -->
+<!-- verified-scores-v1 {"c3":{"h":39,"n":70,"passed":45,"time":"2027-01-01 09:00","v":["92.05","63.32","3.78","91.92","71.79","3.90","92.17","54.84","3.65","92.03","64.29","3.79"],"x":31},"pb":{"b":"5.81","d":"41.25","diag":18,"edit":"84.18","keep":"91.75","n":377,"pilot":20,"s":"47.07","time":"2027-01-01 08:55"},"ve":{"b":"18.62","d":"61.14","l":2,"n":206,"pilot":8,"s":"79.76","t":9,"time":"2027-01-01 07:56","w":195}} -->
 **Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
@@ -111,11 +111,11 @@ All scores are percentages. The main track weights 20 tasks equally and excludes
 
 #### C³-Edit
 
-2027-01-01 07:37 UTC+8 · 38 Hard and 30 Extreme cases scored. The published splits contain 384 and 285 cases. Each mean gives equal weight to the two displayed split scores.
+2027-01-01 09:00 UTC+8 · 39 Hard and 31 Extreme cases scored. The published splits contain 384 and 285 cases. Each mean gives equal weight to the two displayed split scores.
 
 | Model | Mean<br>ISR | Mean<br>SIA | Mean<br>TAP | Hard<br>ISR | Hard<br>SIA | Hard<br>TAP | Extreme<br>ISR | Extreme<br>SIA | Extreme<br>TAP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 · 68 cases | **91.80%** | **62.19%** | **3.76** | **91.70%** | **71.05%** | **3.89** | **91.90%** | **53.33%** | **3.63** |
+| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 · 70 cases | **92.05%** | **63.32%** | **3.78** | **91.92%** | **71.79%** | **3.90** | **92.17%** | **54.84%** | **3.65** |
 | GPT Image 2 | 87.54% | 47.92% | 2.93 | 87.80% | 54.45% | 3.05 | 87.28% | 41.38% | 2.80 |
 | C³-Edit Agent | 82.87% | 32.60% | 3.43 | 83.99% | 41.25% | 3.49 | 81.74% | 23.94% | 3.37 |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 82.41% | 32.82% | 3.09 | 83.32% | 39.32% | 3.16 | 81.50% | 26.32% | 3.02 |
@@ -123,7 +123,7 @@ All scores are percentages. The main track weights 20 tasks equally and excludes
 | GPT Image 1.5 | 76.60% | 25.46% | 2.13 | 79.38% | 35.77% | 2.30 | 73.82% | 15.14% | 1.95 |
 | Qwen-Image-Edit-2511 | 65.55% | 9.28% | 2.72 | 65.76% | 12.24% | 2.74 | 65.33% | 6.32% | 2.69 |
 
-Across all 68 scored cases, weighting each case equally gives 91.79% ISR, 63.24% SIA and 3.78 TAP. All checks passed in 43 cases. Only the selected edits received scores.
+Across all 70 scored cases, weighting each case equally gives 92.03% ISR, 64.29% SIA and 3.79 TAP. All checks passed in 45 cases. Only the selected edits received scores.
 
 ISR measures the share of instructions satisfied per case. SIA measures the share of cases that pass every check. TAP scores target attribute preservation from 1 to 5. The full four-level results appear below.
 
