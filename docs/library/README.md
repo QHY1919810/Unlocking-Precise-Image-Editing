@@ -29,7 +29,7 @@ For the chart, compare B001 and B002. Locate the region that limits the update n
 ## Continuously updated code and skills
 
 <!-- piece-library-start -->
-**2027-01-01** · 5,655 revisions · 4,268 distinct sources · 4,704 records with matching receipts · [43 extracted functions](learned.json).
+**2027-01-01** · 5,657 revisions · 4,269 distinct sources · 4,706 records with matching receipts · [43 extracted functions](learned.json).
 <!-- piece-library-end -->
 
 As research briefings update, the library adds completed programs after sealing and checks their source and output hashes against the run receipt. A candidate function is extracted by static analysis from a recorded trial. Identical normalized definitions share an ID. These are reuse suggestions. The 44 original method cards and the manually curated replay cases remain separate.
