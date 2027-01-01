@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Viewpoint and light changes** · [Try five standalone feature operators](FLIGHT.md) from helicopter, cockpit and hangar experiments. [flight.py](flight.py) covers layered motion, camera rotation, visibility, a same-scene patch fit and detail protection. The original method-card archive remains separately available below.
+
 | Download | Contents | Intended use |
 |---|---|---|
 | [operators.tar.xz](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/operators/operators.tar.xz) | 44 method cards, 21 editing operators, 3 diagnostics and 54 tests | Start here for offline NumPy examples and the bilingual search tool. |
