@@ -3,6 +3,7 @@
 A coding agent working on a precise image edit can measure where an object moved, look for changes in protected regions, then inspect a related experiment before modifying the next denoising program. These tools work locally without a GPU, network requests or model weights.
 
 * [measure.py](measure.py) compares your own aligned images. It needs NumPy and Pillow.
+* [landmarks.py](landmarks.py) checks individual points, eye contrast and fine detail inside protected regions. It also needs NumPy and Pillow.
 * [lookup.py](lookup.py) searches [495 inspection sources](index.json) from three benchmarks with Python 3.10+ and the standard library. It can print a source file directly from [helpers.tar.xz](helpers.tar.xz) after checking both hashes.
 * [SHA256SUMS](SHA256SUMS) covers the index, source archive, scripts and guide.
 
@@ -27,6 +28,32 @@ For a new case, use single-frame opaque images on the same grid. Apply orientati
 | `target.*.edge_pixels` | Counts mask pixels with at least one non-mask four-connected neighbor. Pixels beyond the canvas count as background. This count alone cannot measure boundary alignment. |
 
 These are revision diagnostics. Keep official benchmark metrics separate. Inspect the candidate visually when another object shares the target color, a shape is clipped or the background changes.
+
+## Inspect small details in a registered pair
+
+Use this when a small reflection disappears even though the surrounding region has a low mean error. Choose landmarks on the source at its actual resolution. Both images must have the same size and orientation. For an intentional move, register corresponding locations first. Fixed coordinates cannot follow a moving object.
+
+Save a JSON file like this synthetic example, replacing the size and coordinates with your measurements. Use any combination of the three groups. Coordinates are zero-based `[x, y]`. Boxes use `[left, top, right, bottom]` with exclusive right and bottom edges and at least three pixels on each side.
+
+```json
+{
+  "size": [12, 8],
+  "points": {"reflection": [9, 3]},
+  "eyes": {"near": {
+    "pupil": [4, 4], "glint": [4, 3], "sclera": [1, 4],
+    "iris": [[3, 4], [5, 4]]
+  }},
+  "protected": {"trim": [7, 1, 12, 7]}
+}
+```
+
+From the repository root, run `python docs/library/helpers/landmarks.py source.png edited.png checks.json`. The command writes a JSON report to standard output and leaves the images untouched.
+
+* Compare RGB and luma at each point. Luma uses 0.299 R + 0.587 G + 0.114 B on 8-bit channels. The two eye gaps subtract pupil luma from glint luma and median iris luma respectively. Sample visible iris pixels clear of highlights.
+* In each box, read mean absolute RGB error alongside the largest channel change. The first maximum in row order is given in full-image coordinates. Its location is null for unchanged boxes.
+* Compare the edited and source luma Laplacians on the box interior. The amplitude ratio divides their Euclidean norms. Signed alignment is their cosine. A polarity flip can retain the same amplitude while reversing alignment. A zero denominator produces null. A one-pixel registration error can also lower alignment.
+
+These checks help locate details to inspect at full resolution. They do not assign a pass, determine edit quality or change benchmark scores.
 
 ## Find the code behind a check
 
