@@ -133,9 +133,13 @@ def lift_features(coarse, fine, query, ridge):
     Apply it to a coarse query from that same scene. The weights are temporary.
     Returns C x (2H) x (2W) for a C x H x W query. Use small channel counts.
     """
-    low, high, q = map(_features, (coarse, fine, query))
+    return _lift(_features(query), _fit_lift(coarse, fine, ridge))
+
+
+def _fit_lift(coarse, fine, ridge):
+    low, high = map(_features, (coarse, fine))
     c, h, w = low.shape
-    if high.shape != (c, h*2, w*2) or q.shape[0] != c:
+    if high.shape != (c, h*2, w*2):
         raise ValueError("Expected matching channels and a twofold reference pair")
     if _real(ridge).ndim or ridge <= 0:
         raise ValueError("Use positive scalar regularization")
@@ -149,9 +153,105 @@ def lift_features(coarse, fine, query, ridge):
         raise ValueError("Reference patches have no variation")
     gram.flat[::gram.shape[0]+1] += ridge*energy
     weights = np.linalg.solve(gram, x.T @ (y-ym))
-    out = (_patches(q)-xm) @ weights + ym
+    return weights, xm, ym
+
+
+def _lift(q, fit, linear=False):
+    weights, xm, ym = fit
+    c = q.shape[0]
+    if c*9 != weights.shape[0]:
+        raise ValueError("Query and reference channels must match")
+    x = _patches(q)
+    out = x @ weights if linear else (x-xm) @ weights + ym
     return out.reshape(*q.shape[1:], c, 2, 2).transpose(2, 0, 3, 1, 4).reshape(
         c, 2*q.shape[1], 2*q.shape[2])
+
+
+def _adjoint(errors, weights):
+    """Transpose the linear part, including repeated taps along the border."""
+    c, hh, ww = errors.shape
+    h, w = hh//2, ww//2
+    blocks = errors.reshape(c, h, 2, w, 2).transpose(1, 3, 0, 2, 4)
+    patches = (blocks.reshape(h*w, 4*c) @ weights.T).reshape(h, w, c, 3, 3)
+    padded = np.zeros((c, h+2, w+2))
+    for i in range(3):
+        for j in range(3):
+            padded[:, i:i+h, j:j+w] += patches[..., i, j].transpose(2, 0, 1)
+    # Fold rows first, then columns to include each corner exactly once.
+    padded[:, 1] += padded[:, 0]
+    padded[:, -2] += padded[:, -1]
+    padded[:, :, 1] += padded[:, :, 0]
+    padded[:, :, -2] += padded[:, :, -1]
+    return padded[:, 1:-1, 1:-1]
+
+
+def refine_lift(coarse, fine, start, target, region, *, ridge, damping, iterations, limit):
+    """Project a 2x or 4x target back into editable coarse features.
+
+    Fit on the aligned coarse/fine pair once. Return a corrected copy of
+    start and initial/final sums of squared target errors. region is H x W
+    in [0, 1]. Zero entries lock coarse cells. limit caps the absolute
+    adjustment per component before applying the region weights.
+    """
+    q, goal, mask = _features(start), _features(target), _real(region)
+    c, h, w = q.shape
+    if goal.shape not in ((c, 2*h, 2*w), (c, 4*h, 4*w)):
+        raise ValueError("Target must match channels and scale both axes by 2 or 4")
+    if mask.shape != (h, w) or np.any((mask < 0) | (mask > 1)):
+        raise ValueError("Expected spatial weights in [0, 1] on the start grid")
+    if any(_real(x).ndim or x <= 0 for x in (damping, limit)):
+        raise ValueError("Use positive scalar damping and limit")
+    if type(iterations) is not int or iterations < 1:
+        raise ValueError("Use a positive integer iteration budget")
+    fit = _fit_lift(coarse, fine, ridge)
+    twice = goal.shape[1] == 4*h
+
+    def project(x, linear=False):
+        y = _lift(x, fit, linear)
+        return _lift(y, fit, linear) if twice else y
+
+    def transpose(y):
+        x = _adjoint(y, fit[0])
+        return _adjoint(x, fit[0]) if twice else x
+
+    def norm2(x):
+        return float(np.sum(x*x))
+
+    with np.errstate(over="raise", invalid="raise", divide="raise"):
+        error = goal - project(q)
+        initial = norm2(error)
+        residual = mask * transpose(error)
+        energy = norm2(residual)
+        if energy == 0:
+            return q.copy(), (initial, initial)
+        threshold = energy * 1e-24
+        direction = residual
+        delta = np.zeros_like(q)
+        # Only the linear part belongs in the normal equations.
+        for _ in range(iterations):
+            effect = project(mask * direction, linear=True)
+            normal = mask * transpose(effect) + damping * direction
+            curvature = float(np.sum(direction * normal))
+            if curvature <= 0:
+                raise FloatingPointError("Insufficient precision for the damped solve")
+            step = energy / curvature
+            delta += step * direction
+            residual = residual - step * normal
+            new_energy = norm2(residual)
+            if new_energy <= threshold:
+                break
+            direction = residual + (new_energy / energy) * direction
+            energy = new_energy
+        # Shrink the whole update along the solved direction, preserving
+        # its relative amplitudes even if a single feature hits the cap.
+        peak = float(np.max(np.abs(delta)))
+        if peak > limit:
+            delta *= limit / peak
+        result = q + mask * delta
+        final = norm2(goal - project(result))
+        if final >= initial:
+            return q.copy(), (initial, initial)
+        return result, (initial, final)
 
 
 def _mean(a, radius):

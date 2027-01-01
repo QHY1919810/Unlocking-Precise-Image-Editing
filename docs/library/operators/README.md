@@ -6,7 +6,7 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
-**Viewpoint and light changes** · [Try five standalone feature operators](FLIGHT.md) from helicopter, cockpit and hangar experiments. [flight.py](flight.py) covers layered motion, camera rotation, visibility, a same-scene patch fit and detail protection. The original method-card archive remains separately available below.
+**Viewpoint and light changes** · [Try six NumPy feature operators](FLIGHT.md) from helicopter, cockpit and hangar experiments. [flight.py](flight.py) covers layered motion, camera rotation, visibility, a same-scene patch fit, [masked backprojection](FLIGHT.md#refine-coarse-features-against-a-fine-target) and detail protection. The original method-card archive remains separately available below.
 
 | Download | Contents | Intended use |
 |---|---|---|

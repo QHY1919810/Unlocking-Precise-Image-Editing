@@ -7,7 +7,8 @@ except ImportError:
     np = None
 else:
     from docs.library.operators.flight import (
-        cockpit_grid, detail_correction, flyover_grid, lift_features, sample_visible,
+        _adjoint, _fit_lift, _lift, cockpit_grid, detail_correction, flyover_grid,
+        lift_features, refine_lift, sample_visible,
     )
 
 
@@ -104,6 +105,93 @@ class FlightTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             detail_correction(self.x, self.x, self.x[0], radius=2,
                               floor=.01, gain_bounds=(.5, 1.5), limit=1)
+
+
+@unittest.skipIf(np is None, "Install NumPy for feature operator checks")
+class RefinementTests(unittest.TestCase):
+    def setUp(self):
+        self.rng = np.random.default_rng(41)
+        self.low = self.rng.normal(size=(2, 7, 10))
+        self.high = self.rng.normal(size=(2, 14, 20)) + 2
+        self.q = self.rng.normal(size=(2, 2, 3))
+        self.region = np.array([[0, 1, .5], [.2, .9, 0]])
+        self.options = dict(ridge=.1, damping=.4, iterations=30, limit=100)
+
+    def run_fit(self, target, **kw):
+        return refine_lift(self.low, self.high, self.q, target, self.region,
+                           **{**self.options, **kw})
+
+    def test_adjoint_including_degenerate_borders(self):
+        fit = _fit_lift(self.low, self.high, .1)
+        for shape in [(2, 1, 1), (2, 1, 5), (2, 4, 1), (2, 3, 5)]:
+            q = self.rng.normal(size=shape)
+            y = _lift(q, fit) - _lift(np.zeros_like(q), fit)
+            v = self.rng.normal(size=y.shape)
+            self.assertAlmostEqual(float(np.sum(v*y)), float(np.sum(q*_adjoint(v, fit[0]))))
+
+    def test_against_dense_regularized_solution(self):
+        for levels in (1, 2):
+            def project(x):
+                for _ in range(levels):
+                    x = lift_features(self.low, self.high, x, .1)
+                return x
+
+            baseline = project(self.q)
+            target = self.rng.normal(size=baseline.shape)
+            rhs = (target-baseline).ravel()
+            columns = []
+            for v in np.eye(self.q.size):
+                query = self.q + self.region*v.reshape(self.q.shape)
+                columns.append((project(query)-baseline).ravel())
+            a = np.stack(columns, axis=1)
+            ref = np.linalg.solve(a.T @ a + .4*np.eye(self.q.size), a.T @ rhs)
+            result, (before, after) = self.run_fit(target)
+            np.testing.assert_allclose(result, self.q+self.region*ref.reshape(self.q.shape),
+                                       rtol=1e-9, atol=1e-10)
+            self.assertAlmostEqual(before, float(rhs @ rhs))
+            self.assertAlmostEqual(after, float(np.sum((target-project(result))**2)))
+            self.assertLess(after, before)
+
+    def test_lock_cap_and_zero_residual(self):
+        old = self.q.copy()
+        target = lift_features(self.low, self.high, self.q, .1)
+        result, errors = self.run_fit(target)
+        np.testing.assert_array_equal(result, old)
+        self.assertEqual(errors, (0, 0))
+        result, (a, b) = self.run_fit(target+10, limit=.01)
+        self.assertLess(b, a)
+        self.assertTrue((np.abs(result-old) <= self.region*.01+1e-14).all())
+        np.testing.assert_array_equal(result[:, self.region == 0], old[:, self.region == 0])
+        self.region[:] = 0
+        result, (a, b) = self.run_fit(target+10)
+        self.assertEqual(a, b)
+        np.testing.assert_array_equal(result, old)
+        np.testing.assert_array_equal(self.q, old)
+
+    def test_locked_coarse_cell_does_not_lock_neighboring_fine_blocks(self):
+        self.q = np.zeros((2, 5, 5))
+        self.region = np.zeros((5, 5))
+        self.region[2, 2] = 1
+        baseline = lift_features(self.low, self.high, self.q, .1)
+        target = lift_features(self.low, self.high, self.q+self.region, .1)
+        result, _ = self.run_fit(target)
+        fine = lift_features(self.low, self.high, result, .1)
+        self.assertEqual(float(result[0, 2, 1]), 0)
+        self.assertTrue(np.any(fine[:, 4:6, 2:4] != baseline[:, 4:6, 2:4]))
+        np.testing.assert_array_equal(fine[:, :, :2], baseline[:, :, :2])
+
+    def test_invalid_solver_inputs(self):
+        target = np.zeros((2, 4, 6))
+        for kw in [dict(damping=0), dict(iterations=True), dict(iterations=-1),
+                   dict(limit=np.inf), dict(limit=-1), dict(ridge=0)]:
+            with self.assertRaises(ValueError):
+                self.run_fit(target, **kw)
+        for bad in [target[:, :, :-1], target[:1], target+np.nan]:
+            with self.assertRaises(ValueError):
+                self.run_fit(bad)
+        self.region[0, 0] = 1.01
+        with self.assertRaises(ValueError):
+            self.run_fit(target)
 
 
 if __name__ == "__main__":

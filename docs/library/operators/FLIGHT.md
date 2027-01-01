@@ -1,6 +1,6 @@
 # Viewpoint changes and detail protection
 
-[flight.py](flight.py) provides five independent NumPy operators adapted from three PIECE development cases. Use these as building blocks when the frame should remain still, scenery should move behind it, or a change of light should preserve a thin edge. All geometry, feature maps and masks come from the current task.
+[flight.py](flight.py) provides six NumPy operators adapted from three PIECE development cases. Use these as building blocks when the frame should remain still, scenery should move behind it, or a change of light should preserve a thin edge. All geometry, feature maps and masks come from the current task.
 
 | Problem | Function | Original program and relevant lines |
 |---|---|---|
@@ -8,6 +8,7 @@
 | The horizon should roll and pitch inside a fixed frame · 舱内视角变化 | `cockpit_grid` | [cockpit AM103, 102–130](../../../inference/scenes/cockpit/AM103/program.py#L102-L130) |
 | Fixed bars are duplicated in the moving view · 前景遮挡 | `sample_visible` | [AM103 window and wiper handling](../../../inference/scenes/cockpit/AM103/program.py#L102-L130) and [AN182 foreground protection](../../../inference/scenes/helicopter/AN182/program.py#L137-L173) |
 | A coarse feature map loses fine structure · 同景跨尺度拟合 | `lift_features` | [AN182 patch fit and lift](../../../inference/scenes/helicopter/AN182/program.py#L174-L205) |
+| Thin edges shift after a round trip between scales · 掩膜约束下的残差反投影 | `refine_lift` | [AN182 road](../../../inference/scenes/helicopter/AN182/program.py#L318-L359) and [display](../../../inference/scenes/helicopter/AN182/program.py#L425-L466) |
 | Thin markings drift as illumination changes · 重打光保细线 | `detail_correction` | [hangar AK101 local energy](../../../inference/scenes/hangar/AK101/program.py#L146-L159) and [correction](../../../inference/scenes/hangar/AK101/program.py#L256-L260) |
 
 ## Try an inverse map
@@ -42,6 +43,37 @@ Feature arrays use `(channels, height, width)`. The coordinate at `xy[y, x]` is 
 Given aligned maps of size `C × H × W` and `C × 2H × 2W`, call `lift_features(coarse, fine, query, ridge)`. It fits an affine map from each replicated-border 3 × 3 neighborhood to a 2 × 2 block. The regularizer multiplies the mean diagonal of the centered input Gram matrix. Use a positive value and a nonconstant reference. The temporary solve has dimension `9 * C`. For large maps, budget memory for the patch matrix before calling. The query can differ in spatial size, but must share the representation and channels. Compute a fresh fit for each scene.
 
 Hold out a spatial region with a gap between fit and evaluation patches. Compare error there to a simple nearest-neighbor lift. Verify the output block order and inspect small structures. An improved fit on the training patches alone cannot establish transfer.
+
+### Refine coarse features against a fine target
+
+Use `refine_lift` when a known fine target has lost a line or other structure after conversion to a coarse map. Fit on aligned features from the same scene. The target must have the same channels as the starting map, with twice or four times its width and height. A fourfold projection uses the same fitted map twice. Verify that it predicts both scales adequately.
+
+```python
+import numpy as np
+from docs.library.operators.flight import lift_features, refine_lift
+
+rng = np.random.default_rng(8)
+coarse = rng.normal(size=(1, 10, 12))
+fine = coarse.repeat(2, axis=1).repeat(2, axis=2)
+start = np.zeros((1, 5, 7))
+region = np.zeros(start.shape[1:])
+region[1:-1, 1:-1] = 1
+target = lift_features(coarse, fine, start + region, ridge=0.02)
+result, (before, after) = refine_lift(
+    coarse, fine, start, target, region,
+    ridge=0.02, damping=0.5, iterations=6, limit=0.3,
+)
+assert after < before
+assert np.array_equal(result[:, region == 0], start[:, region == 0])
+```
+
+Let `F` denote the fitted affine projection, `x` the starting map, and `M` the spatial weights in [0, 1]. Conjugate gradients approximately minimize
+`||F(x + M d) - target||² + damping * ||d||²` over corrections `d`.
+The transpose folds replicated border contributions back onto their original cells. The historical program discarded outer padding terms away from its area of interest. This adaptation also scales the entire correction down if its largest absolute component exceeds `limit`. It returns the original values if the total squared target error fails to decrease. The reported error pair excludes damping. Inspect local errors separately.
+
+**Protection scope.** A zero weight freezes the coarse cell. Its projected fine block can still change through neighboring 3 × 3 patches. For strict fine protection, map protected fine cells to their parent blocks, expand by one coarse cell in every direction, and repeat for each level before zeroing those region weights. Check the projected result. The target must be meaningful everywhere because the fit measures error across the entire output. A lower reconstruction error offers no guarantee of visual improvement.
+
+The solve uses one forward projection and transpose to initialize, at most one pair per iteration and one final projection. Each level materializes patch matrices. Start with small maps and few channels. The synthetic example checks consistency only.
 
 ### Preserve detail while changing light
 
