@@ -79,7 +79,7 @@ Our base model trails GPT-Image-2 by a wide margin in two published full-benchma
 
 **[Subpixel positioning in a PaintBench edit](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#geometry)** · The requested shift was 146.208 px. The program rounded it to 146 px and the heart’s [centroid](analysis/geometry.csv) moved 146.000 px, an absolute error of **0.208 px**. Position is only one part of the edit. [Boundary F1](analysis/pixels.csv) was 15.15% at a one-pixel tolerance and a CIE76 threshold of 5.
 
-<!-- verified-scores-v1 {"c3":{"h":39,"n":71,"passed":46,"time":"2027-01-01 10:41","v":["92.17","64.02","3.78","91.92","71.79","3.90","92.41","56.25","3.66","92.14","64.79","3.79"],"x":32},"pb":{"b":"5.87","d":"41.37","diag":18,"edit":"84.23","keep":"91.81","n":396,"pilot":20,"s":"47.25","time":"2027-01-01 11:26"},"ve":{"b":"18.37","d":"61.60","l":2,"n":214,"pilot":8,"s":"79.97","t":9,"time":"2027-01-01 11:18","w":203}} -->
+<!-- verified-scores-v1 {"c3":{"h":39,"n":71,"passed":46,"time":"2027-01-01 10:41","v":["92.17","64.02","3.78","91.92","71.79","3.90","92.41","56.25","3.66","92.14","64.79","3.79"],"x":32},"pb":{"b":"5.87","d":"41.37","diag":19,"edit":"84.23","keep":"91.81","n":396,"pilot":20,"s":"47.25","time":"2027-01-01 11:38"},"ve":{"b":"18.41","d":"61.65","l":2,"n":215,"pilot":8,"s":"80.06","t":9,"time":"2027-01-01 11:37","w":204}} -->
 **Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
@@ -88,19 +88,19 @@ We compare our selected edits with native Qwen on the same requests in VeriEdit-
 
 #### VeriEdit-Bench
 
-2027-01-01 11:18 UTC+8 · 214 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
+2027-01-01 11:37 UTC+8 · 215 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
 
 | Model | Cases | Cell-mean H |
 | --- | ---: | ---: |
-| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **214** | **79.97** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **215** | **80.06** |
 | GPT-Image-2 | 1,740 | 47.13 |
 | FireRed-Edit | 1,740 | 21.85 |
 | Qwen-Image-Edit-2511 | 1,740 | 20.47 |
-| Native Qwen-Image-Edit-2511 | 214 | 18.37 |
+| Native Qwen-Image-Edit-2511 | 215 | 18.41 |
 | Qwen-Image-Edit | 1,740 | 16.26 |
 | FLUX.2-dev | 1,740 | 13.11 |
 
-Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.60 points. Our edits won 203 times, tied 9 times and lost 2 times.
+Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.65 points. Our edits won 204 times, tied 9 times and lost 2 times.
 
 [Paper sample · 31 Dec 2026](analysis/veriedit.csv) · [Benchmark paper](https://arxiv.org/pdf/2610.04381v1#page=14)
 
@@ -129,7 +129,7 @@ H is the harmonic mean of edit fidelity, preservation, localization and magnitud
 
 #### PaintBench
 
-2027-01-01 11:26 UTC+8 · 396 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
+2027-01-01 11:38 UTC+8 · 396 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 19 diagnostic cases from mIoU. The published main track covers 1,920 requests.
 
 | Model | Cases | mIoU |
 | --- | ---: | ---: |
