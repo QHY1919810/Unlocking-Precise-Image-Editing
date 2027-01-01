@@ -2,7 +2,7 @@
 
 **Haoyu Qiu · Zhejiang University**
 
-[**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [**Experiment library**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) · [**Find an example**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#case-finder) · [**Download PIECE Skill**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/files/piece.zip) · [Hugging Face Space](https://huggingface.co/spaces/QHY111/Unlocking-Precise-Image-Editing) · [Abstract](docs/abstract.md) · [BibTeX](docs/piece.bib)
+[**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [**Verification video (34 s)**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#verification) · [**Experiment library**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) · [**Find an example**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#case-finder) · [**Download PIECE Skill**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/files/piece.zip) · [Hugging Face Space](https://huggingface.co/spaces/QHY111/Unlocking-Precise-Image-Editing) · [Abstract](docs/abstract.md) · [BibTeX](docs/piece.bib)
 
 **PIECE** stands for **Precise Image Editing through a Chain of Experiments**. For each editing request, a coding agent runs a **Chain of Experiments (CoE)**. It inspects local errors, revises the denoising program and tests it from the same initial noise. The base model **Qwen-Image-Edit-2511** stays frozen. No model training is required.
 
@@ -271,6 +271,19 @@ For example, in VeriEdit-Bench case `chart_0003`, the first revision corrected t
 
 The [margin check](analysis/chart_margins.csv) covers 551,520 pixels. The second revision scored 83.97 on the [benchmark](analysis/veriedit.csv). Several settings changed together, so this example cannot isolate the effect of the spatial constraint.
 
+### Fine-grained verification
+
+In C³-Edit 1187, the glass spire in B017 had visible seams and a detached tip. The agent revised the denoising program and ran B018 from the same initial noise. The material and structure checks both passed, bringing the self-review total from 17 to 19 out of 20. Some facial detail was still missing.
+
+<a href="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#verification">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/verification-poster.png">
+    <img src="docs/assets/verification-en.gif" alt="PIECE checks the spire in B017, revises the program and repeats all 20 checks in B018. Watch the English video with playback controls.">
+  </picture>
+</a>
+
+[Watch the 34-second video](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#verification) · [Inspect the programs](inference/CASES.md#market-trials) · [Compare all 20 checks](inference/benchmarks/c3_0049/reviews.csv)
+
 ## Paired results
 
 **Paper sample · 31 December 2026.** Each row compares the native output with the selected output for the same requests. The means give equal weight to task groups. The last three columns count individual requests.
@@ -306,7 +319,7 @@ The verifier checks the file digests in `SHA256SUMS`, recomputes the headline fi
 
 The [analysis directory](analysis/) contains the manuscript's 26 ancillary files for recalculation from stored measurements. The replay release covers selected cases. The larger code library also includes historical and source-only trials. Generating images requires compatible GPUs, the specified model weights and the original input. The optional [pixel measurement functions](analysis/pixel_metrics.py) require NumPy, aligned images and the PaintBench color conversion function.
 
-See the [source and measurement notes](analysis/README.md) for benchmark versions and evaluation details. The analysis snapshot excludes benchmark images. The project page separately includes 12 benchmark inputs, their original instructions, the selected outputs and two additional PaintBench pairs, with source information in the page footer. Private correspondence and model weights are excluded. The [method history](analysis/method_history.md) describes the author's research decisions, the role of coding assistants and how the protocol evolved.
+See the [source and measurement notes](analysis/README.md) for benchmark versions and evaluation details. The analysis snapshot excludes benchmark images. The project page separately includes 12 benchmark inputs, their original instructions, the selected outputs and two additional PaintBench pairs, with source information in the page footer. The verification video and GIF revisit C³-Edit 1187 (Zhang et al.) and show trial B017 alongside the selected B018. Private correspondence and model weights are excluded. The [method history](analysis/method_history.md) describes the author's research decisions, the role of coding assistants and how the protocol evolved.
 
 ## License
 
