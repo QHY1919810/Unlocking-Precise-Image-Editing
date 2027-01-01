@@ -20,9 +20,9 @@
       "losses": 2
     },
     "PaintBench": {
-      "updated_at": "2027-01-01T22:25:00+08:00",
+      "updated_at": "2027-01-01T22:29:00+08:00",
       "paired": true,
-      "cases": 449,
+      "cases": 450,
       "pilot_cases_included": 20,
       "full_benchmark_cases": 1920,
       "metric": "mIoU_percent",
@@ -31,7 +31,7 @@
       "native": 5.67,
       "difference_points": 41.34,
       "diagnostics_excluded": 21,
-      "editing_accuracy_percent": 84.22,
+      "editing_accuracy_percent": 84.23,
       "preservation_accuracy_percent": 91.83
     },
     "C3-Edit": {
