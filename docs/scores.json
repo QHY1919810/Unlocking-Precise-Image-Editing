@@ -20,28 +20,28 @@
       "losses": 2
     },
     "PaintBench": {
-      "updated_at": "2027-01-01T18:59:00+08:00",
+      "updated_at": "2027-01-01T19:07:00+08:00",
       "paired": true,
-      "cases": 430,
+      "cases": 431,
       "pilot_cases_included": 20,
       "full_benchmark_cases": 1920,
       "metric": "mIoU_percent",
       "equal_weight_groups": 20,
-      "piece": 47.14,
+      "piece": 47.16,
       "native": 5.69,
-      "difference_points": 41.45,
+      "difference_points": 41.47,
       "diagnostics_excluded": 20,
-      "editing_accuracy_percent": 84.33,
-      "preservation_accuracy_percent": 91.86
+      "editing_accuracy_percent": 84.34,
+      "preservation_accuracy_percent": 91.85
     },
     "C3-Edit": {
-      "updated_at": "2027-01-01T18:57:00+08:00",
+      "updated_at": "2027-01-01T19:08:00+08:00",
       "paired": false,
       "hard": {
-        "ISR_percent": 91.41,
-        "SIA_percent": 69.57,
+        "ISR_percent": 91.06,
+        "SIA_percent": 68.09,
         "TAP_out_of_5": 3.83,
-        "cases": 46,
+        "cases": 47,
         "full_split_cases": 384
       },
       "extreme": {
@@ -52,15 +52,15 @@
         "full_split_cases": 285
       },
       "equal_weight_hard_extreme": {
-        "ISR_percent": 91.36,
-        "SIA_percent": 60.46,
+        "ISR_percent": 91.19,
+        "SIA_percent": 59.72,
         "TAP_out_of_5": 3.77
       },
       "all_scored_case_mean": {
-        "ISR_percent": 91.37,
-        "SIA_percent": 61.45,
+        "ISR_percent": 91.17,
+        "SIA_percent": 60.71,
         "TAP_out_of_5": 3.77,
-        "cases": 83,
+        "cases": 84,
         "all_passed": 51
       }
     }
