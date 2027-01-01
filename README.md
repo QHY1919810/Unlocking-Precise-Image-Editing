@@ -79,7 +79,7 @@ Our base model trails GPT-Image-2 by a wide margin in two published full-benchma
 
 **[Subpixel positioning in a PaintBench edit](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#geometry)** · The requested shift was 146.208 px. The program rounded it to 146 px and the heart’s [centroid](analysis/geometry.csv) moved 146.000 px, an absolute error of **0.208 px**. Position is only one part of the edit. [Boundary F1](analysis/pixels.csv) was 15.15% at a one-pixel tolerance and a CIE76 threshold of 5.
 
-<!-- verified-scores-v1 {"c3":{"h":39,"n":71,"passed":46,"time":"2027-01-01 10:41","v":["92.17","64.02","3.78","91.92","71.79","3.90","92.41","56.25","3.66","92.14","64.79","3.79"],"x":32},"pb":{"b":"5.87","d":"41.38","diag":18,"edit":"84.22","keep":"91.81","n":395,"pilot":20,"s":"47.25","time":"2027-01-01 11:09"},"ve":{"b":"18.37","d":"61.60","l":2,"n":214,"pilot":8,"s":"79.97","t":9,"time":"2027-01-01 11:18","w":203}} -->
+<!-- verified-scores-v1 {"c3":{"h":39,"n":71,"passed":46,"time":"2027-01-01 10:41","v":["92.17","64.02","3.78","91.92","71.79","3.90","92.41","56.25","3.66","92.14","64.79","3.79"],"x":32},"pb":{"b":"5.87","d":"41.37","diag":18,"edit":"84.23","keep":"91.81","n":396,"pilot":20,"s":"47.25","time":"2027-01-01 11:26"},"ve":{"b":"18.37","d":"61.60","l":2,"n":214,"pilot":8,"s":"79.97","t":9,"time":"2027-01-01 11:18","w":203}} -->
 **Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
@@ -129,23 +129,23 @@ H is the harmonic mean of edit fidelity, preservation, localization and magnitud
 
 #### PaintBench
 
-2027-01-01 11:09 UTC+8 · 395 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
+2027-01-01 11:26 UTC+8 · 396 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
 
 | Model | Cases | mIoU |
 | --- | ---: | ---: |
-| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **395** | **47.25%** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **396** | **47.25%** |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 1,920 | 17.10% |
 | GPT-Image-2 | 1,920 | 16.30% |
 | Nano Banana 1<br>Gemini 2.5 Flash Image | 1,920 | 11.10% |
 | Qwen-Image-Edit-2511 | 1,920 | 6.70% |
-| Native Qwen-Image-Edit-2511 | 395 | 5.87% |
+| Native Qwen-Image-Edit-2511 | 396 | 5.87% |
 | BAGEL | 1,920 | 5.00% |
 | FLUX.2-dev | 1,920 | 4.60% |
 | FLUX.1-Kontext-dev | 1,920 | 3.90% |
 | LongCat-Image-Edit | 1,920 | 3.60% |
 | FLUX.2-klein-9B | 1,920 | 3.50% |
 
-The change in mIoU versus native Qwen-Image-Edit-2511 was +41.38 percentage points. The selected edits reached 84.22% editing accuracy and 91.81% preservation accuracy.
+The change in mIoU versus native Qwen-Image-Edit-2511 was +41.37 percentage points. The selected edits reached 84.23% editing accuracy and 91.81% preservation accuracy.
 
 [Paper sample · 31 Dec 2026](analysis/paintbench.csv) · [Benchmark paper](https://arxiv.org/pdf/2606.00188v1#page=9) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
 
