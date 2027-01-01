@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Texture across overlapping crops** · [Align multiscale texture and protect other materials](TEXTURE.md) with [two NumPy functions](texture.py) adapted from earlier street-scene experiments.
+
 **Fixed marks on moving fields** · [Move a background behind an indicator without duplicating it](OVERLAY.md) using the [transition fit and overlay transport](overlay.py) adapted from the cockpit experiment.
 
 **Window light and highlights** · [Estimate directional spill, compare two reference patches and isolate bright detail](ILLUMINATION.md) with [three NumPy functions](illumination.py) from the cockpit and hangar experiments.
