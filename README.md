@@ -2,13 +2,33 @@
 
 **Haoyu Qiu · Zhejiang University**
 
-[**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [**Verification video (34 s)**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#verification) · [**Experiment library**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) · [**Find an example**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#case-finder) · [**Download PIECE Skill**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/files/piece.zip) · [Hugging Face Space](https://huggingface.co/spaces/QHY111/Unlocking-Precise-Image-Editing) · [Abstract](docs/abstract.md) · [BibTeX](docs/piece.bib)
+[**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [**Verification video (34 s)**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#verification) · [**Algorithm library for agents**](#algorithm-library-for-agents) · [**Experiment library**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) · [**Find an example**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#case-finder) · [**Download PIECE Skill**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/files/piece.zip) · [Hugging Face Space](https://huggingface.co/spaces/QHY111/Unlocking-Precise-Image-Editing) · [Abstract](docs/abstract.md) · [BibTeX](docs/piece.bib)
 
 **PIECE** stands for **Precise Image Editing through a Chain of Experiments**. For each editing request, a coding agent runs a **Chain of Experiments (CoE)**. It inspects local errors, revises the denoising program and tests it from the same initial noise. The base model **Qwen-Image-Edit-2511** stays frozen. No model training is required.
+
+## Algorithm library for agents
 
 <!-- piece-library-start -->
 **Reusing code with an AI agent?** [Search 5,865 revisions](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) from 4,431 distinct Python sources. [Browse 60 newly extracted functions](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/#skills) with their original trials, dependencies and transfer checks. Updated 2027-01-02 with the research briefings. The [library](docs/library/README.md) includes earlier studies, source-only attempts and separate comparisons. Counts are independent of benchmark scores.
 <!-- piece-library-end -->
+
+Search by the edit you need or the error you see. The [agent guide](AGENTS.md) lists the available tools.
+
+| What do you need? | Where to look | Offline search |
+| --- | --- | --- |
+| A technique for protecting text | [Method cards and NumPy operators](docs/library/operators/README.md) | `python .agents/skills/piece/scripts/find_method.py text --code --json` |
+| A function to adapt | [Extracted functions and dependencies](docs/library/learned.json) | `python .agents/skills/piece/scripts/find_learned.py translation --limit 3 --json` |
+| A complete editing program | [Trial catalog](docs/library/index.json) | `python .agents/skills/piece/scripts/find_code.py chart recolor --limit 3 --json` |
+
+**Example — move an object while preserving its background.** Run this from the repository root with Python 3.10+. It verifies and prints the `transport` function from `paint_0418`, revision `B001`, without running the archived program or loading a model.
+
+```sh
+python .agents/skills/piece/scripts/find_learned.py --show 8dcebf63471bd3f6
+```
+
+For your image, convert the requested pixel displacement to the feature grid. Test on a copy because `transport` updates `anchor` in place. [Measure the displacement](docs/library/helpers/README.md) and inspect the area the object left behind.
+
+Record the source ID, what you adapted and whether the code ran. Verify the target change and check for unintended edits before reporting a successful transfer.
 
 ## Quick start
 
@@ -32,8 +52,6 @@ The first check covers **64 programs for 26 requests**. The second shows two req
 | Study the method and results | [Method](docs/method.md) · [Live subsets and published baselines](#published-baselines) · [Frozen analysis](#run-the-analysis) |
 
 ## Reuse image editing code
-
-[New agent skills](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/#skills) link each extracted function to its original case, lines of code, external names and a transfer check. Try `python .agents/skills/piece/scripts/find_learned.py --json`. Read excerpts as starting points for adaptation. Static extraction does not measure quality.
 
 | Task | Source and practical guide |
 | --- | --- |
