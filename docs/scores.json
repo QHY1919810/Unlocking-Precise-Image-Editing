@@ -35,7 +35,7 @@
       "preservation_accuracy_percent": 91.8
     },
     "C3-Edit": {
-      "updated_at": "2027-01-01T23:39:00+08:00",
+      "updated_at": "2027-01-02T00:55:00+08:00",
       "paired": false,
       "hard": {
         "ISR_percent": 90.58,
@@ -45,23 +45,23 @@
         "full_split_cases": 384
       },
       "extreme": {
-        "ISR_percent": 90.58,
-        "SIA_percent": 47.5,
-        "TAP_out_of_5": 3.7,
-        "cases": 40,
+        "ISR_percent": 90.81,
+        "SIA_percent": 48.78,
+        "TAP_out_of_5": 3.73,
+        "cases": 41,
         "full_split_cases": 285
       },
       "equal_weight_hard_extreme": {
-        "ISR_percent": 90.58,
-        "SIA_percent": 57.09,
-        "TAP_out_of_5": 3.75
+        "ISR_percent": 90.7,
+        "SIA_percent": 57.73,
+        "TAP_out_of_5": 3.77
       },
       "all_scored_case_mean": {
-        "ISR_percent": 90.58,
-        "SIA_percent": 58.24,
-        "TAP_out_of_5": 3.76,
-        "cases": 91,
-        "all_passed": 53
+        "ISR_percent": 90.68,
+        "SIA_percent": 58.7,
+        "TAP_out_of_5": 3.77,
+        "cases": 92,
+        "all_passed": 54
       }
     }
   },
