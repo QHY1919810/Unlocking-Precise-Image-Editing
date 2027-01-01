@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw a yellow circle from a center and a boundary point · PIECE</title>
+<meta name="description" content="PaintBench paint_0132 · B001 on frozen Qwen-Image-Edit-2511. Convert both percentage coordinates to content pixels before adding padding. Use the distance between the points as the radius. Verify occlusion and clipping at the canvas edge.">
+<link rel="canonical" href="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/paint_0132.html">
+<meta property="og:title" content="Draw a yellow circle from a center and a boundary point · PIECE">
+<meta property="og:description" content="PaintBench paint_0132 · B001 on frozen Qwen-Image-Edit-2511. Convert both percentage coordinates to content pixels before adding padding. Use the distance between the points as the radius. Verify occlusion and clipping at the canvas edge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/paint_0132.html"><meta property="og:image" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/assets/paint-0132-ours.png">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/paint_0132.html", "name": "Draw a yellow circle from a center and a boundary point", "description": "PaintBench paint_0132 · B001 on frozen Qwen-Image-Edit-2511. Convert both percentage coordinates to content pixels before adding padding. Use the distance between the points as the radius. Verify occlusion and clipping at the canvas edge.", "inLanguage": ["en", "zh"], "@type": "TechArticle", "keywords": ["geometry", "circle", "coordinates", "几何", "坐标"], "identifier": "paint_0132/B001", "about": {"@type": "SoftwareSourceCode", "name": "PIECE paint_0132 B001", "codeRepository": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing", "url": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0132/B001/program.py", "programmingLanguage": "Python"}, "image": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/assets/paint-0132-ours.png"}</script>
+</head>
+<body>
+<nav aria-label="Project">
+<a href="../index.html"><img width="32" height="32" src="../mark.svg" alt="">PIECE</a>
+<a href="index.html">Cases</a><a href="../library/">Library</a><a href="../files/piece.zip">Skill ZIP</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing">GitHub</a></nav>
+<main><header>
+<div class="meta"><span>PaintBench</span><span>paint_0132 / B001</span>
+<span>Selected</span><span>1 GPU for generation</span></div>
+<h1>Draw a yellow circle from a center and a boundary point</h1><p lang="zh">按给定圆心与边界点画黄色圆形</p></header><div class="pair"><figure><a href="../assets/paint-0132-input.png"><img src="../assets/paint-0132-input.png"
+alt="Original input · Draw a yellow circle from a center and a boundary point"></a><figcaption>Original input · <span lang="zh">原图</span></figcaption></figure><figure><a href="../assets/paint-0132-ours.png"><img src="../assets/paint-0132-ours.png"
+alt="Selected edit · B001 · Draw a yellow circle from a center and a boundary point"></a><figcaption>Selected edit · B001 · <span lang="zh">选定结果</span></figcaption></figure></div><div class="links"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0132/B001/program.py#L135">Read program.py · L135</a>
+<a href="https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0132/B001/program.py">Raw Python</a><a href="https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0132/B001/request.json">Request JSON</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/adaptation.md">Adapt to another image</a></div><h2>What to adapt <span lang="zh">迁移与检查要点</span></h2><div class="notes"><p>Convert both percentage coordinates to content pixels before adding padding. Use the distance between the points as the radius. Verify occlusion and clipping at the canvas edge.</p><p lang="zh">先把两组百分比换成内容区域内的像素坐标，再加补边偏移。以两点距离为半径，核对遮挡顺序和画布边缘裁剪。</p></div><h2>Check the files offline <span lang="zh">离线检查</span></h2><div class="notes"><p>From the repository root, use Python 3.10+ to check the archived files and original input. This step runs on CPU and generates no image.</p><p lang="zh">在仓库根目录用 Python 3.10 或更高版本核对存档文件和原图。此步骤只需 CPU，不会生成图片。</p></div><pre><code>python inference/run.py replay paint_0132 --revision B001 --check-only</code></pre><div class="notes"><p>PIECE keeps Qwen-Image-Edit-2511 frozen. For another image, start a new experiment. Recompute source-specific parameters and review each revision against the same input.</p><p lang="zh">PIECE 冻结 Qwen-Image-Edit-2511。更换图片时请新建实验，重算与原图相关的参数，每轮都用同一张原图复核。</p></div><div class="links"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/inference/README.md">GPU setup</a><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/AGENTS.md">Agent guide</a><a href="../index.html#case-finder">Search more cases</a></div></main>
+<footer><span>Haoyu Qiu · Zhejiang University</span>
+<a href="../cases.json">Cases JSON</a><a href="../library/index.json">Library JSON</a>
+<a href="../llms.txt">Agent index</a><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/README.md#license">License</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/CITATION.cff">Citation</a></footer>
+</body></html>

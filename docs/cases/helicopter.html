@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show a flyover and an explosion from a helicopter cockpit · PIECE</title>
+<meta name="description" content="Development scenes helicopter · AN182 on frozen Qwen-Image-Edit-2511. Distinguish the moving exterior from the fixed cockpit. Refit the street and façade geometry for a new view. Check the center of the frame, smoke direction and instrument alignment separately.">
+<link rel="canonical" href="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/helicopter.html">
+<meta property="og:title" content="Show a flyover and an explosion from a helicopter cockpit · PIECE">
+<meta property="og:description" content="Development scenes helicopter · AN182 on frozen Qwen-Image-Edit-2511. Distinguish the moving exterior from the fixed cockpit. Refit the street and façade geometry for a new view. Check the center of the frame, smoke direction and instrument alignment separately.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/helicopter.html"><meta property="og:image" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/assets/helicopter-ours.png">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/helicopter.html", "name": "Show a flyover and an explosion from a helicopter cockpit", "description": "Development scenes helicopter · AN182 on frozen Qwen-Image-Edit-2511. Distinguish the moving exterior from the fixed cockpit. Refit the street and façade geometry for a new view. Check the center of the frame, smoke direction and instrument alignment separately.", "inLanguage": ["en", "zh"], "@type": "TechArticle", "keywords": ["viewpoint", "flyover", "helicopter"], "identifier": "helicopter/AN182", "about": {"@type": "SoftwareSourceCode", "name": "PIECE helicopter AN182", "codeRepository": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing", "url": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/helicopter/AN182/program.py", "programmingLanguage": "Python"}, "image": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/assets/helicopter-ours.png"}</script>
+</head>
+<body>
+<nav aria-label="Project">
+<a href="../index.html"><img width="32" height="32" src="../mark.svg" alt="">PIECE</a>
+<a href="index.html">Cases</a><a href="../library/">Library</a><a href="../files/piece.zip">Skill ZIP</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing">GitHub</a></nav>
+<main><header>
+<div class="meta"><span>Development scenes</span><span>helicopter / AN182</span>
+<span>Illustrative</span><span>2 GPUs for generation</span></div>
+<h1>Show a flyover and an explosion from a helicopter cockpit</h1><p lang="zh">直升机飞越街道，座舱视角的爆炸效果</p></header><div class="pair"><figure><a href="../assets/helicopter-input.png"><img src="../assets/helicopter-input.png"
+alt="Original input · Show a flyover and an explosion from a helicopter cockpit"></a><figcaption>Original input · <span lang="zh">原图</span></figcaption></figure><figure><a href="../assets/helicopter-ours.png"><img src="../assets/helicopter-ours.png"
+alt="Illustrative edit · AN182 · Show a flyover and an explosion from a helicopter cockpit"></a><figcaption>Illustrative edit · AN182 · <span lang="zh">示意结果</span></figcaption></figure></div><div class="links"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/helicopter/AN182/program.py#L115">Read program.py · L115</a>
+<a href="https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/helicopter/AN182/program.py">Raw Python</a><a href="https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/helicopter/AN182/request.json">Request JSON</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/adaptation.md">Adapt to another image</a></div><h2>What to adapt <span lang="zh">迁移与检查要点</span></h2><div class="notes"><p>Distinguish the moving exterior from the fixed cockpit. Refit the street and façade geometry for a new view. Check the center of the frame, smoke direction and instrument alignment separately.</p><p lang="zh">区分变化的外景和固定的座舱。按新视角重新估计街道和立面几何，分别检查画面中心、烟迹方向与仪表位置。</p></div><h2>Check the files offline <span lang="zh">离线检查</span></h2><div class="notes"><p>From the repository root, use Python 3.10+ to check the archived files and original input. This step runs on CPU and generates no image.</p><p lang="zh">在仓库根目录用 Python 3.10 或更高版本核对存档文件和原图。此步骤只需 CPU，不会生成图片。</p></div><pre><code>python inference/run.py replay helicopter --revision AN182 --check-only</code></pre><div class="notes"><p>PIECE keeps Qwen-Image-Edit-2511 frozen. For another image, start a new experiment. Recompute source-specific parameters and review each revision against the same input.</p><p lang="zh">PIECE 冻结 Qwen-Image-Edit-2511。更换图片时请新建实验，重算与原图相关的参数，每轮都用同一张原图复核。</p></div><div class="links"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/inference/README.md">GPU setup</a><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/AGENTS.md">Agent guide</a><a href="../index.html#case-finder">Search more cases</a></div></main>
+<footer><span>Haoyu Qiu · Zhejiang University</span>
+<a href="../cases.json">Cases JSON</a><a href="../library/index.json">Library JSON</a>
+<a href="../llms.txt">Agent index</a><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/README.md#license">License</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/CITATION.cff">Citation</a></footer>
+</body></html>

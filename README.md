@@ -2,9 +2,11 @@
 
 **Haoyu Qiu · Zhejiang University**
 
-[**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [**Find an example**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#case-finder) · [**Download PIECE Skill**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/files/piece.zip) · [Hugging Face Space](https://huggingface.co/spaces/QHY111/Unlocking-Precise-Image-Editing) · [Abstract](docs/abstract.md) · [BibTeX](docs/piece.bib)
+[**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [**Experiment library**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) · [**Find an example**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#case-finder) · [**Download PIECE Skill**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/files/piece.zip) · [Hugging Face Space](https://huggingface.co/spaces/QHY111/Unlocking-Precise-Image-Editing) · [Abstract](docs/abstract.md) · [BibTeX](docs/piece.bib)
 
 **PIECE** stands for **Precise Image Editing through a Chain of Experiments**. For each editing request, a coding agent runs a **Chain of Experiments (CoE)**. It inspects local errors, revises the denoising program and tests it from the same initial noise. The base model **Qwen-Image-Edit-2511** stays frozen. No model training is required.
+
+**Reusing code with an AI agent?** [Search editing programs](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) by operation or failure, inspect an earlier revision and check the result on your own input. The [source snapshot](docs/library/README.md) covers **5,214 revision records and 3,915 distinct Python sources** across PIECE, earlier studies and separate comparisons. It includes incomplete trials. These counts are separate from benchmark scores.
 
 ## Quick start
 
@@ -27,9 +29,27 @@ The first check covers **64 programs for 26 requests**. The second shows two req
 | Reproduce a saved trial | [Single-GPU setup, verified weights and Docker](inference/README.md#local-backend) · [Replay](inference/README.md#replaying-a-program) |
 | Study the method and results | [Method](docs/method.md) · [Live subsets and published baselines](#published-baselines) · [Frozen analysis](#run-the-analysis) |
 
+## Reuse image editing code
+
+| Task | Source and practical guide |
+| --- | --- |
+| Move, rotate or resize an object | [Translation and centroid measurement](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/paint_0046.html) · [Pivot rotation](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/paint_0071.html) · [Horizontal scaling](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/paint_0273.html) |
+| Protect text, recolor charts or relight a scene | [44 method cards and 24 NumPy functions](docs/library/operators/README.md) · [Chart revision](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/chart_0003.html) · [26 bilingual guides](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/) |
+| Measure motion or background changes | [495 inspection sources and excerpts](docs/library/helpers/README.md) · [Local measurement script](docs/library/helpers/measure.py) |
+| Adapt historical code | [653 indexed function excerpts](docs/library/operators/snippets.json) · [Ten earlier agent versions](docs/library/operators/README.md) · [Program archives](docs/library/) |
+| Retrieve structured data | [Agent index](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/llms.txt) · [Trial catalog](docs/library/index.json) · [Method catalog](docs/library/operators/index.json) · [Inspection catalog](docs/library/helpers/index.json) |
+
+Read an operator for protecting text strokes and inspect a chart recoloring program offline. These commands verify and print code without executing the historical program.
+
+~~~sh
+python .agents/skills/piece/scripts/find_method.py --id 02 --show
+python .agents/skills/piece/scripts/find_code.py chart recolor --json
+python .agents/skills/piece/scripts/find_code.py --collection veriedit-full --case chart_0003 --revision B002 --show
+~~~
+
 ## Use the PIECE Skill
 
-Open this checkout in Codex and invoke **`$piece`**. The [skill](.agents/skills/piece/SKILL.md) is in `.agents/skills/piece/`. For use in another project, extract the [ZIP](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/files/piece.zip) into that project's `.agents/skills/` so the file is `.agents/skills/piece/SKILL.md`. The standalone download includes the offline finder. Running experiments also requires this repository and the local backend.
+Open this checkout in Codex and invoke **`$piece`**. The [skill](.agents/skills/piece/SKILL.md) is in `.agents/skills/piece/`. For use in another project, extract the [ZIP](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/files/piece.zip) into that project's `.agents/skills/` so the file is `.agents/skills/piece/SKILL.md`. The standalone download includes offline trial and case search, method cards, NumPy examples and tests. Full trial sources are available in the checkout or by an explicit download. Running experiments also requires this repository and the local backend.
 
 > $piece Find a single-GPU example that moves a heart horizontally. Verify its input without running the model, then explain what to change for my image.
 
@@ -280,7 +300,7 @@ The verifier checks the file digests in `SHA256SUMS`, recomputes the headline fi
 
 ## Scope and attribution
 
-The [analysis directory](analysis/) contains the manuscript's 26 ancillary files for recalculation from stored measurements. The separate inference release covers selected cases. Generating images requires compatible GPUs, the specified model weights and the original input. The optional [pixel measurement functions](analysis/pixel_metrics.py) require NumPy, aligned images and the PaintBench color conversion function.
+The [analysis directory](analysis/) contains the manuscript's 26 ancillary files for recalculation from stored measurements. The replay release covers selected cases. The larger code library also includes historical and source-only trials. Generating images requires compatible GPUs, the specified model weights and the original input. The optional [pixel measurement functions](analysis/pixel_metrics.py) require NumPy, aligned images and the PaintBench color conversion function.
 
 See the [source and measurement notes](analysis/README.md) for benchmark versions and evaluation details. The analysis snapshot excludes benchmark images. The project page separately includes 12 benchmark inputs, their original instructions, the selected outputs and two additional PaintBench pairs, with source information in the page footer. Private correspondence and model weights are excluded. The [method history](analysis/method_history.md) describes the author's research decisions, the role of coding assistants and how the protocol evolved.
 

@@ -1,0 +1,59 @@
+# PIECE image inspection helpers
+
+A coding agent working on a precise image edit can measure where an object moved, look for changes in protected regions, then inspect a related experiment before modifying the next denoising program. These tools work locally without a GPU, network requests or model weights.
+
+* [measure.py](measure.py) compares your own aligned images. It needs NumPy and Pillow.
+* [lookup.py](lookup.py) searches [495 inspection sources](index.json) from three benchmarks with Python 3.10+ and the standard library. It can print a source file directly from [helpers.tar.xz](helpers.tar.xz) after checking both hashes.
+* [SHA256SUMS](SHA256SUMS) covers the index, source archive, scripts and guide.
+
+## Measure motion and preservation on your own image
+
+Run from the repository root. The included PaintBench heart example uses the full 1280 × 960 canvas. Its requested movement is 15.23% of the 960-pixel content width.
+
+```sh
+python docs/library/helpers/measure.py docs/assets/heart-input.png docs/assets/heart-selected.png --color 255 255 0 --tolerance 35 --expected 146.208 0 --region 720 410 1041 591
+```
+
+The output is JSON. Here the horizontal shift is 145.999762 pixels, with a signed error of −0.208238 pixels. The selected yellow mask contains 14,660 pixels, compared with 14,729 in the source. A small centroid error can coexist with shape changes. The [frozen measurements](../../../analysis/geometry.csv) use unpadded coordinates, so both horizontal centroids differ by the same 160-pixel offset.
+
+For a new case, use single-frame opaque images on the same grid. Apply orientation and align them first. Choose a distinctive target color and an editable rectangle enclosing the original and intended positions. Record the settings before comparing revisions.
+
+| JSON field | Interpretation |
+| --- | --- |
+| `changed_grid` | Counts pixels where any channel changed by more than `--change` (default 5 on 8-bit RGB). Rows go top to bottom. Columns go left to right. `--grid` defaults to 4 cells on each axis. |
+| `protected` | With `--region LEFT TOP RIGHT BOTTOM`, counts changes and reports mean absolute error in RGB levels across all pixels outside the editable rectangle. Right and bottom are exclusive. |
+| `target` | With `--color R G B`, selects pixels **anywhere** within `--tolerance` per channel (default 30). The example's 35 gives R and G ≥ 220 and B ≤ 35. Multiple matching objects share one mask. |
+| `target.shift_xy` | Edited centroid minus source centroid in pixel units. Right and down are positive. `--expected DX DY` also reports observed minus expected. An empty mask produces null displacement. |
+| `target.*.edge_pixels` | Counts mask pixels with at least one non-mask four-connected neighbor. Pixels beyond the canvas count as background. This count alone cannot measure boundary alignment. |
+
+These are revision diagnostics. Keep official benchmark metrics separate. Inspect the candidate visually when another object shares the target color, a shape is clipped or the background changes.
+
+## Find the code behind a check
+
+```sh
+python docs/library/helpers/lookup.py heart shift --json
+python docs/library/helpers/lookup.py 图表 保留 --limit 3
+python docs/library/helpers/lookup.py --show PaintBench-Full/paint_0046/inspect_case.py
+```
+
+Use space-separated terms. All terms must match. The finder checks the path, top-level function names, topic labels and source form. Use `--limit 0 --json` to return all matching records. Examples include `components`, `orientation`, `radial`, `edges`, `histogram`, `scanlines`, `grid`, `palette`, `crop` and `preservation`. Topic labels come from code patterns and may need confirmation by reading the source.
+
+| Editing problem | Source path for `--show` | What to reuse |
+| --- | --- | --- |
+| Move an object and preserve its surroundings | `PaintBench-Full/paint_0046/inspect_case.py` | Palette assignments, centroid change, overlap at the old position and a grid outside the swept region |
+| Count separate shapes | `PaintBench-Pilot/paint_0004/inspect_case.py` | Four-connected components and area in content coordinates |
+| Measure a ring | `PaintBench-Full/paint_0128/radial.py` | Annular color statistics and radial sampling around a chosen center |
+| Recolor a chart while keeping margins clear | `VeriEdit-Full/chart_0003/inspect_chart.py` | Source ink colors, tick windows and stray pixels near the border |
+| Check label spacing and line widths | `VeriEdit-Full/chart_0054/measure.py` | Group neighboring occupied columns and measure occupied spans |
+| Compare small scene details on different grids | `C3-Edit-Full/c3_0044/inspect_case.py` | Map a crop to a second image and inspect both at a common scale |
+
+## Coverage and reuse
+
+The archive contains 495 files across 367 distinct case names. The sources span PaintBench (248), VeriEdit-Bench (214) and C³-Edit (33), including pilot or earlier runs where available. A case can have several checks. The same case name can appear in more than one run. These counts describe source files and do not count benchmark scores, successful edits or distinct algorithms.
+
+`index.json` records the archive digest and a `records` array. Each record contains `path`, `collection`, `case`, `topics`, `functions`, `sha256` and `form`. The path uniquely identifies the file inside the archive.
+
+* `script` (172 files) retains the original computational statements with normalized formatting. These scripts can expect experiment-specific input trees and verification records.
+* `excerpt` (323 files) retains inspection code after removing local bookkeeping, writes, machine bindings or supporting infrastructure. Excerpts may contain unresolved identifiers. Supply your own inputs and extract the measurement you need.
+
+Use `--show` to **read** the historical sources. It does not extract or execute them. Adapt the relevant calculation to your region, palette and resolution, then validate it on a known pair. Do not run an archive member as an unattended job. No source images, case receipts, private run logs, evaluator answers or model weights are bundled here. See the [MIT license for original project code](../../../LICENSE).

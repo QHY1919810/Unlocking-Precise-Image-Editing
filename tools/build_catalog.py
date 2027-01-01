@@ -144,12 +144,31 @@ def main():
                 raise SystemExit(f"Stale catalog: {path}")
         else:
             path.write_bytes(encoded)
+    library = ROOT / "docs/library"
+    for name, source in [
+        ("library.json", "index.json"),
+        ("operators.json", "operators/index.json"),
+        ("operators.tar.xz", "operators/operators.tar.xz"),
+    ]:
+        path = SKILL / "references" / name
+        raw = (library / source).read_bytes()
+        if args.check:
+            if path.read_bytes() != raw:
+                raise SystemExit(f"Stale library file: {path}")
+        else:
+            path.write_bytes(raw)
     members = {
         f"piece/{file}": (SKILL / file).read_bytes()
         for file in (
             "SKILL.md",
             "agents/openai.yaml",
             "scripts/find_cases.py",
+            "scripts/find_code.py",
+            "scripts/find_method.py",
+            "references/library.json",
+            "references/operators.json",
+            "references/operators.tar.xz",
+            "references/reuse.md",
             "references/replay.md",
             "references/experiment.md",
             "references/cases.json",

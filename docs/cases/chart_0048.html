@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recolor four data series in a chart · PIECE</title>
+<meta name="description" content="VeriEdit-Bench chart_0048 · B001 on frozen Qwen-Image-Edit-2511. Build the color classes from the source palette. Verify all four mappings and protect neutral axis ticks. Inspect anti-aliased edges where class assignment is ambiguous.">
+<link rel="canonical" href="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/chart_0048.html">
+<meta property="og:title" content="Recolor four data series in a chart · PIECE">
+<meta property="og:description" content="VeriEdit-Bench chart_0048 · B001 on frozen Qwen-Image-Edit-2511. Build the color classes from the source palette. Verify all four mappings and protect neutral axis ticks. Inspect anti-aliased edges where class assignment is ambiguous.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/chart_0048.html"><meta property="og:image" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/assets/chart-0048-ours.png">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/chart_0048.html", "name": "Recolor four data series in a chart", "description": "VeriEdit-Bench chart_0048 · B001 on frozen Qwen-Image-Edit-2511. Build the color classes from the source palette. Verify all four mappings and protect neutral axis ticks. Inspect anti-aliased edges where class assignment is ambiguous.", "inLanguage": ["en", "zh"], "@type": "TechArticle", "keywords": ["chart", "recolor", "改色"], "identifier": "chart_0048/B001", "about": {"@type": "SoftwareSourceCode", "name": "PIECE chart_0048 B001", "codeRepository": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing", "url": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0048/B001/program.py", "programmingLanguage": "Python"}, "image": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/assets/chart-0048-ours.png"}</script>
+</head>
+<body>
+<nav aria-label="Project">
+<a href="../index.html"><img width="32" height="32" src="../mark.svg" alt="">PIECE</a>
+<a href="index.html">Cases</a><a href="../library/">Library</a><a href="../files/piece.zip">Skill ZIP</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing">GitHub</a></nav>
+<main><header>
+<div class="meta"><span>VeriEdit-Bench</span><span>chart_0048 / B001</span>
+<span>Selected</span><span>2 GPUs for generation</span></div>
+<h1>Recolor four data series in a chart</h1><p lang="zh">图表四组数据系列换色</p></header><div class="pair"><figure><a href="../assets/chart-0048-input.png"><img src="../assets/chart-0048-input.png"
+alt="Original input · Recolor four data series in a chart"></a><figcaption>Original input · <span lang="zh">原图</span></figcaption></figure><figure><a href="../assets/chart-0048-ours.png"><img src="../assets/chart-0048-ours.png"
+alt="Selected edit · B001 · Recolor four data series in a chart"></a><figcaption>Selected edit · B001 · <span lang="zh">选定结果</span></figcaption></figure></div><div class="links"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0048/B001/program.py#L122">Read program.py · L122</a>
+<a href="https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0048/B001/program.py">Raw Python</a><a href="https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0048/B001/request.json">Request JSON</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/adaptation.md">Adapt to another image</a></div><h2>What to adapt <span lang="zh">迁移与检查要点</span></h2><div class="notes"><p>Build the color classes from the source palette. Verify all four mappings and protect neutral axis ticks. Inspect anti-aliased edges where class assignment is ambiguous.</p><p lang="zh">根据原图调色板重新划分类别。逐一核对四个系列的映射和中性灰度刻度，放大检查颜色分类容易混淆的抗锯齿边缘。</p></div><h2>Check the files offline <span lang="zh">离线检查</span></h2><div class="notes"><p>From the repository root, use Python 3.10+ to check the archived files and original input. This step runs on CPU and generates no image.</p><p lang="zh">在仓库根目录用 Python 3.10 或更高版本核对存档文件和原图。此步骤只需 CPU，不会生成图片。</p></div><pre><code>python inference/run.py replay chart_0048 --revision B001 --check-only</code></pre><div class="notes"><p>PIECE keeps Qwen-Image-Edit-2511 frozen. For another image, start a new experiment. Recompute source-specific parameters and review each revision against the same input.</p><p lang="zh">PIECE 冻结 Qwen-Image-Edit-2511。更换图片时请新建实验，重算与原图相关的参数，每轮都用同一张原图复核。</p></div><div class="links"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/inference/README.md">GPU setup</a><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/AGENTS.md">Agent guide</a><a href="../index.html#case-finder">Search more cases</a></div></main>
+<footer><span>Haoyu Qiu · Zhejiang University</span>
+<a href="../cases.json">Cases JSON</a><a href="../library/index.json">Library JSON</a>
+<a href="../llms.txt">Agent index</a><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/README.md#license">License</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/CITATION.cff">Citation</a></footer>
+</body></html>

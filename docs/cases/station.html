@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relight a train station with morning sunlight · PIECE</title>
+<meta name="description" content="Development scenes station · AJ107 on frozen Qwen-Image-Edit-2511. Relocate the fixed landmarks for the new station. Check the sun direction against roof shadows, then compare floor seams, train counts and signage with the original.">
+<link rel="canonical" href="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/station.html">
+<meta property="og:title" content="Relight a train station with morning sunlight · PIECE">
+<meta property="og:description" content="Development scenes station · AJ107 on frozen Qwen-Image-Edit-2511. Relocate the fixed landmarks for the new station. Check the sun direction against roof shadows, then compare floor seams, train counts and signage with the original.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/station.html"><meta property="og:image" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/assets/station-ours.png">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/station.html", "name": "Relight a train station with morning sunlight", "description": "Development scenes station · AJ107 on frozen Qwen-Image-Edit-2511. Relocate the fixed landmarks for the new station. Check the sun direction against roof shadows, then compare floor seams, train counts and signage with the original.", "inLanguage": ["en", "zh"], "@type": "TechArticle", "keywords": ["lighting", "relighting", "photorealism"], "identifier": "station/AJ107", "about": {"@type": "SoftwareSourceCode", "name": "PIECE station AJ107", "codeRepository": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing", "url": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/station/AJ107/program.py", "programmingLanguage": "Python"}, "image": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/assets/station-ours.png"}</script>
+</head>
+<body>
+<nav aria-label="Project">
+<a href="../index.html"><img width="32" height="32" src="../mark.svg" alt="">PIECE</a>
+<a href="index.html">Cases</a><a href="../library/">Library</a><a href="../files/piece.zip">Skill ZIP</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing">GitHub</a></nav>
+<main><header>
+<div class="meta"><span>Development scenes</span><span>station / AJ107</span>
+<span>Selected</span><span>1 GPU for generation</span></div>
+<h1>Relight a train station with morning sunlight</h1><p lang="zh">火车站晨光打光与场景还原</p></header><div class="pair"><figure><a href="../assets/station-input.png"><img src="../assets/station-input.png"
+alt="Original input · Relight a train station with morning sunlight"></a><figcaption>Original input · <span lang="zh">原图</span></figcaption></figure><figure><a href="../assets/station-ours.png"><img src="../assets/station-ours.png"
+alt="Selected edit · AJ107 · Relight a train station with morning sunlight"></a><figcaption>Selected edit · AJ107 · <span lang="zh">选定结果</span></figcaption></figure></div><div class="links"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/station/AJ107/program.py#L150">Read program.py · L150</a>
+<a href="https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/station/AJ107/program.py">Raw Python</a><a href="https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/station/AJ107/request.json">Request JSON</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/adaptation.md">Adapt to another image</a></div><h2>What to adapt <span lang="zh">迁移与检查要点</span></h2><div class="notes"><p>Relocate the fixed landmarks for the new station. Check the sun direction against roof shadows, then compare floor seams, train counts and signage with the original.</p><p lang="zh">按新车站重新定位固定参照物。根据屋顶投影检查日光方向，对照原图检查地砖接缝、列车数量和标牌。</p></div><h2>Check the files offline <span lang="zh">离线检查</span></h2><div class="notes"><p>From the repository root, use Python 3.10+ to check the archived files and original input. This step runs on CPU and generates no image.</p><p lang="zh">在仓库根目录用 Python 3.10 或更高版本核对存档文件和原图。此步骤只需 CPU，不会生成图片。</p></div><pre><code>python inference/run.py replay station --revision AJ107 --check-only</code></pre><div class="notes"><p>PIECE keeps Qwen-Image-Edit-2511 frozen. For another image, start a new experiment. Recompute source-specific parameters and review each revision against the same input.</p><p lang="zh">PIECE 冻结 Qwen-Image-Edit-2511。更换图片时请新建实验，重算与原图相关的参数，每轮都用同一张原图复核。</p></div><div class="links"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/inference/README.md">GPU setup</a><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/AGENTS.md">Agent guide</a><a href="../index.html#case-finder">Search more cases</a></div></main>
+<footer><span>Haoyu Qiu · Zhejiang University</span>
+<a href="../cases.json">Cases JSON</a><a href="../library/index.json">Library JSON</a>
+<a href="../llms.txt">Agent index</a><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/README.md#license">License</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/CITATION.cff">Citation</a></footer>
+</body></html>

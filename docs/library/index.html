@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image editing code library · PIECE</title>
+<meta name="description" content="Find image editing code by task, case and revision. Explore PIECE denoising experiments, agent techniques, local image diagnostics and historical Python functions.">
+<link rel="canonical" href="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/">
+<link rel="icon" href="../mark.svg">
+<style>
+@font-face{font-family:DM;src:url(../assets/dm-sans.woff2) format('woff2');font-weight:400 800;font-display:swap}
+*{box-sizing:border-box}
+body{color:#101522;margin:auto;width:min(1140px,90%);font:16px/1.5 DM,"Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+:root{--blue:#294be0;--edge:#dce1ec;--sub:#535f73}
+nav,footer,.bar,.tags,.controls,.tools,.tabs{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+nav,footer{padding:18px 0;font-size:.94rem}
+nav{border-bottom:1px solid var(--edge)}
+a{text-decoration:none;color:var(--blue);font-weight:600}
+a:hover{text-decoration:underline}
+nav a{color:inherit}
+nav a:first-child{display:flex;align-items:center;gap:10px;font-size:1.22rem;letter-spacing:.04em;font-weight:780;margin-right:auto}
+h1,h2,h3,p{margin:0}
+header{padding:32px 0 20px}
+h1{font-size:clamp(2rem,4vw,3.35rem);letter-spacing:-.04em;line-height:1.15}
+h1 span{color:var(--blue)}
+header p{color:var(--sub);margin-top:8px}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:10px;padding:9px 13px;background:white;max-width:100%}
+button,select{cursor:pointer}
+button:hover,summary:hover{color:var(--blue)}
+input{flex:1;min-width:160px;padding:14px 18px;font-size:1.05rem}
+select{min-width:0}
+button{font-weight:600;font-size:.93rem}
+:focus-visible{outline:3px solid #91adff;outline-offset:2px}
+.tags{margin:12px 0 20px;gap:7px}
+.tags button{font-size:.87rem;padding:5px 11px;background:#f2f5fc;border:0;border-radius:20px;color:#394a71}
+.tabs{border-bottom:1px solid var(--edge);gap:6px 17px}
+.tabs button{padding:8px 0;border:0;border-radius:0;border-bottom:3px solid transparent;font-size:.96rem}
+.tabs button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+#status{margin:14px 0;color:var(--sub);font-size:.91rem}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+article{padding:20px;border:1px solid var(--edge);border-radius:16px}
+article h3{font-size:1.18rem;line-height:1.32;margin:8px 0 4px;letter-spacing:-.016em}
+article p,details,footer{color:var(--sub);font-size:.94rem}
+.bar{justify-content:space-between;gap:6px}
+small{font-size:.83rem;font-weight:650;color:var(--blue)}
+small.warn{color:#9e470d}
+.controls{margin-top:14px;font-size:.88rem;gap:8px 12px}
+.controls select{padding:6px}
+.controls button{margin-left:auto;color:white;background:#17223c;border:none}
+.controls button:hover{background:var(--blue)}
+code{font:.87rem/1.55 ui-monospace,Consolas,monospace;user-select:all;display:block;margin-top:12px;background:#f2f5fa;border-radius:9px;padding:12px}
+summary{cursor:pointer;color:var(--blue);font-weight:600;margin:12px 0 4px}
+article a{font-size:.89rem}
+details p{margin:9px 0}
+#more{margin:18px auto}
+#more:not([hidden]){display:block}
+aside{margin-top:34px;border-top:1px solid var(--edge);padding-top:18px}
+aside h2{font-size:1.23rem}
+aside p{margin:10px 0;color:var(--sub);font-size:.94rem}
+footer{margin:20px 0;border-top:1px solid var(--edge)}
+@media(max-width:760px){#results{grid-template-columns:1fr}.tools input{flex-basis:100%}.tools select{flex:1}nav a:first-child{width:100%}article{padding:15px}.tabs{gap:4px 14px}.tabs button{font-size:.88rem}.controls button{margin-left:0}header{padding-top:22px}}
+</style>
+</head>
+<body>
+<nav><a href="../"><img src="../mark.svg" width="32" height="32" alt="">PIECE</a>
+<a href="../cases/" data-zh="精选案例">Case notes</a><a href="../files/piece.zip" data-zh="下载技能包">Skill ZIP</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing">GitHub</a>
+<button id="language">中文</button></nav>
+<main>
+<header><h1 data-zh="图像编辑代码库">Image editing <span>code library</span></h1>
+<p data-zh="5,214 个实验版本，3,915 份不同源码。复制命令，在仓库根目录查看源码，无需 GPU。">5,214 revisions · 3,915 distinct sources. Run a copied command from the repository root to read the code without a GPU.</p></header>
+<div class="tools">
+<input id="query" type="search" aria-label="Search tasks or case IDs / 检索任务或案例" placeholder="Search a task, case ID or function · 平移 / paint_0046">
+<select id="pack" aria-label="Collection / 分组"><option>All collections</option></select>
+<button id="reset" data-zh="清除">Clear</button></div>
+<div class="tags" id="examples"></div>
+<div class="tabs" id="tabs"></div>
+<p id="status" role="status">Loading indexes… 正在读取索引</p>
+<div id="results"></div><button id="more" hidden data-zh="加载更多">Show more</button>
+<aside>
+<h2 data-zh="供 Agent 使用的索引">Indexes for agents</h2>
+<p data-zh="源码快照包含未成功的尝试。收录源码不等于生成成功或取得评测分数。comparison-* 是早期 CaP 像素空间对照组，须与 PIECE 分开。495 份检查代码中有 323 份节选，函数和片段可能依赖原实验环境。">The snapshot includes unsuccessful trials. Source availability alone establishes neither generation nor a benchmark score. The comparison-* packs are separate historical CaP pixel-space controls. Of 495 inspection sources, 323 are excerpts. Fragments may require the original context.</p>
+<div class="tools"><a href="index.json">Programs JSON</a><a href="operators/index.json">Methods JSON</a><a href="helpers/index.json">Checks JSON</a><a href="operators/snippets.json">Functions JSON</a><a href="../llms.txt">llms.txt</a></div>
+</aside>
+</main>
+<footer><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/library/README.md">Library guide</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/library/operators/README.md">Operator guide</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/library/helpers/README.md">Inspection guide</a>
+<a href="../cases/">26 case notes · 精选案例</a><a href="../files/piece.zip">PIECE Skill</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let zh=navigator.language.startsWith('zh'),kind=0,count=10,rows=[],packs=[],choices=new Map();
+const t=(en,cn)=>zh?cn:en;
+const names=[['All','全部'],['Programs','实验程序'],['Methods','方法卡'],['Checks','检查代码'],['Functions','历史函数'],['Agents','早期版本']];
+const examples=[['Heart translation','心形平移'],['Chart recolor','图表改色'],['Rotation','旋转'],['Text','文字'],['Mask','蒙版'],['c3_0049','c3_0049']];
+const aliases={'心形平移':'heart translation','图表改色':'chart recolor','蒙版':'mask','掩码':'mask','遮罩':'mask','几何':'geometry','裁剪':'crop','边界':'bounds','保留':'preservation','网格':'grid','去噪':'denoising','心形':'heart','移动':'move','直升机':'helicopter','旋转':'rotation','颜色':'color','图表':'chart','文字':'text','亚像素':'subpixel'};
+const command=cmd=>'<div class="controls"><button data-copy>'+t('Copy command','复制命令')+'</button></div><code>'+esc(cmd)+'</code>';
+const link=(url,label)=>'<a href="'+esc(url)+'">'+esc(label)+'</a>';
+function labels(){
+ document.documentElement.lang=zh?'zh':'en';
+ $('language').textContent=t('中文','English');
+ document.querySelectorAll('[data-zh]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=t(e.dataset.en,e.dataset.zh)});
+ $('query').placeholder=t('Search task, case ID or function · 平移 / paint_0046','输入任务、案例编号或函数名 · 平移 / paint_0046');
+ $('examples').innerHTML=examples.map(x=>'<button>'+t(...x)+'</button>').join('');
+ $('pack').options[0].text=t('All collections','全部实验分组');
+}
+function article(row){
+ const {k,x}=row;
+ let title,meta,desc='',body='',extra='',warn=false;
+ if(k===1){
+  const group=row.group,r=choices.get(row.key)||x.choice||x.revisions.at(-1);
+  const comp=group.startsWith('comparison-');
+  warn=comp||!x.choice;
+  meta=group+' · '+(comp?t('CaP pixel control','CaP 像素对照'):x.choice?t('Choice ','选定 ')+x.choice:t('Unmarked','无选定标记'));
+  title=x.id+' · '+x.revisions.length+t(' revisions',' 个版本');
+  desc=row.note?t(row.note.task_en,row.note.task_zh):x.tags.join(' · ');
+  const cmd='python .agents/skills/piece/scripts/find_code.py --collection '+group+' --case '+x.id+' --revision '+r+' --show';
+  body='<div class="controls"><select data-key="'+esc(row.key)+'" aria-label="Revision '+esc(x.id)+'">'+x.revisions.map(v=>'<option'+(v===r?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'+link(x.archive,t('Pack','分包'))+(row.note?link('../cases/'+x.id+'.html',t('Notes','复用说明')):'')+'<button data-copy>'+t('Copy command','复制命令')+'</button></div><code>'+esc(cmd)+'</code>';
+ }else if(k===2){
+  meta=t('Method '+x.id,'方法 '+x.id)+' · '+t(x.mode,x.family);
+  title=t(x.title,x.name);desc=t(x.name,x.when);
+  body='<details><summary>'+t('Evidence & transfer notes · 中文','操作、证据与边界')+'</summary>'+['when','method','evidence','caveat','trial'].map((s,i)=>'<p><strong>'+['适用情况','方法','观察','局限','复验'][i]+'</strong> '+esc(x[s])+'</p>').join('')+'</details>';
+  if(x.file)body+='<code>'+esc(x.file+' '+(x.api||x.function||''))+'</code>'+link('operators/operators.tar.xz',t('Operator pack','方法源码包'));
+  else body+=link('operators/index.json',t('Method notes JSON','方法卡 JSON'));
+  body+=command('python .agents/skills/piece/scripts/find_method.py --id '+x.id+' --show');
+ }else if(k===3){
+  meta=t('Inspection','检查')+' · '+(x.form==='excerpt'?t('Excerpt','节选'):t('Script','脚本'));
+  title=x.case+' · '+x.path.split('/').at(-1);desc=x.topics.join(' · ');
+  body='<code>'+esc(x.path)+'</code>'+link('helpers/helpers.tar.xz',t('Inspection pack','检查代码包'));
+  if(/^[a-zA-Z0-9_.\/-]+$/.test(x.path))body+=command('python docs/library/helpers/lookup.py --show '+x.path);
+ }else if(k===4){
+  meta=t('Historical function','历史函数')+' · '+x.tags.join(' · ');title=x.name;
+  desc=t('External names','外部依赖名')+' · '+(x.requires.join(', ')||'—');
+  body='<code>fragments/'+esc(x.id)+'.py.txt</code>'+link('operators/fragments.tar.xz',t('Function pack','函数包'));
+  body+=command('python docs/library/operators/lookup.py --show '+x.id);
+ }else{
+  meta=t('Early agent','早期版本');title=x.id;
+  desc=x.source_files+t(' source files · ',' 份源码 · ')+x.method_notes+t(' notes',' 份笔记');
+  body='<code>'+esc(x.root)+'</code>'+link('operators/agent-history.tar.xz',t('History pack','历史版本包'));
+ }
+ return '<article><small class="'+(warn?'warn':'')+'">'+esc(meta)+'</small><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p>'+body+'</article>';
+}
+function render(){
+ const q=$('query').value.toLowerCase().trim(),group=$('pack').value;
+ const words=q.split(/\s+/),alt=(aliases[q]||q).split(/\s+/);
+ const filtered=rows.filter(r=>(!group||r.group===group)&&(words.every(w=>r.text.includes(w))||alt.every(w=>r.text.includes(w))));
+ $('tabs').innerHTML=names.map((n,i)=>'<button data-tab="'+i+'" aria-pressed="'+(kind===i)+'">'+t(...n)+' '+(i?filtered.filter(r=>r.k===i).length:filtered.length)+'</button>').join('');
+ const list=filtered.filter(r=>!kind||r.k===kind);
+ $('status').textContent=list.length?list.length+t(' entries · One program entry groups revisions. Source only does not imply a successful edit.',' 条记录 · 实验程序按案例归组。仅有源码不代表编辑成功。'):t('No results. Clear filters or try a shorter phrase.','没有匹配项。请清除筛选或缩短关键词。');
+ $('results').innerHTML=list.slice(0,count).map(article).join('');
+ $('more').hidden=list.length<=count;
+}
+function reset(){kind=0;count=10;$('pack').value='';choices.clear()}
+$('query').oninput=()=>{count=10;render()};
+$('pack').onchange=()=>{kind=0;count=10;render()};
+$('reset').onclick=()=>{reset();$('query').value='';render()};
+$('language').onclick=()=>{zh=!zh;labels();render()};
+$('tabs').onclick=e=>{if(e.target.dataset.tab){kind=Number(e.target.dataset.tab);count=10;render()}};
+$('examples').onclick=e=>{if(e.target.matches('button')){reset();$('query').value=e.target.textContent;render()}};
+$('more').onclick=()=>{count+=20;render()};
+$('results').onchange=e=>{
+ const s=e.target;if(!s.matches('select'))return;
+ choices.set(s.dataset.key,s.value);
+ const a=s.closest('article'),code=a.querySelector('code');
+ code.textContent=code.textContent.replace(/--revision \S+/,'--revision '+s.value);
+ a.querySelector('button').textContent=t('Copy command','复制命令');
+};
+$('results').onclick=async e=>{
+ const button=e.target;if(!button.matches('[data-copy]'))return;
+ const code=button.closest('article').querySelector('code:last-of-type');
+ try{await navigator.clipboard.writeText(code.textContent);button.textContent=t('Copied','已复制')}
+ catch{const range=document.createRange();range.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(range);button.textContent=t('Press Ctrl+C','请按 Ctrl+C')}
+};
+labels();
+async function read(url){const response=await fetch(url);if(!response.ok)throw Error(url);return response.json()}
+Promise.all(['index.json','operators/index.json','helpers/index.json','operators/snippets.json','../cases.json'].map(read)).then(([lib,op,help,fn,notes])=>{
+ const byID=new Map(notes.cases.map(x=>[x.id,x]));
+ const groups=new Map(lib.archives.map(a=>[a.file,a.collection]));
+ $('pack').options[0].value='';
+ for(const g of new Set(groups.values()))$('pack').add(new Option(g,g));
+ const priority=['paint_0046','chart_0003','c3_0049','paint_0071','chess','cockpit','web_0261'];
+ const add=(k,x,rank,extra={})=>rows.push({k,x,rank,...extra,text:[...Object.values(x),extra.group,extra.note?.task_en,extra.note?.task_zh].join(' ').replaceAll(',',' ').toLowerCase()});
+ lib.cases.forEach(x=>{
+ const group=groups.get(x.archive),candidate=byID.get(x.id);
+ const note=candidate&&x.revisions.includes(candidate.default.revision)?candidate:null;
+ const i=note?priority.indexOf(x.id):-1;
+ add(1,x,i>=0?i*2:note?25:group.startsWith('comparison-')?1000:35,{group,note,key:group+'/'+x.id})});
+ op.cards.forEach((x,i)=>add(2,x,i<4?i*2+1:40));
+ help.records.forEach((x,i)=>add(3,x,i?100:14));
+ fn.forEach((x,i)=>add(4,x,i?110:15));
+ Object.entries(op.agent_versions).forEach(([id,x],i)=>add(5,{...x,id},i?120:16));
+ rows.sort((a,b)=>a.rank-b.rank);
+ render();
+}).catch(()=>{$('status').textContent='Open this page on GitHub Pages or a local HTTP server. Direct JSON links are below. 请使用网页地址访问，或通过下方索引直接查看。'});
+</script>
+</body>
+</html>

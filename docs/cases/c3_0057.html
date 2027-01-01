@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove leaves from a tree and replace a flag · PIECE</title>
+<meta name="description" content="C3-Edit c3_0057 · B015 on frozen Qwen-Image-Edit-2511. Separate the canopy and flag regions. Check leaf removal against surviving branches, then inspect the flag attachment point and roofline for displacement.">
+<link rel="canonical" href="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/c3_0057.html">
+<meta property="og:title" content="Remove leaves from a tree and replace a flag · PIECE">
+<meta property="og:description" content="C3-Edit c3_0057 · B015 on frozen Qwen-Image-Edit-2511. Separate the canopy and flag regions. Check leaf removal against surviving branches, then inspect the flag attachment point and roofline for displacement.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/c3_0057.html"><meta property="og:image" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/assets/c3-896-ours.png">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/c3_0057.html", "name": "Remove leaves from a tree and replace a flag", "description": "C3-Edit c3_0057 · B015 on frozen Qwen-Image-Edit-2511. Separate the canopy and flag regions. Check leaf removal against surviving branches, then inspect the flag attachment point and roofline for displacement.", "inLanguage": ["en", "zh"], "@type": "TechArticle", "keywords": ["removal", "object-replacement"], "identifier": "c3_0057/B015", "about": {"@type": "SoftwareSourceCode", "name": "PIECE c3_0057 B015", "codeRepository": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing", "url": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0057/B015/program.py", "programmingLanguage": "Python"}, "image": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/assets/c3-896-ours.png"}</script>
+</head>
+<body>
+<nav aria-label="Project">
+<a href="../index.html"><img width="32" height="32" src="../mark.svg" alt="">PIECE</a>
+<a href="index.html">Cases</a><a href="../library/">Library</a><a href="../files/piece.zip">Skill ZIP</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing">GitHub</a></nav>
+<main><header>
+<div class="meta"><span>C3-Edit</span><span>c3_0057 / B015</span>
+<span>Selected</span><span>2 GPUs for generation</span></div>
+<h1>Remove leaves from a tree and replace a flag</h1><p lang="zh">移除树叶并替换旗帜</p></header><div class="pair"><figure><a href="../assets/c3-896-input.png"><img src="../assets/c3-896-input.png"
+alt="Original input · Remove leaves from a tree and replace a flag"></a><figcaption>Original input · <span lang="zh">原图</span></figcaption></figure><figure><a href="../assets/c3-896-ours.png"><img src="../assets/c3-896-ours.png"
+alt="Selected edit · B015 · Remove leaves from a tree and replace a flag"></a><figcaption>Selected edit · B015 · <span lang="zh">选定结果</span></figcaption></figure></div><div class="links"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0057/B015/program.py#L207">Read program.py · L207</a>
+<a href="https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0057/B015/program.py">Raw Python</a><a href="https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0057/B015/request.json">Request JSON</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/adaptation.md">Adapt to another image</a></div><h2>What to adapt <span lang="zh">迁移与检查要点</span></h2><div class="notes"><p>Separate the canopy and flag regions. Check leaf removal against surviving branches, then inspect the flag attachment point and roofline for displacement.</p><p lang="zh">分开标记树冠与旗帜。清除树叶后检查树枝是否保留，再检查旗帜固定点与屋顶轮廓是否偏移。</p></div><h2>Check the files offline <span lang="zh">离线检查</span></h2><div class="notes"><p>From the repository root, use Python 3.10+ to check the archived files and original input. This step runs on CPU and generates no image.</p><p lang="zh">在仓库根目录用 Python 3.10 或更高版本核对存档文件和原图。此步骤只需 CPU，不会生成图片。</p></div><pre><code>python inference/run.py replay c3_0057 --revision B015 --check-only</code></pre><div class="notes"><p>PIECE keeps Qwen-Image-Edit-2511 frozen. For another image, start a new experiment. Recompute source-specific parameters and review each revision against the same input.</p><p lang="zh">PIECE 冻结 Qwen-Image-Edit-2511。更换图片时请新建实验，重算与原图相关的参数，每轮都用同一张原图复核。</p></div><div class="links"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/inference/README.md">GPU setup</a><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/AGENTS.md">Agent guide</a><a href="../index.html#case-finder">Search more cases</a></div></main>
+<footer><span>Haoyu Qiu · Zhejiang University</span>
+<a href="../cases.json">Cases JSON</a><a href="../library/index.json">Library JSON</a>
+<a href="../llms.txt">Agent index</a><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/README.md#license">License</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/CITATION.cff">Citation</a></footer>
+</body></html>

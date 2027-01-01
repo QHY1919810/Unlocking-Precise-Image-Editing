@@ -29,5 +29,7 @@ jobs:
       - name: Verify skill, scores and offline experiments
         run: |
           python tools/build_catalog.py --check
+          python tools/build_discovery.py --check
+          python tools/verify_library.py
           python tools/export_scores.py --check
           python -m unittest discover -s tests -v
