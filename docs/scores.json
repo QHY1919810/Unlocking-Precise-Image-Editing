@@ -5,43 +5,43 @@
   "scope": "Rolling subsets. Compare paired rows on matched requests only. Extra inference is allowed. Full-benchmark tables cover different cases and budgets.",
   "rolling_subsets": {
     "VeriEdit-Bench": {
-      "updated_at": "2027-01-01T23:20:00+08:00",
+      "updated_at": "2027-01-01T23:39:00+08:00",
       "paired": true,
-      "cases": 243,
+      "cases": 244,
       "pilot_cases_included": 8,
       "full_benchmark_cases": 1740,
       "metric": "group_mean_H_out_of_100",
       "equal_weight_groups": 22,
-      "piece": 79.84,
-      "native": 18.48,
-      "difference_points": 61.36,
-      "wins": 231,
+      "piece": 79.86,
+      "native": 18.47,
+      "difference_points": 61.4,
+      "wins": 232,
       "ties": 10,
       "losses": 2
     },
     "PaintBench": {
-      "updated_at": "2027-01-01T23:24:00+08:00",
+      "updated_at": "2027-01-01T23:42:00+08:00",
       "paired": true,
-      "cases": 457,
+      "cases": 459,
       "pilot_cases_included": 20,
       "full_benchmark_cases": 1920,
       "metric": "mIoU_percent",
       "equal_weight_groups": 20,
-      "piece": 46.92,
+      "piece": 46.91,
       "native": 5.67,
-      "difference_points": 41.25,
+      "difference_points": 41.24,
       "diagnostics_excluded": 22,
       "editing_accuracy_percent": 84.25,
-      "preservation_accuracy_percent": 91.81
+      "preservation_accuracy_percent": 91.79
     },
     "C3-Edit": {
-      "updated_at": "2027-01-01T22:43:00+08:00",
+      "updated_at": "2027-01-01T23:39:00+08:00",
       "paired": false,
       "hard": {
-        "ISR_percent": 90.8,
-        "SIA_percent": 68.0,
+        "ISR_percent": 90.58,
+        "SIA_percent": 66.67,
         "TAP_out_of_5": 3.8,
-        "cases": 50,
+        "cases": 51,
         "full_split_cases": 384
       },
       "extreme": {
@@ -52,15 +52,15 @@
         "full_split_cases": 285
       },
       "equal_weight_hard_extreme": {
-        "ISR_percent": 90.69,
-        "SIA_percent": 57.75,
+        "ISR_percent": 90.58,
+        "SIA_percent": 57.09,
         "TAP_out_of_5": 3.75
       },
       "all_scored_case_mean": {
-        "ISR_percent": 90.7,
-        "SIA_percent": 58.89,
+        "ISR_percent": 90.58,
+        "SIA_percent": 58.24,
         "TAP_out_of_5": 3.76,
-        "cases": 90,
+        "cases": 91,
         "all_passed": 53
       }
     }
