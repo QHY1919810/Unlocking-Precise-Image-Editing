@@ -20,18 +20,18 @@
       "losses": 2
     },
     "PaintBench": {
-      "updated_at": "2027-01-01T14:47:00+08:00",
+      "updated_at": "2027-01-01T14:49:00+08:00",
       "paired": true,
-      "cases": 408,
+      "cases": 409,
       "pilot_cases_included": 20,
       "full_benchmark_cases": 1920,
       "metric": "mIoU_percent",
       "equal_weight_groups": 20,
-      "piece": 47.08,
+      "piece": 47.14,
       "native": 5.82,
-      "difference_points": 41.27,
+      "difference_points": 41.32,
       "diagnostics_excluded": 19,
-      "editing_accuracy_percent": 84.14,
+      "editing_accuracy_percent": 84.17,
       "preservation_accuracy_percent": 91.78
     },
     "C3-Edit": {
