@@ -16,7 +16,7 @@ Our base model trails GPT-Image-2 by a wide margin in two published full-benchma
 
 ## Benchmark results
 
-<!-- verified-scores-v1 {"c3":{"h":39,"n":70,"passed":45,"time":"2027-01-01 09:00","v":["92.05","63.32","3.78","91.92","71.79","3.90","92.17","54.84","3.65","92.03","64.29","3.79"],"x":31},"pb":{"b":"5.79","d":"41.35","diag":18,"edit":"84.20","keep":"91.77","n":390,"pilot":20,"s":"47.13","time":"2027-01-01 10:13"},"ve":{"b":"18.53","d":"61.41","l":2,"n":210,"pilot":8,"s":"79.93","t":9,"time":"2027-01-01 10:10","w":199}} -->
+<!-- verified-scores-v1 {"c3":{"h":39,"n":70,"passed":45,"time":"2027-01-01 09:00","v":["92.05","63.32","3.78","91.92","71.79","3.90","92.17","54.84","3.65","92.03","64.29","3.79"],"x":31},"pb":{"b":"5.88","d":"41.34","diag":18,"edit":"84.19","keep":"91.77","n":391,"pilot":20,"s":"47.22","time":"2027-01-01 10:21"},"ve":{"b":"18.53","d":"61.41","l":2,"n":210,"pilot":8,"s":"79.93","t":9,"time":"2027-01-01 10:10","w":199}} -->
 **Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
@@ -66,23 +66,23 @@ H is the harmonic mean of edit fidelity, preservation, localization and magnitud
 
 #### PaintBench
 
-2027-01-01 10:13 UTC+8 · 390 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
+2027-01-01 10:21 UTC+8 · 391 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
 
 | Model | Cases | mIoU |
 | --- | ---: | ---: |
-| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **390** | **47.13%** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **391** | **47.22%** |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 1,920 | 17.10% |
 | GPT-Image-2 | 1,920 | 16.30% |
 | Nano Banana 1<br>Gemini 2.5 Flash Image | 1,920 | 11.10% |
 | Qwen-Image-Edit-2511 | 1,920 | 6.70% |
-| Native Qwen-Image-Edit-2511 | 390 | 5.79% |
+| Native Qwen-Image-Edit-2511 | 391 | 5.88% |
 | BAGEL | 1,920 | 5.00% |
 | FLUX.2-dev | 1,920 | 4.60% |
 | FLUX.1-Kontext-dev | 1,920 | 3.90% |
 | LongCat-Image-Edit | 1,920 | 3.60% |
 | FLUX.2-klein-9B | 1,920 | 3.50% |
 
-The change in mIoU versus native Qwen-Image-Edit-2511 was +41.35 percentage points. The selected edits reached 84.20% editing accuracy and 91.77% preservation accuracy.
+The change in mIoU versus native Qwen-Image-Edit-2511 was +41.34 percentage points. The selected edits reached 84.19% editing accuracy and 91.77% preservation accuracy.
 
 [Paper sample · 31 Dec 2026](analysis/paintbench.csv) · [Benchmark paper](https://arxiv.org/pdf/2606.00188v1#page=9) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
 
