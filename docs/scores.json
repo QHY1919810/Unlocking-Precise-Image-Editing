@@ -5,17 +5,17 @@
   "scope": "Rolling subsets. Compare paired rows on matched requests only. Extra inference is allowed. Full-benchmark tables cover different cases and budgets.",
   "rolling_subsets": {
     "VeriEdit-Bench": {
-      "updated_at": "2027-01-01T15:34:00+08:00",
+      "updated_at": "2027-01-01T15:55:00+08:00",
       "paired": true,
-      "cases": 225,
+      "cases": 226,
       "pilot_cases_included": 8,
       "full_benchmark_cases": 1740,
       "metric": "group_mean_H_out_of_100",
       "equal_weight_groups": 22,
-      "piece": 80.06,
-      "native": 18.1,
-      "difference_points": 61.97,
-      "wins": 214,
+      "piece": 80.12,
+      "native": 18.08,
+      "difference_points": 62.03,
+      "wins": 215,
       "ties": 9,
       "losses": 2
     },
