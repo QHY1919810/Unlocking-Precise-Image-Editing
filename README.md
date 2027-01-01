@@ -16,7 +16,7 @@ Our base model trails GPT-Image-2 by a wide margin in two published full-benchma
 
 ## Benchmark results
 
-<!-- verified-scores-v1 {"c3":{"h":39,"n":70,"passed":45,"time":"2027-01-01 09:00","v":["92.05","63.32","3.78","91.92","71.79","3.90","92.17","54.84","3.65","92.03","64.29","3.79"],"x":31},"pb":{"b":"5.88","d":"41.34","diag":18,"edit":"84.19","keep":"91.77","n":391,"pilot":20,"s":"47.22","time":"2027-01-01 10:21"},"ve":{"b":"18.53","d":"61.41","l":2,"n":210,"pilot":8,"s":"79.93","t":9,"time":"2027-01-01 10:10","w":199}} -->
+<!-- verified-scores-v1 {"c3":{"h":39,"n":71,"passed":46,"time":"2027-01-01 10:41","v":["92.17","64.02","3.78","91.92","71.79","3.90","92.41","56.25","3.66","92.14","64.79","3.79"],"x":32},"pb":{"b":"5.90","d":"41.37","diag":18,"edit":"84.24","keep":"91.79","n":393,"pilot":20,"s":"47.27","time":"2027-01-01 10:44"},"ve":{"b":"18.47","d":"61.41","l":2,"n":212,"pilot":8,"s":"79.89","t":9,"time":"2027-01-01 10:39","w":201}} -->
 **Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
@@ -25,19 +25,19 @@ We compare our selected edits with native Qwen on the same requests in VeriEdit-
 
 #### VeriEdit-Bench
 
-2027-01-01 10:10 UTC+8 · 210 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
+2027-01-01 10:39 UTC+8 · 212 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
 
 | Model | Cases | Cell-mean H |
 | --- | ---: | ---: |
-| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **210** | **79.93** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **212** | **79.89** |
 | GPT-Image-2 | 1,740 | 47.13 |
 | FireRed-Edit | 1,740 | 21.85 |
 | Qwen-Image-Edit-2511 | 1,740 | 20.47 |
-| Native Qwen-Image-Edit-2511 | 210 | 18.53 |
+| Native Qwen-Image-Edit-2511 | 212 | 18.47 |
 | Qwen-Image-Edit | 1,740 | 16.26 |
 | FLUX.2-dev | 1,740 | 13.11 |
 
-Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.41 points. Our edits won 199 times, tied 9 times and lost 2 times.
+Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.41 points. Our edits won 201 times, tied 9 times and lost 2 times.
 
 [Paper sample · 31 Dec 2026](analysis/veriedit.csv) · [Benchmark paper](https://arxiv.org/pdf/2610.04381v1#page=14)
 
@@ -66,23 +66,23 @@ H is the harmonic mean of edit fidelity, preservation, localization and magnitud
 
 #### PaintBench
 
-2027-01-01 10:21 UTC+8 · 391 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
+2027-01-01 10:44 UTC+8 · 393 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
 
 | Model | Cases | mIoU |
 | --- | ---: | ---: |
-| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **391** | **47.22%** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **393** | **47.27%** |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 1,920 | 17.10% |
 | GPT-Image-2 | 1,920 | 16.30% |
 | Nano Banana 1<br>Gemini 2.5 Flash Image | 1,920 | 11.10% |
 | Qwen-Image-Edit-2511 | 1,920 | 6.70% |
-| Native Qwen-Image-Edit-2511 | 391 | 5.88% |
+| Native Qwen-Image-Edit-2511 | 393 | 5.90% |
 | BAGEL | 1,920 | 5.00% |
 | FLUX.2-dev | 1,920 | 4.60% |
 | FLUX.1-Kontext-dev | 1,920 | 3.90% |
 | LongCat-Image-Edit | 1,920 | 3.60% |
 | FLUX.2-klein-9B | 1,920 | 3.50% |
 
-The change in mIoU versus native Qwen-Image-Edit-2511 was +41.34 percentage points. The selected edits reached 84.19% editing accuracy and 91.77% preservation accuracy.
+The change in mIoU versus native Qwen-Image-Edit-2511 was +41.37 percentage points. The selected edits reached 84.24% editing accuracy and 91.79% preservation accuracy.
 
 [Paper sample · 31 Dec 2026](analysis/paintbench.csv) · [Benchmark paper](https://arxiv.org/pdf/2606.00188v1#page=9) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
 
@@ -111,11 +111,11 @@ All scores are percentages. The main track weights 20 tasks equally and excludes
 
 #### C³-Edit
 
-2027-01-01 09:00 UTC+8 · 39 Hard and 31 Extreme cases scored. The published splits contain 384 and 285 cases. Each mean gives equal weight to the two displayed split scores.
+2027-01-01 10:41 UTC+8 · 39 Hard and 32 Extreme cases scored. The published splits contain 384 and 285 cases. Each mean gives equal weight to the two displayed split scores.
 
 | Model | Mean<br>ISR | Mean<br>SIA | Mean<br>TAP | Hard<br>ISR | Hard<br>SIA | Hard<br>TAP | Extreme<br>ISR | Extreme<br>SIA | Extreme<br>TAP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **PIECE**<br>Frozen Qwen-Image-Edit-2511 · 70 cases | **92.05%** | **63.32%** | **3.78** | **91.92%** | **71.79%** | **3.90** | **92.17%** | **54.84%** | **3.65** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 · 71 cases | **92.17%** | **64.02%** | **3.78** | **91.92%** | **71.79%** | **3.90** | **92.41%** | **56.25%** | **3.66** |
 | GPT Image 2 | 87.54% | 47.92% | 2.93 | 87.80% | 54.45% | 3.05 | 87.28% | 41.38% | 2.80 |
 | C³-Edit Agent | 82.87% | 32.60% | 3.43 | 83.99% | 41.25% | 3.49 | 81.74% | 23.94% | 3.37 |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 82.41% | 32.82% | 3.09 | 83.32% | 39.32% | 3.16 | 81.50% | 26.32% | 3.02 |
@@ -123,7 +123,7 @@ All scores are percentages. The main track weights 20 tasks equally and excludes
 | GPT Image 1.5 | 76.60% | 25.46% | 2.13 | 79.38% | 35.77% | 2.30 | 73.82% | 15.14% | 1.95 |
 | Qwen-Image-Edit-2511 | 65.55% | 9.28% | 2.72 | 65.76% | 12.24% | 2.74 | 65.33% | 6.32% | 2.69 |
 
-Across all 70 scored cases, weighting each case equally gives 92.03% ISR, 64.29% SIA and 3.79 TAP. All checks passed in 45 cases. Only the selected edits received scores.
+Across all 71 scored cases, weighting each case equally gives 92.14% ISR, 64.79% SIA and 3.79 TAP. All checks passed in 46 cases. Only the selected edits received scores.
 
 ISR measures the share of instructions satisfied per case. SIA measures the share of cases that pass every check. TAP scores target attribute preservation from 1 to 5. The full four-level results appear below.
 
