@@ -4,6 +4,7 @@ A coding agent working on a precise image edit can measure where an object moved
 
 * [measure.py](measure.py) compares your own aligned images. It needs NumPy and Pillow.
 * [displacement.py](displacement.py) checks signed motion errors and drift from corresponding points using the standard library.
+* [regions.py](regions.py) measures the phase of repeated rows and excludes protected details from a contour with NumPy.
 * [recolor.py](recolor.py) separates local color, tone and protected detail errors with NumPy.
 * [landmarks.py](landmarks.py) checks individual points, eye contrast and fine detail inside protected regions. It also needs NumPy and Pillow.
 * [lookup.py](lookup.py) searches [495 inspection sources](index.json) from three benchmarks with Python 3.10+ and the standard library. It can print a source file directly from [helpers.tar.xz](helpers.tar.xz) after checking both hashes.
@@ -77,6 +78,42 @@ From the repository root, run `python docs/library/helpers/landmarks.py source.p
 * Compare the edited and source luma Laplacians on the box interior. The amplitude ratio divides their Euclidean norms. Signed alignment is their cosine. A polarity flip can retain the same amplitude while reversing alignment. A zero denominator produces null. A one-pixel registration error can also lower alignment.
 
 These checks help locate details to inspect at full resolution. They do not assign a pass, determine edit quality or change benchmark scores.
+
+## Check a repeated background and limit a local edit
+
+[regions.py](regions.py) returns coordinates and boolean masks for an existing image grid. It needs NumPy. Both functions work on measurements you provide and leave the images alone.
+
+### Follow a row across a gap
+
+On a visible part of a shelf, measure the vertical position of a reference edge and the distance to the next edge. Fit a separate baseline and pitch for each continuous surface. A post, corner or change in perspective can split a surface even if it looks like one long row.
+
+```python
+import numpy as np
+from docs.library.helpers.regions import reflected_rows
+
+y, x = np.ogrid[:height, :width]
+baseline = intercept + slope * x
+row, phase, column = reflected_rows(
+    x, y, baseline, pitch, offset, left, width=right - left, drift=drift
+)
+edge_band = np.abs(phase) <= tolerance
+```
+
+The grid, baseline and positive pitch must broadcast together. Supply the other arguments as scalars in pixels. Row zero starts at `baseline - offset`. The row number is the floor of `(y - baseline + offset) / pitch`, so rows above it can be negative. Phase is the signed vertical distance to the numbered edge. In exact arithmetic it ranges from `-offset` inclusive to `pitch - offset` exclusive. Use a tolerance for floating-point boundary checks.
+
+The reference column shifts by `row * drift` and reflects at both ends of the closed interval from `left` to `right`. Choose a visible reference interval with positive width. Fractional columns are valid. Use the phase to compare measured edge positions on either side of a gap. Inspect the actual contrast and continuity too. A folded coordinate alone cannot establish that the texture matches.
+
+### Protect an overlapping foreground detail
+
+```python
+from docs.library.helpers.recolor import ellipse
+from docs.library.helpers.regions import cutout_support
+
+radius_squared = ellipse(x, y, cx, cy, rx, ry, slope)
+support = cutout_support(foreground, radius_squared, protected)
+```
+
+Use two boolean masks and a finite nonnegative field on the same two-dimensional grid. A pixel is included only if it belongs to the foreground, its squared radius is strictly below one and it is outside the protected mask. Other contours can use the same convention. An empty result is valid. Check the selected area before using it in a loss. Even zero overlap does not guarantee preservation after decoding. Compare protected details in the output separately.
 
 ## Diagnose local recoloring
 
