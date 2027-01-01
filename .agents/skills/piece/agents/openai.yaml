@@ -1,0 +1,4 @@
+interface:
+  display_name: "PIECE"
+  short_description: "Find and adapt precise diffusion editing experiments"
+  default_prompt: "Use $piece to find a relevant editing program, check its inputs, and plan a Chain of Experiments for my image."

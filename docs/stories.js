@@ -26,6 +26,8 @@ const measurements = [
 const citation = `@unpublished{qiu_precise_image_editing,
   author = {Haoyu Qiu},
   title  = {{PIECE} --- Unlocking Precise Image Editing in Diffusion Models},
+  year   = {2027},
+  url    = {https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/},
   note   = {Research manuscript, Zhejiang University}
 }`;
 const about = [

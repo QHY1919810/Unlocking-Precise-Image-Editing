@@ -36,9 +36,45 @@ A check validates source bytes, recorded program and request hashes, syntax, dim
 
 ### Local backend
 
-The original programs check for NVIDIA compute capability 8.6, BF16 support and exactly one or two visible GPUs. See the manifest for each trial's device count and original memory caps in MiB. These are observed settings, not guaranteed minimum memory requirements. Use a separate Python environment for the [recorded package versions](runtime/requirements.txt), with CUDA-enabled PyTorch. The reference environment uses CPU offloading and requires enough host memory for the model.
+**Check the machine before downloading weights.** The original programs require NVIDIA compute capability **8.6**, BF16 and exactly one or two visible GPUs. The hangar example uses one device. C³-Edit 1187 uses two. The memory caps in the [manifest](manifest.json) describe recorded runs. Actual memory use varies, and CPU offloading also needs host RAM.
 
-Download the [DiffSynth 2.0.3 wheel](https://pypi.org/project/diffsynth/2.0.3/) and extract it without installing it. Its SHA-256 is `c80941505edcc231916b35145f1031c05ea89cf81d6e8abc5102471ec2307d20`. The preparation script applies the project-specific pipeline edits and checks seven modules against their recorded hashes. The upstream code remains under the [DiffSynth-Studio license](https://github.com/modelscope/DiffSynth-Studio/blob/main/LICENSE).
+```sh
+python inference/doctor.py --case hangar
+python inference/doctor.py --case c3_0049 --revision B018 --json
+python inference/setup_assets.py
+```
+
+The [doctor](doctor.py) checks the original input, packages, visible devices, backend and file sizes offline. Missing components appear as issues. Use `--skip-gpu` to avoid importing PyTorch and querying CUDA. Use `--strict` to exit with code 1 on incomplete checks. A passing report cannot guarantee enough memory or byte-identical generation.
+
+Start in a fresh Python 3.11 environment. The following example uses the [PyTorch CUDA 12.6 wheels](https://pytorch.org/get-started/previous-versions/) and the [recorded dependency versions](runtime/requirements.txt). Use a compatible NVIDIA driver.
+
+```sh
+python -m pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.7.0 torchvision==0.22.0
+python -m pip install -r inference/runtime/requirements.txt
+python inference/setup_assets.py --backend
+python inference/doctor.py --case hangar
+```
+
+Resolve GPU and backend issues before the next step. The [setup helper](setup_assets.py) shows an offline plan with no arguments. The `--backend` flag downloads only the [DiffSynth 2.0.3 wheel](https://pypi.org/project/diffsynth/2.0.3/), checks its SHA-256, applies the project patch and validates seven modules in `.backend`. The [upstream license](https://github.com/modelscope/DiffSynth-Studio/blob/main/LICENSE) applies.
+
+**Optional 57.72 GB download.** Skip the download if you have the [19 matching assets](runtime/weights.json). The explicit command below reads pinned public revisions of [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image), [Qwen-Image-Edit](https://huggingface.co/Qwen/Qwen-Image-Edit) and [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511). It requires no token. It checks file sizes and SHA-256, reuses verified files and refuses to replace a mismatched file. Use a filesystem that supports hard links. After an interrupted transfer, rerun the command to retry the incomplete file.
+
+```sh
+python inference/setup_assets.py --download-weights
+```
+
+**Single-GPU replay.** Set `CUDA_VISIBLE_DEVICES` to a single compatible device in your shell, for example `export CUDA_VISIBLE_DEVICES=0` on Linux. For another weights location, pass that directory to each command with `--weights`. The full preflight reads all weight bytes.
+
+```sh
+python inference/doctor.py --case hangar --weights weights --diffsynth .backend --full --strict
+python inference/run.py replay hangar --weights weights --diffsynth .backend --output runs/hangar.png
+```
+
+The wrapper supplies the recorded memory caps unless overridden by `--caps-mib`. Each run starts from the original source and seed 1216, checks the initial noise, runs 28 updates and decodes the final latent. The runner refuses to overwrite an existing PNG. It reports byte agreement with the archived output. Different devices, libraries and execution conditions can change output bytes.
+
+### Manual preparation
+
+If you already have the wheel, skip the first command. Its expected SHA-256 is `c80941505edcc231916b35145f1031c05ea89cf81d6e8abc5102471ec2307d20`. Use a fresh backend directory.
 
 ```sh
 python -m pip download --only-binary=:all: --no-deps diffsynth==2.0.3 -d .wheel
@@ -57,12 +93,19 @@ weights/
 ```
 
 ```sh
-python -m pip install -r inference/runtime/requirements.txt
 python inference/runtime/prepare.py --diffsynth .backend --check-only --weights weights
-python inference/run.py replay hangar --weights weights --diffsynth .backend --output runs/hangar.png
 ```
 
-Expose the correct number of CUDA devices before launching each process. For example, the hangar program uses one GPU, and the C³-Edit 1187 selection uses two. The wrapper supplies the recorded memory caps unless overridden by `--caps-mib`. A new run starts from the original source and seed 1216, checks the initial noise, runs 28 updates and decodes the final latent. The runner refuses to overwrite an existing PNG. It reports byte agreement with the archived output. Different devices, libraries and execution conditions can change output bytes.
+### Docker reference recipe
+
+The [Dockerfile](../Dockerfile) targets Linux x86-64 with [NVIDIA GPU support in Docker](https://docs.docker.com/engine/containers/gpu/). Build in a clean checkout. The build downloads dependencies and prepares the backend. Model files stay on the host. The commands below assume the verified weights directory from the preceding steps. This recipe still needs validation on a compatible GPU host.
+
+```sh
+docker build -t piece-replay .
+mkdir -p runs
+docker run --rm --network none --gpus device=0 -v "$PWD/weights:/piece/weights:ro" piece-replay python inference/doctor.py --strict
+docker run --rm --network none --gpus device=0 -v "$PWD/weights:/piece/weights:ro" -v "$PWD/runs:/piece/runs" piece-replay python inference/run.py replay hangar --weights weights --diffsynth .backend --output runs/hangar-docker.png
+```
 
 ### Running a new experiment
 

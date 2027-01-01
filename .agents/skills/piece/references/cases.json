@@ -1,0 +1,1515 @@
+{
+  "schema_version": 1,
+  "method": "PIECE",
+  "full_name": "Precise Image Editing through a Chain of Experiments",
+  "mechanism": "Chain of Experiments (CoE)",
+  "base_model": "Qwen-Image-Edit-2511",
+  "repository": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing",
+  "commit": "49d27d19971b71a3b9b0922cf16c91f3a666abbd",
+  "manifest": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/manifest.json",
+  "setup": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/inference/README.md",
+  "license_notes": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/README.md#license",
+  "scope": "Task labels describe requested edits. Replay requires the original source. An external agent or person must review edits and implement revisions for new requests.",
+  "usage": "Run check_argv from the repository root. This only validates files and syntax. gpus describes generation. Null input means that the original PNG must be obtained separately. Do not execute unreviewed program code.",
+  "cases": [
+    {
+      "id": "c3_0027",
+      "group": "C3-Edit",
+      "task_en": "Replace a car taillight and edit the plate and paint",
+      "task_zh": "替换汽车尾灯并修改车牌与车漆",
+      "tags": [
+        "object-replacement",
+        "vehicle",
+        "text-editing",
+        "recolor"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/c3-737-input.png",
+      "source_sha256": "ca0734b7517af36b805e9f993838e959da3169e53ac17d786e6846efd1ec5d8f",
+      "default": {
+        "revision": "B010",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0027/B010/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0027/B010/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/c3-737-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "c3_0027",
+          "--revision",
+          "B010",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "c3_0049",
+      "group": "C3-Edit",
+      "task_en": "Revise a street scene and turn one church spire into glass",
+      "task_zh": "修改街景，将右侧教堂尖塔改为玻璃",
+      "tags": [
+        "local-edit",
+        "material",
+        "review",
+        "CoE",
+        "1187",
+        "实验链",
+        "复核"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/c3-1187-input.png",
+      "source_sha256": "259ab50eeec489ea645b144efa4664a2ef44ae7e51d55442134680272262baae",
+      "default": {
+        "revision": "B018",
+        "status": "selected",
+        "gpus": 2,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B018/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B018/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/c3-1187-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "c3_0049",
+          "--revision",
+          "B018",
+          "--check-only"
+        ]
+      },
+      "other_revisions": [
+        {
+          "revision": "B000",
+          "status": "native",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B000/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B000/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B000",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B001",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B001/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B001/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B001",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B002",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B002/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B002/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B002",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B003",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B003/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B003/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B003",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B004",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B004/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B004/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B004",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B005",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B005/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B005/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B005",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B006",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B006/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B006/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B006",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B007",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B007/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B007/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B007",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B008",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B008/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B008/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B008",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B009",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B009/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B009/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B009",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B010",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B010/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B010/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B010",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B011",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B011/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B011/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B011",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B012",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B012/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B012/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B012",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B013",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B013/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B013/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B013",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B014",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B014/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B014/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B014",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B015",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B015/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B015/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B015",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B016",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B016/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B016/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B016",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B017",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B017/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B017/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B017",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B019",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B019/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B019/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B019",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B020",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B020/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B020/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B020",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B022",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B022/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B022/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B022",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B023",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B023/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B023/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B023",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B024",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B024/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B024/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B024",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B025",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B025/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B025/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B025",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B026",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B026/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B026/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B026",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B027",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B027/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B027/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B027",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B028",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B028/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B028/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B028",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B029",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B029/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B029/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B029",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B030",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B030/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B030/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B030",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B031",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B031/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B031/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B031",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B032",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B032/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B032/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B032",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B033",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B033/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B033/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B033",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "B034",
+          "status": "intermediate",
+          "gpus": 2,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B034/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/B034/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "c3_0049",
+            "--revision",
+            "B034",
+            "--check-only"
+          ]
+        }
+      ],
+      "review": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0049/reviews.csv"
+    },
+    {
+      "id": "c3_0057",
+      "group": "C3-Edit",
+      "task_en": "Remove leaves from a tree and replace a flag",
+      "task_zh": "移除树叶并替换旗帜",
+      "tags": [
+        "removal",
+        "object-replacement"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/c3-896-input.png",
+      "source_sha256": "86e95f0c9ddc4312a27f5d5f56cf507edc12adec887ef655c52569305b2798f4",
+      "default": {
+        "revision": "B015",
+        "status": "selected",
+        "gpus": 2,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0057/B015/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0057/B015/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/c3-896-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "c3_0057",
+          "--revision",
+          "B015",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "c3_0058",
+      "group": "C3-Edit",
+      "task_en": "Light up the Eiffel Tower and add three balloons",
+      "task_zh": "点亮埃菲尔铁塔并添加三个热气球",
+      "tags": [
+        "counting",
+        "lighting",
+        "object-insertion"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/c3-723-input.png",
+      "source_sha256": "d7579d3d00a302de94ce75f464912a9b0fba080c070f2eb38b24298116fb6c35",
+      "default": {
+        "revision": "B006",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0058/B006/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/c3_0058/B006/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/c3-723-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "c3_0058",
+          "--revision",
+          "B006",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "chart_0003",
+      "group": "VeriEdit-Bench",
+      "task_en": "Recolor chart lines, markers and matching legend symbols",
+      "task_zh": "图表折线、标记与图例同步换色",
+      "tags": [
+        "chart",
+        "recolor",
+        "legend",
+        "改色",
+        "margin"
+      ],
+      "input": null,
+      "source_sha256": "46b52cefa6ec3ada1c9041314c827b1224ba71c6940c4ff58f64a601869292b2",
+      "default": {
+        "revision": "B002",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0003/B002/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0003/B002/request.json",
+        "reference": null,
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "chart_0003",
+          "--revision",
+          "B002",
+          "--check-only",
+          "--source",
+          "ORIGINAL_FORMATTED_PNG"
+        ]
+      },
+      "other_revisions": [
+        {
+          "revision": "B000",
+          "status": "native",
+          "gpus": 1,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0003/B000/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0003/B000/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "chart_0003",
+            "--revision",
+            "B000",
+            "--check-only",
+            "--source",
+            "ORIGINAL_FORMATTED_PNG"
+          ]
+        },
+        {
+          "revision": "B001",
+          "status": "intermediate",
+          "gpus": 1,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0003/B001/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0003/B001/request.json",
+          "reference": null,
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "chart_0003",
+            "--revision",
+            "B001",
+            "--check-only",
+            "--source",
+            "ORIGINAL_FORMATTED_PNG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chart_0048",
+      "group": "VeriEdit-Bench",
+      "task_en": "Recolor four data series in a chart",
+      "task_zh": "图表四组数据系列换色",
+      "tags": [
+        "chart",
+        "recolor",
+        "改色"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/chart-0048-input.png",
+      "source_sha256": "e6938763868ae7c6a9e3fa67224e2dfe4b2a637de9ecb35018a13b4e55c6364d",
+      "default": {
+        "revision": "B001",
+        "status": "selected",
+        "gpus": 2,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0048/B001/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/chart_0048/B001/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/chart-0048-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "chart_0048",
+          "--revision",
+          "B001",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "chess",
+      "group": "Development scenes",
+      "task_en": "Move a knight from b1 to c3 on a chessboard and broadcast display",
+      "task_zh": "移动国际象棋棋子，实盘和转播屏同步跳马",
+      "tags": [
+        "chess",
+        "move",
+        "spatial-consistency",
+        "白马",
+        "棋盘",
+        "移动棋子"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/chess-input.png",
+      "source_sha256": "189728fe5976ac32f24f648db79aa8cb8789ad8f5bbf3b43bd9d9614319bc1df",
+      "default": {
+        "revision": "AL103",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/chess/AL103/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/chess/AL103/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/chess-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "chess",
+          "--revision",
+          "AL103",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "cockpit",
+      "group": "Development scenes",
+      "task_en": "Change aircraft attitude consistently across windows and instruments",
+      "task_zh": "改变飞机姿态，舷窗和仪表保持一致",
+      "tags": [
+        "rotation",
+        "viewpoint",
+        "consistency",
+        "座舱"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/cockpit-input.png",
+      "source_sha256": "cacd297a75b63a9d145931baff6766f05491144851587e3660a6b9ede3ba9b02",
+      "default": {
+        "revision": "AM103",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/cockpit/AM103/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/cockpit/AM103/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/cockpit-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "cockpit",
+          "--revision",
+          "AM103",
+          "--check-only"
+        ]
+      },
+      "other_revisions": [
+        {
+          "revision": "AM001",
+          "status": "intermediate",
+          "gpus": 1,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/cockpit/AM001/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/cockpit/AM001/request.json",
+          "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/camera-1.png",
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "cockpit",
+            "--revision",
+            "AM001",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "AM002",
+          "status": "intermediate",
+          "gpus": 1,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/cockpit/AM002/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/cockpit/AM002/request.json",
+          "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/camera-2.png",
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "cockpit",
+            "--revision",
+            "AM002",
+            "--check-only"
+          ]
+        },
+        {
+          "revision": "AM014",
+          "status": "intermediate",
+          "gpus": 1,
+          "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/cockpit/AM014/program.py",
+          "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/cockpit/AM014/request.json",
+          "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/camera-14.png",
+          "check_argv": [
+            "python",
+            "inference/run.py",
+            "replay",
+            "cockpit",
+            "--revision",
+            "AM014",
+            "--check-only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concert",
+      "group": "Development scenes",
+      "task_en": "Relight a concert hall and change the outdoor weather",
+      "task_zh": "音乐厅室内打光与室外雨后夜景",
+      "tags": [
+        "lighting",
+        "weather",
+        "photorealism",
+        "音乐会"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/concert-input.png",
+      "source_sha256": "28dce7e44f4707c554da11d6d76cd4f25a2f7020b78a2be08670627e1b9f53e8",
+      "default": {
+        "revision": "AF101",
+        "status": "selected",
+        "gpus": 2,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/concert/AF101/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/concert/AF101/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/concert-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "concert",
+          "--revision",
+          "AF101",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "hangar",
+      "group": "Development scenes",
+      "task_en": "Relight a biplane hangar at dusk while preserving thin wires",
+      "task_zh": "黄昏机库双翼机打光，保留细拉线",
+      "tags": [
+        "lighting",
+        "relighting",
+        "thin-structures",
+        "飞机"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/hangar-input.png",
+      "source_sha256": "66c657e7c29af188cd0d44e5801210c03aa8e984555e51862d00e7cda29fd993",
+      "default": {
+        "revision": "AK101",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/hangar/AK101/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/hangar/AK101/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/hangar-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "hangar",
+          "--revision",
+          "AK101",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "helicopter",
+      "group": "Development scenes",
+      "task_en": "Show a flyover and an explosion from a helicopter cockpit",
+      "task_zh": "直升机飞越街道，座舱视角的爆炸效果",
+      "tags": [
+        "viewpoint",
+        "flyover",
+        "helicopter"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/helicopter-input.png",
+      "source_sha256": "6a0b1b6580e0b86c8834b90d53d33b63954f87fe0bc80623c53728078da831e8",
+      "default": {
+        "revision": "AN182",
+        "status": "illustrative",
+        "gpus": 2,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/helicopter/AN182/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/helicopter/AN182/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/helicopter-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "helicopter",
+          "--revision",
+          "AN182",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "kowloon",
+      "group": "Development scenes",
+      "task_en": "Turn off selected storefront signs in a night street scene",
+      "task_zh": "九龙夜景定向熄灭指定招牌",
+      "tags": [
+        "lighting",
+        "signs",
+        "street",
+        "夜景"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/kowloon-input.png",
+      "source_sha256": "8642d5c6be8ef9786e20cfc0cb60031d55dae46f7904ea34e0a03c837dcad6db",
+      "default": {
+        "revision": "AIN102",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/kowloon/AIN102/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/kowloon/AIN102/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/kowloon-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "kowloon",
+          "--revision",
+          "AIN102",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "orrery",
+      "group": "Development scenes",
+      "task_en": "Render an antique mechanical orrery at night",
+      "task_zh": "夜间机械天体仪渲染",
+      "tags": [
+        "rendering",
+        "lighting",
+        "style"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/orrery-input.png",
+      "source_sha256": "05aaa3944a5a30c9033104ed8f10fba5f828a8149f34a7f2d43a1e45a057239a",
+      "default": {
+        "revision": "AP102",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/orrery/AP102/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/orrery/AP102/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/orrery-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "orrery",
+          "--revision",
+          "AP102",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "paint_0046",
+      "group": "PaintBench",
+      "task_en": "Translate the yellow heart right by 15.23% of the 960-pixel content width",
+      "task_zh": "黄色心形平移，向右移动 960 像素内容宽度的 15.23%",
+      "tags": [
+        "geometry",
+        "translation",
+        "move",
+        "centroid",
+        "subpixel",
+        "heart",
+        "几何",
+        "亚像素",
+        "质心",
+        "爱心",
+        "位移"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/heart-input.png",
+      "source_sha256": "0491e9df7ca34e375d819a6b556b02a9253be5ea90a1d14ae595d0f6c227de6e",
+      "default": {
+        "revision": "B001",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0046/B001/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0046/B001/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/heart-selected.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "paint_0046",
+          "--revision",
+          "B001",
+          "--check-only"
+        ]
+      },
+      "other_revisions": [],
+      "measurement": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/analysis/geometry.csv"
+    },
+    {
+      "id": "paint_0061",
+      "group": "PaintBench",
+      "task_en": "Recolor and remove shapes according to a legend",
+      "task_zh": "按图例换色并删除指定形状",
+      "tags": [
+        "legend",
+        "recolor",
+        "removal",
+        "改色"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/paint-0061-input.png",
+      "source_sha256": "65fe9d49ad2a83c5748004f9cabbc06cfbbc0a02d180179cd219ca7aff277409",
+      "default": {
+        "revision": "B001",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0061/B001/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0061/B001/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/paint-0061-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "paint_0061",
+          "--revision",
+          "B001",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "paint_0071",
+      "group": "PaintBench",
+      "task_en": "Rotate the red shape 246 degrees clockwise about its highest point",
+      "task_zh": "红色图形绕最高点顺时针旋转 246 度",
+      "tags": [
+        "geometry",
+        "rotation",
+        "pivot",
+        "几何"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/paint-0071-input.png",
+      "source_sha256": "264773213354b7b8e49ec69257c0e7b1d076e2f5ac7c4dea228537f607943593",
+      "default": {
+        "revision": "B001",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0071/B001/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0071/B001/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/paint-0071-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "paint_0071",
+          "--revision",
+          "B001",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "paint_0095",
+      "group": "PaintBench",
+      "task_en": "Fill in a missing shape in a 3 by 6 pattern",
+      "task_zh": "补全三行六列图案中缺失的形状",
+      "tags": [
+        "pattern",
+        "completion",
+        "reasoning",
+        "推理"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/paint-0095-input.png",
+      "source_sha256": "1f9ad512e3a9104b2c8e819d09bfa25e843d90ea4800317311fdde210b7833bc",
+      "default": {
+        "revision": "B001",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0095/B001/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0095/B001/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/paint-0095-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "paint_0095",
+          "--revision",
+          "B001",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "paint_0132",
+      "group": "PaintBench",
+      "task_en": "Draw a yellow circle from a center and a boundary point",
+      "task_zh": "按给定圆心与边界点画黄色圆形",
+      "tags": [
+        "geometry",
+        "circle",
+        "coordinates",
+        "几何",
+        "坐标"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/paint-0132-input.png",
+      "source_sha256": "c8319e727c286978707020c1db2b246c4e16f8347cccd65e225cba4913e83b5e",
+      "default": {
+        "revision": "B001",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0132/B001/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0132/B001/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/paint-0132-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "paint_0132",
+          "--revision",
+          "B001",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "paint_0273",
+      "group": "PaintBench",
+      "task_en": "Scale a yellow triangle to 47% of its width with fixed bounding box center",
+      "task_zh": "三角形水平缩放至原宽的 47%，固定外接框中心",
+      "tags": [
+        "geometry",
+        "scaling",
+        "resize",
+        "triangle",
+        "几何",
+        "缩小"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/triangle-input.png",
+      "source_sha256": "4e2dd27c71c01abfff5cb9116905b75174aa7e8a41b48b7e708e3cdac9b0f833",
+      "default": {
+        "revision": "B001",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0273/B001/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/paint_0273/B001/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/triangle-selected.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "paint_0273",
+          "--revision",
+          "B001",
+          "--check-only"
+        ]
+      },
+      "other_revisions": [],
+      "measurement": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/analysis/geometry.csv"
+    },
+    {
+      "id": "park",
+      "group": "Development scenes",
+      "task_en": "Age a coastal amusement park and remove temporary objects",
+      "task_zh": "海滨游乐园老化与物体移除",
+      "tags": [
+        "removal",
+        "aging",
+        "material"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/park-input.png",
+      "source_sha256": "0899ac927987a1168b6eb5c978198fc7c434ae6787602e26d7252534ca5eec1c",
+      "default": {
+        "revision": "AH103",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/park/AH103/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/park/AH103/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/park-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "park",
+          "--revision",
+          "AH103",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "ppt_0076",
+      "group": "VeriEdit-Bench",
+      "task_en": "Add inset green frames to two slide cards",
+      "task_zh": "为幻灯片上的两张卡片添加绿色内边框",
+      "tags": [
+        "slide",
+        "frame",
+        "layout",
+        "幻灯片"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/ppt-0076-input.png",
+      "source_sha256": "0c40a8992dc6f5831f332df8e849cb6077bf17e71732d13430938a049fad3bd4",
+      "default": {
+        "revision": "B002",
+        "status": "selected",
+        "gpus": 2,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/ppt_0076/B002/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/ppt_0076/B002/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/ppt-0076-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "ppt_0076",
+          "--revision",
+          "B002",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "station",
+      "group": "Development scenes",
+      "task_en": "Relight a train station with morning sunlight",
+      "task_zh": "火车站晨光打光与场景还原",
+      "tags": [
+        "lighting",
+        "relighting",
+        "photorealism"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/station-input.png",
+      "source_sha256": "7d52a81ff0ad3f89f1b82828be200c0e806f195ed1c8a134aaa19dfecae92009",
+      "default": {
+        "revision": "AJ107",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/station/AJ107/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/station/AJ107/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/station-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "station",
+          "--revision",
+          "AJ107",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "studio",
+      "group": "Development scenes",
+      "task_en": "Change the hour on a broadcast studio clock",
+      "task_zh": "修改电视演播室时钟的小时数字",
+      "tags": [
+        "text-editing",
+        "clock",
+        "local-edit",
+        "文字",
+        "电视台"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/studio-input.png",
+      "source_sha256": "f57e7413f7c6dc630c933bcc5c3966372664d6cf7d3ae280295596aea29d33d1",
+      "default": {
+        "revision": "AG104",
+        "status": "selected",
+        "gpus": 2,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/studio/AG104/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/studio/AG104/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/studio-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "studio",
+          "--revision",
+          "AG104",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "svg_0037",
+      "group": "VeriEdit-Bench",
+      "task_en": "Recolor only the darkest outer bands of butterfly wings",
+      "task_zh": "仅修改蝴蝶翅膀最深色外边缘的颜色",
+      "tags": [
+        "recolor",
+        "local-edit",
+        "border",
+        "换色",
+        "改色"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/svg-0037-input.png",
+      "source_sha256": "3161646ba41eba7ab48302abd87918c2a389d3144324ef09c1fbca1ae110dbc7",
+      "default": {
+        "revision": "B004",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/svg_0037/B004/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/svg_0037/B004/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/svg-0037-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "svg_0037",
+          "--revision",
+          "B004",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "wave",
+      "group": "Development scenes",
+      "task_en": "Depict a tsunami flooding a city street",
+      "task_zh": "将城市街道改成海啸洪水场景",
+      "tags": [
+        "weather",
+        "water",
+        "scene"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/wave-input.png",
+      "source_sha256": "88b6333f78ccf265cc29a7a83c45b9e08efce6f515633dfddcb8f45dc5c758d1",
+      "default": {
+        "revision": "AO117",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/wave/AO117/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/scenes/wave/AO117/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/wave-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "wave",
+          "--revision",
+          "AO117",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    },
+    {
+      "id": "web_0261",
+      "group": "VeriEdit-Bench",
+      "task_en": "Replace STUDIO with NEW IN in a website heading",
+      "task_zh": "替换网页标题文字并保持其余内容",
+      "tags": [
+        "text-editing",
+        "website",
+        "typography",
+        "局部编辑"
+      ],
+      "input": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/web-0261-input.png",
+      "source_sha256": "d45c1ebdf8bcd11e6050a7c4450f8678272720011962149fa291ac7bcf178091",
+      "default": {
+        "revision": "B002",
+        "status": "selected",
+        "gpus": 1,
+        "program": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/web_0261/B002/program.py",
+        "request": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/inference/benchmarks/web_0261/B002/request.json",
+        "reference": "https://raw.githubusercontent.com/QHY1919810/Unlocking-Precise-Image-Editing/49d27d19971b71a3b9b0922cf16c91f3a666abbd/docs/assets/web-0261-ours.png",
+        "check_argv": [
+          "python",
+          "inference/run.py",
+          "replay",
+          "web_0261",
+          "--revision",
+          "B002",
+          "--check-only"
+        ]
+      },
+      "other_revisions": []
+    }
+  ]
+}

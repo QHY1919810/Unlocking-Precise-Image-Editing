@@ -413,6 +413,155 @@ $('paper').onclick=()=>{
   const summary=t('PIECE (Precise Image Editing through a Chain of Experiments) adapts the denoising program of a frozen diffusion editor to each request. In each Chain of Experiments (CoE), a coding agent inspects a result, diagnoses local errors and tests a revised program from the same initial noise. It can rearrange features, steer denoiser activations and optimize latents through the decoder.','PIECE（Precise Image Editing through a Chain of Experiments）通过实验链（CoE）实现精确图像编辑。编程智能体针对每条请求单独调整冻结模型的去噪程序，观察结果，定位局部错误，用相同初始噪声测试新程序。可用操作包括重排特征、调整去噪网络激活，以及通过解码器优化潜变量。');
   popup(t('Research overview','论文摘要'),'<p><strong>PIECE — Unlocking Precise Image Editing in Diffusion Models</strong></p><p>'+summary+'</p><p>'+t('The evaluation uses a single 28-step trajectory per full run. Edited pixels cannot re-enter generation and the final decoded image receives no retouching. The 31 December 2026 replay study covers 470 requests across VeriEdit-Bench and PaintBench, with detailed measurements of geometry, color and boundaries.','每次完整实验运行一条 28 步去噪轨迹。禁止将修改后的像素送回生成过程，最终解码后不做修图。2026 年 12 月 31 日的重放实验涵盖 VeriEdit-Bench 与 PaintBench 的 470 条编辑指令，分别考察几何、色彩与边界。')+'</p>');
 };
+
+// The gallery can also be opened as a local file or embedded in a Space.
+const projectPage=document.querySelector('link[rel="canonical"]').href;
+const remoteCatalog=location.protocol==='file:'||location.hostname.endsWith('.hf.space');
+if(remoteCatalog){
+  all('[data-resource]').forEach(a=>{
+    a.href=new URL(a.getAttribute('href'),projectPage);
+    a.target='_blank'; a.rel='noopener';
+  });
+}
+// The Space build rewrites asset URLs. Keep repository paths independent.
+const heartSource=['docs','assets','heart-input.png'].join('/');
+const commands=[
+  ['python inference/run.py check',
+   'Checks 64 programs across 26 cases. Replaying chart_0003 requires a separate source image.',
+   '核验 26 个案例的 64 个程序。重放 chart_0003 需要另行提供原图。'],
+  ['python inference/trace.py --compare B017 B018',
+   'In C³-Edit 1187, the glass spire and its position pass two checks that previously failed. Preservation still fails.',
+   'C³-Edit 第 1187 题中，玻璃尖塔的材质和位置两项检查从未通过变为通过。整体保留检查仍未通过。'],
+  ['python piece.py edit --image '+heartSource+' --instruction "Move the yellow heart 146 pixels to the right." --output runs/heart --check-only',
+   'Replace the sample with your own 1280 × 960 PNG and change the instruction. This checks the setup without generating an image.',
+   '将示例文件换成自己的 1280 × 960 PNG 并修改指令。此命令只检查配置，不会生成图片。']
+];
+let commandIndex=0;
+function setCommand(index){
+  commandIndex=index;
+  const [text,en,cn]=commands[index];
+  $('start-command').textContent=text;
+  $('start-note').textContent=t(en,cn);
+  all('.start-options button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
+}
+all('.start-options button').forEach((btn,i)=>btn.onclick=()=>setCommand(i));
+all('.copy-command').forEach(btn=>{
+  let timer;
+  const code=btn.previousElementSibling;
+  btn.onclick=async()=>{
+    let ok=false;
+    try{
+      await navigator.clipboard.writeText(code.textContent);
+      ok=true;
+    }catch{
+      const range=document.createRange(),selection=getSelection();
+      range.selectNodeContents(code);
+      selection.removeAllRanges(); selection.addRange(range);
+      try{ok=document.execCommand('copy')}catch{}
+      if(ok)selection.removeAllRanges();
+    }
+    btn.dataset.feedback=ok?t('Copied','已复制'):t('Copy selected text','请复制选中文字');
+    btn.setAttribute('aria-label',btn.dataset.feedback);
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      delete btn.dataset.feedback;
+      btn.setAttribute('aria-label',btn.title);
+    },1900);
+  };
+});
+
+let catalog=[],activeCase='paint_0046';
+const caseTitle=c=>t(c.task_en,c.task_zh);
+function previewCase(c){
+  const r=c.default;
+  activeCase=c.id;
+  all('#case-list button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===c.id)));
+  $('case-name').textContent=c.id+' / '+r.revision;
+  $('case-task').textContent=caseTitle(c);
+  $('case-gpus').textContent=c.group+' · '+r.gpus+(r.gpus===1?' GPU':' GPUs');
+  $('case-code').href=r.program;
+  $('case-request').href=r.request;
+  $('case-revisions').hidden=!c.other_revisions.length;
+  $('case-revisions').href=r.program.replace('/blob/','/tree/').replace(/\/[^/]+\/program\.py$/,'/');
+  for(const [id,url] of [['case-input',c.input],['case-reference',r.reference]]){
+    const link=$(id), image=link.querySelector('img');
+    link.hidden=!url;
+    if(!url){image.removeAttribute('src');link.removeAttribute('href');continue}
+    link.href=url;
+    // Use same-site assets for fast previews and the exact source URL for downloads.
+    image.src=remoteCatalog?url:'assets/'+new URL(url).pathname.split('/').pop();
+  }
+  const warning=$('case-warning');
+  warning.hidden=Boolean(c.input)&&r.status!=='illustrative';
+  warning.textContent=!c.input?
+    t('Supply the original PNG at ORIGINAL_FORMATTED_PNG. The source and preview are external to this release.',
+      '请将 ORIGINAL_FORMATTED_PNG 替换为原始 PNG 的路径。此案例未附原图和预览。'):
+    t('Illustrative trial from a paused experiment.','这是一项暂停实验的演示轮。');
+  $('case-command').textContent=r.check_argv.join(' ');
+}
+function filterCases(resetScroll=false){
+  if(!catalog.length)return;
+  const words=$('finder-search').value.toLowerCase().trim().split(/\s+/);
+  const gpu=Number($('finder-gpu').value);
+  const matches=catalog.filter(c=>{
+    const text=[c.id,c.group,c.task_en,c.task_zh,c.default.revision,...c.tags].join(' ').toLowerCase();
+    return (!gpu||gpu===c.default.gpus)&&(!$('finder-bundled').checked||c.input)&&words.every(w=>text.includes(w));
+  });
+  const list=$('case-list'), previous=list.scrollTop;
+  $('finder-count').textContent=matches.length+' / '+catalog.length+t(' cases',' 个案例');
+  $('finder-empty').hidden=Boolean(matches.length);
+  $('finder-results').hidden=!matches.length;
+  list.replaceChildren();
+  if(!matches.length)return;
+  for(const item of matches){
+    const btn=document.createElement('button'), identifier=document.createElement('span');
+    btn.value=item.id;
+    identifier.textContent=item.id+' · '+item.default.gpus+' GPU'+(item.default.gpus>1?'s':'');
+    btn.append(identifier,caseTitle(item));
+    btn.onclick=()=>previewCase(item);
+    list.append(btn);
+  }
+  previewCase(resetScroll?matches[0]:matches.find(c=>c.id===activeCase)||matches[0]);
+  list.scrollTop=resetScroll?0:previous;
+}
+function localizeStart(){
+  setCommand(commandIndex);
+  all('.copy-command').forEach(btn=>{
+    btn.title=btn.closest('.skill-panel')?t('Copy prompt','复制提示词'):t('Copy command','复制命令');
+    btn.setAttribute('aria-label',btn.title);
+  });
+  $('finder-search').placeholder=t('Task or ID, e.g. heart','任务或编号，如心形平移');
+  label('finder-search','Search by editing task or case ID','搜索编辑任务或案例编号');
+  label('finder-gpu','GPU count for generation','实际生成所需 GPU 数量');
+  filterCases();
+}
+$('finder-search').oninput=$('finder-gpu').onchange=$('finder-bundled').onchange=()=>filterCases(true);
+$('clear-filters').onclick=()=>{
+  $('finder-search').value=$('finder-gpu').value='';
+  $('finder-bundled').checked=false;
+  filterCases(true);
+  $('finder-search').focus();
+};
+async function loadCatalog(){
+  try{
+    const response=await fetch(remoteCatalog?new URL('cases.json',projectPage):'cases.json');
+    if(!response.ok)return;
+    const data=await response.json();
+    if(!Array.isArray(data.cases)||!data.cases.length)return;
+    catalog=data.cases;
+    // Lead with the measured heart example, then keep the catalog's ordering.
+    catalog.sort((a,b)=>Number(b.id==='paint_0046')-Number(a.id==='paint_0046'));
+    filterCases();
+    $('finder-body').hidden=false;
+    $('catalog-note').hidden=true;
+  }catch{
+    catalog=[];
+    $('catalog-note').hidden=false;
+    $('finder-body').hidden=true;
+  }
+}
+loadCatalog();
+
 function language(){
   document.documentElement.lang=zh?'zh':'en';
   textElements.forEach(el=>el.textContent=zh?el.dataset.zh:el.dataset.en);
@@ -422,6 +571,7 @@ function language(){
   label('expand','View full frame','查看完整画面');
   label('lang','Switch to Chinese','Switch to English');
   $('stage').setAttribute('aria-label',t('Use the arrow keys to change scene and space to pause playback.','按方向键切换场景，空格键暂停或播放。'));
+  localizeStart();
   updateCaption();stateUI();renderTrials();renderMeasures();archiveTiles();benchmarks.forEach(renderExamples);
   all('.close').forEach(b=>b.setAttribute('aria-label',t('Close','关闭')));
 }

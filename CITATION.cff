@@ -1,6 +1,12 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying manuscript by Haoyu Qiu when using these analysis files."
 type: software
+repository-code: "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing"
+url: "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25850573"
+    description: "Analysis companion, all archived software versions"
 title: "PIECE — Unlocking Precise Image Editing in Diffusion Models — Analysis Companion"
 authors:
   - family-names: Qiu
@@ -16,3 +22,6 @@ keywords:
   - diffusion models
   - inference-time computation
   - evaluation
+  - PIECE
+  - Chain of Experiments
+  - Qwen-Image-Edit-2511

@@ -4,14 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PIECE — Unlocking Precise Image Editing in Diffusion Models · Haoyu Qiu</title>
-  <meta name="description" content="PIECE (Precise Image Editing through a Chain of Experiments) by Haoyu Qiu, Zhejiang University. Explore paired edits, denoising programs and benchmark results.">
+  <meta name="description" content="PIECE (Precise Image Editing through a Chain of Experiments) by Haoyu Qiu, Zhejiang University. Find image editing programs, try the PIECE Skill and compare benchmark results with frozen Qwen-Image-Edit-2511.">
+  <link rel="canonical" href="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/">
+  <meta property="og:title" content="PIECE — Unlocking Precise Image Editing in Diffusion Models">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/">
+  <meta property="og:description" content="Explore a Chain of Experiments for precise image editing. Inspect programs, compare trials and use the PIECE Skill.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "PIECE — Unlocking Precise Image Editing in Diffusion Models",
+    "alternateName": "Precise Image Editing through a Chain of Experiments",
+    "description": "A coding agent inspects an image and revises the denoising program for each request. The repository provides recorded trials, replay tools and a PIECE Skill for agent-assisted experiments.",
+    "url": "https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/",
+    "codeRepository": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing",
+    "programmingLanguage": "Python",
+    "author": {"@type":"Person", "name":"Haoyu Qiu", "affiliation":{"@type":"Organization", "name":"Zhejiang University"}},
+    "keywords": ["diffusion models", "precise image editing", "Chain of Experiments", "Qwen-Image-Edit-2511", "coding agents"]
+  }
+  </script>
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/helicopter-ours.png" as="image">
-  <link rel="stylesheet" href="style.css?v=piece1">
-  <script src="stories.js?v=piece1" defer></script>
-  <script src="main.js?v=piece1" defer></script>
+  <link rel="stylesheet" href="style.css?v=piece2">
+  <script src="stories.js?v=piece2" defer></script>
+  <script src="main.js?v=piece2" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -35,6 +54,7 @@
     <nav aria-label="Project">
       <a href="#gallery" data-zh="图集">Gallery</a><a href="#method" data-zh="方法">Method</a><a href="#c3-edit" data-zh="示例">Examples</a><a href="#results" data-zh="评测结果">Results</a>
     </nav>
+    <a class="start-jump" href="#quick-start"><span data-zh="快速开始">Quick start</span> ↓</a>
     <button class="lang" id="lang"><svg><use href="#i-globe"/></svg><span data-zh="EN">中文</span></button>
   </div>
 </header>
@@ -49,6 +69,7 @@
     <button class="btn solid" id="paper"><svg><use href="#i-paper"/></svg><span data-zh="论文摘要">Abstract</span></button>
     <a class="btn" href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/tree/main/inference"><svg><use href="#i-code"/></svg><span data-zh="代码">Code</span></a>
     <a class="btn" href="https://huggingface.co/spaces/QHY111/Unlocking-Precise-Image-Editing" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>Hugging Face Space</a>
+    <a class="skill-jump" href="#piece-skill"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8 0h7"/></svg>PIECE Skill</a>
     <button class="btn" id="cite"><svg><use href="#i-braces"/></svg>BibTeX</button>
    </div>
  </section>
@@ -79,6 +100,86 @@
     <a href="#paintbench">PaintBench</a>
     <a href="#results" data-zh="成绩与基线">Scores &amp; baselines</a>
    </div>
+ </section>
+
+ <section class="section wrap" id="quick-start" aria-labelledby="start-title">
+  <div class="start-heading">
+   <h2 id="start-title" data-zh="快速开始">Quick start</h2>
+   <a href="#case-finder"><span data-zh="按任务查找程序">Find a program by task</span> ↓</a>
+  </div>
+  <div class="start-grid">
+   <div class="start-local">
+    <h3 data-zh="在本地检查实验记录">Check the experiments locally</h3>
+    <p data-zh="克隆仓库，在根目录使用 Python 3.10 或更新版本。下列检查无需 GPU 或模型权重。">Clone the repository and run these checks from its root with Python 3.10 or later. No GPU or model weights required.</p>
+    <div class="command"><code>git clone https://github.com/QHY1919810/Unlocking-Precise-Image-Editing.git
+cd Unlocking-Precise-Image-Editing</code><button class="copy-command"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+    <div class="start-options" role="group" aria-labelledby="start-title">
+     <button aria-pressed="true" data-zh="验证程序">Verify files</button>
+     <button aria-pressed="false" data-zh="比较两轮">Compare trials</button>
+     <button aria-pressed="false" data-zh="自带图片">Your image</button>
+    </div>
+    <div class="command"><code id="start-command">python inference/run.py check</code><button class="copy-command"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+    <p class="command-note" id="start-note" aria-live="polite" data-zh="核验 26 个案例的 64 个程序。重放 chart_0003 需要另行提供原图。">Checks 64 programs across 26 cases. Replaying chart_0003 requires a separate source image.</p>
+    <div class="start-links">
+     <a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/tree/main/inference" data-zh="GPU 环境与重放">GPU setup &amp; replay</a>
+     <a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/adaptation.md" data-zh="如何换图">Adapt to a new image</a>
+    </div>
+   </div>
+   <div class="skill-panel" id="piece-skill">
+    <h3>PIECE Skill</h3>
+    <p data-zh="在 Codex 中打开克隆的仓库，输入 $piece 调用随仓库提供的技能。试试让智能体从中文或英文指令找到对应实验。">Open the cloned repository in Codex and use $piece to invoke the included skill. Try asking the agent to find an experiment by its editing task.</p>
+    <div class="command"><code data-zh="$piece 找到单卡的黄色心形平移案例，检查原图和程序，解释如何测量质心位移误差。">$piece Find the single-GPU yellow heart translation. Check its input and program, then explain how to measure the centroid error.</code><button class="copy-command"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+    <p class="command-note" data-zh="生成新图需要兼容的 GPU 和模型权重。每轮由人或外部智能体看图复核，再修改去噪程序。">Generating images requires compatible GPUs and weights. A person or external agent inspects each output and revises the denoising program.</p>
+    <div class="start-links">
+     <a class="btn solid" data-resource href="files/piece.zip" download="piece.zip"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-zh="下载 PIECE Skill">Download PIECE Skill</span></a>
+     <a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/.agents/skills/piece/SKILL.md">SKILL.md</a>
+    </div>
+   </div>
+  </div>
+  <section id="case-finder" aria-labelledby="finder-title">
+   <div class="finder-heading">
+    <h3 id="finder-title" data-zh="按任务查找程序">Find a program</h3>
+    <span id="finder-count" role="status"></span>
+   </div>
+   <p id="catalog-note"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/inference/CASES.md" data-zh="浏览完整程序索引">Browse the full program index</a></p>
+   <div id="finder-body" hidden>
+    <div class="finder-filters">
+     <label class="finder-search">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg>
+      <input type="search" id="finder-search" autocomplete="off" aria-label="Search by editing task or case ID">
+     </label>
+     <select id="finder-gpu" aria-label="GPU count for generation"><option value="" data-zh="不限 GPU">Any GPU count</option><option value="1" data-zh="单卡">1 GPU</option><option value="2" data-zh="双卡">2 GPUs</option></select>
+     <label class="finder-bundled"><input type="checkbox" id="finder-bundled"><span data-zh="仓库内有原图">Input included</span></label>
+    </div>
+    <div id="finder-empty" hidden><span data-zh="没有找到符合条件的案例。">No matching cases.</span> <button id="clear-filters" data-zh="清空筛选">Clear filters</button></div>
+    <div class="finder-results" id="finder-results">
+     <div id="case-list" role="group" aria-labelledby="finder-title"></div>
+     <article class="case-preview">
+      <div class="case-line"><strong id="case-name"></strong><span id="case-gpus"></span></div>
+      <p id="case-task"></p>
+      <div class="case-images">
+       <a id="case-input" target="_blank" rel="noopener"><img loading="lazy" alt=""><span data-zh="原图">Input</span></a>
+       <a id="case-reference" target="_blank" rel="noopener"><img loading="lazy" alt=""><span data-zh="参考结果">Reference</span></a>
+      </div>
+      <p class="command-note" id="case-warning" hidden></p>
+      <div class="start-links">
+       <a id="case-code" target="_blank" rel="noopener" data-zh="查看程序">View program</a>
+       <a id="case-request" target="_blank" rel="noopener">request.json</a>
+       <a id="case-revisions" target="_blank" rel="noopener" data-zh="全部版本">All revisions</a>
+      </div>
+      <div class="command"><code id="case-command"></code><button class="copy-command"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+      <p class="command-note" data-zh="此命令仅做静态检查。实际重放需要指定数量的 GPU 和原始输入图。">This command only checks the files. Replay requires the listed GPU count and the original input.</p>
+     </article>
+    </div>
+   </div>
+   <div class="start-links resource-links">
+    <a data-resource href="cases.json" download>cases.json</a>
+    <a data-resource href="scores.json" download>scores.json</a>
+    <a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/method.md" data-zh="方法说明">Method guide</a>
+    <a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/abstract.md" data-zh="论文摘要">Abstract</a>
+    <a data-resource href="piece.bib" download>piece.bib</a>
+   </div>
+  </section>
  </section>
 
  <section id="method" class="section wrap">

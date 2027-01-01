@@ -37,5 +37,6 @@ evidence/
 # Curated static project page
 !/docs/assets/*.png
 !/docs/files/analysis.zip
+!/docs/files/piece.zip
 .DS_Store
 Thumbs.db

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "method": "PIECE",
+  "frozen_base": "Qwen-Image-Edit-2511",
+  "scope": "Rolling subsets. Compare paired rows on matched requests only. Extra inference is allowed. Full-benchmark tables cover different cases and budgets.",
+  "rolling_subsets": {
+    "VeriEdit-Bench": {
+      "updated_at": "2027-01-01T10:39:00+08:00",
+      "paired": true,
+      "cases": 212,
+      "pilot_cases_included": 8,
+      "full_benchmark_cases": 1740,
+      "metric": "group_mean_H_out_of_100",
+      "equal_weight_groups": 22,
+      "piece": 79.89,
+      "native": 18.47,
+      "difference_points": 61.41,
+      "wins": 201,
+      "ties": 9,
+      "losses": 2
+    },
+    "PaintBench": {
+      "updated_at": "2027-01-01T10:44:00+08:00",
+      "paired": true,
+      "cases": 393,
+      "pilot_cases_included": 20,
+      "full_benchmark_cases": 1920,
+      "metric": "mIoU_percent",
+      "equal_weight_groups": 20,
+      "piece": 47.27,
+      "native": 5.9,
+      "difference_points": 41.37,
+      "diagnostics_excluded": 18,
+      "editing_accuracy_percent": 84.24,
+      "preservation_accuracy_percent": 91.79
+    },
+    "C3-Edit": {
+      "updated_at": "2027-01-01T10:41:00+08:00",
+      "paired": false,
+      "hard": {
+        "ISR_percent": 91.92,
+        "SIA_percent": 71.79,
+        "TAP_out_of_5": 3.9,
+        "cases": 39,
+        "full_split_cases": 384
+      },
+      "extreme": {
+        "ISR_percent": 92.41,
+        "SIA_percent": 56.25,
+        "TAP_out_of_5": 3.66,
+        "cases": 32,
+        "full_split_cases": 285
+      },
+      "equal_weight_hard_extreme": {
+        "ISR_percent": 92.17,
+        "SIA_percent": 64.02,
+        "TAP_out_of_5": 3.78
+      },
+      "all_scored_case_mean": {
+        "ISR_percent": 92.14,
+        "SIA_percent": 64.79,
+        "TAP_out_of_5": 3.79,
+        "cases": 71,
+        "all_passed": 46
+      }
+    }
+  },
+  "analysis_snapshot": {
+    "date": "2026-12-31",
+    "verify": "python verify.py",
+    "VeriEdit-Bench": {
+      "pairs": 177,
+      "file": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/veriedit.csv"
+    },
+    "PaintBench": {
+      "pairs": 293,
+      "file": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/paintbench.csv"
+    },
+    "C3-Edit": {
+      "cases": 54,
+      "paired": false,
+      "file": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/c3edit.csv"
+    }
+  },
+  "published_full_benchmark_tables": {
+    "VeriEdit-Bench": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/published-ve.csv",
+    "PaintBench": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/published-pb.csv",
+    "C3-Edit": "https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/published-c3.csv"
+  }
+}
