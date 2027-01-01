@@ -5,6 +5,7 @@
 ## Find a program
 
 - [Experiment library](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/), [library JSON](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/index.json)
+- [Skills extracted from completed trials](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/learned.json) · [search by function or edit](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/#skills)
 - [44 methods and 24 NumPy examples](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/operators/index.json), [653 functions](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/operators/snippets.json)
 - [495 inspection sources](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/helpers/index.json), [centroid and preservation measurements](https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/library/helpers/measure.py)
 - [How to adapt code](https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/library/README.md)

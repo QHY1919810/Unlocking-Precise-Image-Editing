@@ -147,6 +147,7 @@ def main():
     library = ROOT / "docs/library"
     for name, source in [
         ("library.json", "index.json"),
+        ("learned.json", "learned.json"),
         ("operators.json", "operators/index.json"),
         ("operators.tar.xz", "operators/operators.tar.xz"),
     ]:
@@ -165,6 +166,8 @@ def main():
             "scripts/find_cases.py",
             "scripts/find_code.py",
             "scripts/find_method.py",
+            "scripts/find_learned.py",
+            "references/learned.json",
             "references/library.json",
             "references/operators.json",
             "references/operators.tar.xz",

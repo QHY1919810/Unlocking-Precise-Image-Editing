@@ -67,19 +67,22 @@ footer{margin:20px 0;border-top:1px solid var(--edge)}
 <button id="language">中文</button></nav>
 <main>
 <header><h1 data-zh="图像编辑代码库">Image editing <span>code library</span></h1>
-<p data-zh="5,214 个实验版本，3,915 份不同源码。复制命令，在仓库根目录查看源码，无需 GPU。">5,214 revisions · 3,915 distinct sources. Run a copied command from the repository root to read the code without a GPU.</p></header>
+<!-- piece-library-start -->
+<p data-zh="5,225 个实验版本，3,921 份不同源码，1 个新提取的函数。随科研简报更新至 2027-01-01。在仓库根目录运行复制的命令即可查看源码，无需 GPU。">5,225 revisions · 3,921 distinct sources · 1 newly extracted functions. Updated 2027-01-01. Read the code from the repository root without a GPU.</p>
+<!-- piece-library-end -->
+</header>
 <div class="tools">
 <input id="query" type="search" aria-label="Search tasks or case IDs / 检索任务或案例" placeholder="Search a task, case ID or function · 平移 / paint_0046">
 <select id="pack" aria-label="Collection / 分组"><option>All collections</option></select>
 <button id="reset" data-zh="清除">Clear</button></div>
 <div class="tags" id="examples"></div>
-<div class="tabs" id="tabs"></div>
+<div id="skills"></div><div class="tabs" id="tabs"></div>
 <p id="status" role="status">Loading indexes… 正在读取索引</p>
 <div id="results"></div><button id="more" hidden data-zh="加载更多">Show more</button>
 <aside>
 <h2 data-zh="供 Agent 使用的索引">Indexes for agents</h2>
 <p data-zh="源码快照包含未成功的尝试。收录源码不等于生成成功或取得评测分数。comparison-* 是早期 CaP 像素空间对照组，须与 PIECE 分开。495 份检查代码中有 323 份节选，函数和片段可能依赖原实验环境。">The snapshot includes unsuccessful trials. Source availability alone establishes neither generation nor a benchmark score. The comparison-* packs are separate historical CaP pixel-space controls. Of 495 inspection sources, 323 are excerpts. Fragments may require the original context.</p>
-<div class="tools"><a href="index.json">Programs JSON</a><a href="operators/index.json">Methods JSON</a><a href="helpers/index.json">Checks JSON</a><a href="operators/snippets.json">Functions JSON</a><a href="../llms.txt">llms.txt</a></div>
+<div class="tools"><a href="index.json">Programs JSON</a><a href="learned.json">New skills JSON</a><a href="operators/index.json">Methods JSON</a><a href="helpers/index.json">Checks JSON</a><a href="operators/snippets.json">Functions JSON</a><a href="../llms.txt">llms.txt</a></div>
 </aside>
 </main>
 <footer><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/library/README.md">Library guide</a>
@@ -91,7 +94,7 @@ footer{margin:20px 0;border-top:1px solid var(--edge)}
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let zh=navigator.language.startsWith('zh'),kind=0,count=10,rows=[],packs=[],choices=new Map();
 const t=(en,cn)=>zh?cn:en;
-const names=[['All','全部'],['Programs','实验程序'],['Methods','方法卡'],['Checks','检查代码'],['Functions','历史函数'],['Agents','早期版本']];
+const names=[['All','全部'],['Programs','实验程序'],['Methods','方法卡'],['Checks','检查代码'],['Functions','历史函数'],['Agents','早期版本'],['New skills','新增技能']];
 const examples=[['Heart translation','心形平移'],['Chart recolor','图表改色'],['Rotation','旋转'],['Text','文字'],['Mask','蒙版'],['c3_0049','c3_0049']];
 const aliases={'心形平移':'heart translation','图表改色':'chart recolor','蒙版':'mask','掩码':'mask','遮罩':'mask','几何':'geometry','裁剪':'crop','边界':'bounds','保留':'preservation','网格':'grid','去噪':'denoising','心形':'heart','移动':'move','直升机':'helicopter','旋转':'rotation','颜色':'color','图表':'chart','文字':'text','亚像素':'subpixel'};
 const command=cmd=>'<div class="controls"><button data-copy>'+t('Copy command','复制命令')+'</button></div><code>'+esc(cmd)+'</code>';
@@ -133,6 +136,12 @@ function article(row){
   desc=t('External names','外部依赖名')+' · '+(x.requires.join(', ')||'—');
   body='<code>fragments/'+esc(x.id)+'.py.txt</code>'+link('operators/fragments.tar.xz',t('Function pack','函数包'));
   body+=command('python docs/library/operators/lookup.py --show '+x.id);
+ }else if(k===6){
+  meta=x.collection+' · '+x.case+' / '+x.revision+' · L'+x.lines.join('–');
+  title=t(x.title,x.name_zh)+' · '+x.name;
+  desc=x.tip;
+  body='<p>'+t('Static extraction · external names','静态提取 · 依赖名')+' '+esc(x.requires.join(', ')||'—')+'</p>';
+  body+=command('python .agents/skills/piece/scripts/find_learned.py --show '+x.id);
  }else{
   meta=t('Early agent','早期版本');title=x.id;
   desc=x.source_files+t(' source files · ',' 份源码 · ')+x.method_notes+t(' notes',' 份笔记');
@@ -172,8 +181,9 @@ $('results').onclick=async e=>{
  catch{const range=document.createRange();range.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(range);button.textContent=t('Press Ctrl+C','请按 Ctrl+C')}
 };
 labels();
+if(location.hash==='#skills')kind=6;
 async function read(url){const response=await fetch(url);if(!response.ok)throw Error(url);return response.json()}
-Promise.all(['index.json','operators/index.json','helpers/index.json','operators/snippets.json','../cases.json'].map(read)).then(([lib,op,help,fn,notes])=>{
+Promise.all(['index.json','operators/index.json','helpers/index.json','operators/snippets.json','../cases.json', 'learned.json'].map(read)).then(([lib,op,help,fn,notes,learned])=>{
  const byID=new Map(notes.cases.map(x=>[x.id,x]));
  const groups=new Map(lib.archives.map(a=>[a.file,a.collection]));
  $('pack').options[0].value='';
@@ -189,6 +199,7 @@ Promise.all(['index.json','operators/index.json','helpers/index.json','operators
  help.records.forEach((x,i)=>add(3,x,i?100:14));
  fn.forEach((x,i)=>add(4,x,i?110:15));
  Object.entries(op.agent_versions).forEach(([id,x],i)=>add(5,{...x,id},i?120:16));
+ learned.skills.slice().reverse().forEach((x,i)=>add(6,x,i<2?i*2+0.5:45,{group:x.collection}));
  rows.sort((a,b)=>a.rank-b.rank);
  render();
 }).catch(()=>{$('status').textContent='Open this page on GitHub Pages or a local HTTP server. Direct JSON links are below. 请使用网页地址访问，或通过下方索引直接查看。'});

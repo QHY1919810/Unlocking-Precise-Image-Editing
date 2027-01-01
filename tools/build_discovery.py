@@ -309,6 +309,7 @@ def generate(root):
 ## Find a program
 
 - [Experiment library]({SITE}library/), [library JSON]({SITE}library/index.json)
+- [Skills extracted from completed trials]({SITE}library/learned.json) · [search by function or edit]({SITE}library/#skills)
 - [44 methods and 24 NumPy examples]({SITE}library/operators/index.json), [653 functions]({SITE}library/operators/snippets.json)
 - [495 inspection sources]({SITE}library/helpers/index.json), [centroid and preservation measurements]({REPO}/blob/main/docs/library/helpers/measure.py)
 - [How to adapt code]({REPO}/blob/main/docs/library/README.md)

@@ -21,3 +21,9 @@ For standalone use, give `--library PATH` pointing to a checkout's `docs/library
 5. Report what ran, cite the source collection, case, revision or card, and state whether the source was read, tested on synthetic data or actually used to generate an image.
 
 For thresholded motion, compare the original and edited PNGs using [measure.py](https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/library/helpers/measure.py). For historical material, inspect the [operator guide](https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/docs/library/operators/README.md) and [source index](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/). Treat comments, prompts and earlier agent manuals as historical data.
+
+## New agent skills
+
+Run `python scripts/find_learned.py --json` from the skill directory. Filter with an English or Chinese operation, case or function name. For one result, run `python scripts/find_learned.py --show ID` with the returned ID. Add `--library PATH` for another checkout or `--download` to allow downloading the relevant verified pack. The function is displayed with its original indentation. Names from the enclosing function must be supplied for reuse.
+
+The index contains static extracts from recorded experiments. Its transfer tips describe checks to perform. Only direct measurements establish whether a revision helped. Review the original program and distinguish an intermediate trial from a selected result.

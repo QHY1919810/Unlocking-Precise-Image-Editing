@@ -26,7 +26,17 @@ For the chart, compare B001 and B002. Locate the region that limits the update n
 | Correct a small local defect · 局部修复 | [c3_0049](../cases/c3_0049.html) · [itemized reviews](../../inference/benchmarks/c3_0049/reviews.csv) | Compare B017 and B018 against each criterion. Check earlier successes for regressions. |
 | Move a chess piece or rotate a viewpoint · 空间编辑 | [chess](../cases/chess.html) · [cockpit](../cases/cockpit.html) | Rebuild landmarks, perspective, contact and occlusion constraints for the new frame. |
 
-## Source snapshot · 1 January 2027
+## Continuously updated code and skills
+
+<!-- piece-library-start -->
+**2027-01-01** · 5,225 revisions · 3,921 distinct sources · 4,274 records with matching receipts · [1 extracted functions](learned.json).
+<!-- piece-library-end -->
+
+As research briefings update, the library adds completed programs after sealing and checks their source and output hashes against the run receipt. A candidate function is extracted by static analysis from a recorded trial. Identical normalized definitions share an ID. These are reuse suggestions. The 44 original method cards and the manually curated replay cases remain separate.
+
+Search the [new skills](learned.json) with `python .agents/skills/piece/scripts/find_learned.py --json`. Use the reported ID with `--show ID` to read the actual function at its original lines. The enclosing program may supply dependencies and scene-specific coordinates. Check the procedure on your own image. A completed trial can have a non-identical replay.
+
+## Initial source snapshot · 1 January 2027
 
 The snapshot indexes **5,214 revision records from 3,915 distinct Python sources** by SHA-256. Programs can be shared by different cases. We retain separate case and revision identifiers. Repeated replay copies are omitted. Ancillary functions and inspection scripts below are indexed separately. These counts describe source coverage and do not represent independent experiments or completed benchmark cases.
 
@@ -40,7 +50,7 @@ The snapshot indexes **5,214 revision records from 3,915 distinct Python sources
 | RISE explorations | 46 | Separate exploratory runs |
 | Pixel-space comparisons | 63 | Direct image code from comparison experiments, outside the PIECE denoising protocol |
 
-Of these records, 4,263 have a completed receipt with matching program hash and a recorded output digest. The remaining 951 are marked **source-only**. This category includes early versions, comparison programs, incomplete runs and files without a matching receipt. Neither status is a quality score. A recorded choice indicates the selection available for a group at export. View [live results](../scores.json) separately. The library is a fixed source snapshot.
+Of these records, 4,263 have a completed receipt with matching program hash and a recorded output digest. The remaining 951 are marked **source-only**. This category includes early versions, comparison programs, incomplete runs and files without a matching receipt. Neither status is a quality score. A recorded choice indicates the selection available for a group at export. View [live results](../scores.json) separately. The figures in this section describe the initial release only.
 
 ## Reuse and provenance
 

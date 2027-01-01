@@ -42,6 +42,12 @@ def verify():
     if len(expected) != data["revisions"]:
         raise ValueError("Duplicate revision")
     sources, evidence = set(), Counter()
+    learned = read("learned.json")["skills"]
+    assert len({x["id"] for x in learned}) == len(learned)
+    by_trial = {}
+    for x in learned:
+        key = (x["collection"], x["case"], x["revision"])
+        by_trial.setdefault(key, []).append(x)
     curated = {x["program_sha256"] for x in json.loads((ROOT / "inference/manifest.json").read_bytes())["programs"]}
     for info in data["archives"]:
         name = info["file"]
@@ -55,6 +61,12 @@ def verify():
                 digest = sha(raw)
                 if digest not in sources:
                     compile(raw, member, "exec")
+                for skill in by_trial.pop((info["collection"], case, rev), []):
+                    assert digest == skill["program_sha256"]
+                    start, end = skill["lines"]
+                    lines = raw.decode("utf-8-sig").splitlines()
+                    assert 1 <= start <= end <= len(lines)
+                    assert lines[start - 1].lstrip().startswith("def " + skill["name"] + "(")
                 hashes[key] = digest
                 sources.add(digest)
             elif leaf == "metadata.json":
@@ -67,6 +79,7 @@ def verify():
         expected.difference_update(meta)
     assert not expected and len(sources) == data["distinct_sources"] and curated <= sources
     assert evidence["recorded"] == data["recorded"] and sum(evidence.values()) == data["revisions"]
+    assert not by_trial
     checks = read("helpers/index.json")
     files = {r["path"]: r["sha256"] for r in checks["records"]}
     for name, raw in members(LIB / "helpers/helpers.tar.xz", checks["archive_sha256"]):

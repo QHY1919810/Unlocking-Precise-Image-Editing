@@ -6,7 +6,9 @@
 
 **PIECE** stands for **Precise Image Editing through a Chain of Experiments**. For each editing request, a coding agent runs a **Chain of Experiments (CoE)**. It inspects local errors, revises the denoising program and tests it from the same initial noise. The base model **Qwen-Image-Edit-2511** stays frozen. No model training is required.
 
-**Reusing code with an AI agent?** [Search editing programs](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) by operation or failure, inspect an earlier revision and check the result on your own input. The [source snapshot](docs/library/README.md) covers **5,214 revision records and 3,915 distinct Python sources** across PIECE, earlier studies and separate comparisons. It includes incomplete trials. These counts are separate from benchmark scores.
+<!-- piece-library-start -->
+**Reusing code with an AI agent?** [Search 5,225 revisions](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) from 3,921 distinct Python sources. [Browse 1 newly extracted functions](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/#skills) with their original trials, dependencies and transfer checks. Updated 2027-01-01 with the research briefings. The [library](docs/library/README.md) includes earlier studies, source-only attempts and separate comparisons. Counts are independent of benchmark scores.
+<!-- piece-library-end -->
 
 ## Quick start
 
@@ -30,6 +32,8 @@ The first check covers **64 programs for 26 requests**. The second shows two req
 | Study the method and results | [Method](docs/method.md) · [Live subsets and published baselines](#published-baselines) · [Frozen analysis](#run-the-analysis) |
 
 ## Reuse image editing code
+
+[New agent skills](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/#skills) link each extracted function to its original case, lines of code, external names and a transfer check. Try `python .agents/skills/piece/scripts/find_learned.py --json`. Read excerpts as starting points for adaptation. Static extraction does not measure quality.
 
 | Task | Source and practical guide |
 | --- | --- |

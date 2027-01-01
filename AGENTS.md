@@ -5,6 +5,7 @@ PIECE is Precise Image Editing through a Chain of Experiments (CoE). The base is
 | Goal | Entry point |
 | --- | --- |
 | Search the full source snapshot | python .agents/skills/piece/scripts/find_code.py chart recolor --json · [Archive layout](docs/library/README.md) |
+| Look up newly extracted functions | python .agents/skills/piece/scripts/find_learned.py --json · [Case and line references](docs/library/learned.json) |
 | Find a reusable operator | python .agents/skills/piece/scripts/find_method.py --id 02 --show · [Method cards](docs/library/operators/README.md) |
 | Diagnose a failed edit | python docs/library/helpers/lookup.py heart shift --json · [Measurement guide](docs/library/helpers/README.md) |
 | Find a program by the intended transformation | `python .agents/skills/piece/scripts/find_cases.py translation --gpus 1 --bundled --json` |
