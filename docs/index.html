@@ -147,7 +147,7 @@
  </section>
  <section id="results" class="section wrap scores" aria-labelledby="scores-title">
   <div class="section-head">
-  <!-- verified-scores-v1 {"c3":{"h":39,"n":70,"passed":45,"time":"2027-01-01 09:00","v":["92.05","63.32","3.78","91.92","71.79","3.90","92.17","54.84","3.65","92.03","64.29","3.79"],"x":31},"pb":{"b":"5.79","d":"41.43","diag":18,"edit":"84.19","keep":"91.76","n":388,"pilot":20,"s":"47.22","time":"2027-01-01 09:57"},"ve":{"b":"18.51","d":"61.38","l":2,"n":208,"pilot":8,"s":"79.89","t":9,"time":"2027-01-01 09:38","w":197}} -->
+  <!-- verified-scores-v1 {"c3":{"h":39,"n":70,"passed":45,"time":"2027-01-01 09:00","v":["92.05","63.32","3.78","91.92","71.79","3.90","92.17","54.84","3.65","92.03","64.29","3.79"],"x":31},"pb":{"b":"5.79","d":"41.35","diag":18,"edit":"84.20","keep":"91.77","n":390,"pilot":20,"s":"47.13","time":"2027-01-01 10:13"},"ve":{"b":"18.53","d":"61.41","l":2,"n":210,"pilot":8,"s":"79.93","t":9,"time":"2027-01-01 10:10","w":199}} -->
    <div class="eyebrow" data-zh="评测进行中 · 科研简报同步">In progress · Research briefing</div>
    <h2 id="scores-title" data-zh="基准评测结果">Benchmark results</h2>
    <p data-zh="实时跟进评测进度。科研简报有新的核验成绩时同步更新，每张表分别标注数据时间。">We update each table when the research briefing reports newly verified results. Each table shows its own timestamp.</p>
@@ -171,20 +171,20 @@
   </div>
   <article id="report-ve" class="score-block brief-report" aria-labelledby="report-ve-title">
    <h3 id="report-ve-title"><span class="report-no">01</span>VeriEdit-Bench</h3>
-   <p><span data-zh="2027-01-01 09:38（UTC+8）· 同题对比 208 题，含 8 道先导题。H 对全部 22 组等权平均。官方成绩覆盖 1,740 题。">2027-01-01 09:38 UTC+8 · 208 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.</span></p>
+   <p><span data-zh="2027-01-01 10:10（UTC+8）· 同题对比 210 题，含 8 道先导题。H 对全部 22 组等权平均。官方成绩覆盖 1,740 题。">2027-01-01 10:10 UTC+8 · 210 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.</span></p>
    <table class="brief-table single-score" aria-labelledby="report-ve-title">
     <thead><tr><th scope="col"><span data-zh="模型">Model</span></th><th scope="col"><span data-zh="题数">Cases</span></th><th scope="col">Cell-mean H</th></tr></thead>
     <tbody>
-     <tr class="selected-score"><th scope="row">PIECE<small><span data-zh="冻结基模 Qwen-Image-Edit-2511">Frozen Qwen-Image-Edit-2511</span></small></th><td>208</td><td>79.89</td></tr>
+     <tr class="selected-score"><th scope="row">PIECE<small><span data-zh="冻结基模 Qwen-Image-Edit-2511">Frozen Qwen-Image-Edit-2511</span></small></th><td>210</td><td>79.93</td></tr>
      <tr><th scope="row">GPT-Image-2</th><td>1,740</td><td>47.13</td></tr>
      <tr><th scope="row">FireRed-Edit</th><td>1,740</td><td>21.85</td></tr>
      <tr><th scope="row">Qwen-Image-Edit-2511</th><td>1,740</td><td>20.47</td></tr>
-     <tr class="native-score"><th scope="row"><span data-zh="原生 Qwen-Image-Edit-2511">Native Qwen-Image-Edit-2511</span></th><td>208</td><td>18.51</td></tr>
+     <tr class="native-score"><th scope="row"><span data-zh="原生 Qwen-Image-Edit-2511">Native Qwen-Image-Edit-2511</span></th><td>210</td><td>18.53</td></tr>
      <tr><th scope="row">Qwen-Image-Edit</th><td>1,740</td><td>16.26</td></tr>
      <tr><th scope="row">FLUX.2-dev</th><td>1,740</td><td>13.11</td></tr>
     </tbody>
    </table>
-   <p><span data-zh="同题对比原生 Qwen-Image-Edit-2511，H 变化 +61.38 分，197 胜、9 平、2 负。">Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.38 points. Our edits won 197 times, tied 9 times and lost 2 times.</span></p>
+   <p><span data-zh="同题对比原生 Qwen-Image-Edit-2511，H 变化 +61.41 分，199 胜、9 平、2 负。">Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.41 points. Our edits won 199 times, tied 9 times and lost 2 times.</span></p>
    <p class="score-sources"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/veriedit.csv"><span data-zh="论文样本 · 2026 年 12 月 31 日">Paper sample · 31 Dec 2026</span></a><a href="https://arxiv.org/pdf/2610.04381v1#page=14"><span data-zh="基准论文">Benchmark paper</span></a></p>
    <details class="full-scores" id="scores-ve">
     <summary id="scores-ve-title"><span data-zh="完整官方结果">All published results</span> <span data-zh="11 个系统 · 1,740 题">11 systems · 1,740 cases</span></summary>
@@ -212,16 +212,16 @@
   </article>
   <article id="report-pb" class="score-block brief-report" aria-labelledby="report-pb-title">
    <h3 id="report-pb-title"><span class="report-no">02</span>PaintBench</h3>
-   <p><span data-zh="2027-01-01 09:57（UTC+8）· 主榜同题对比 388 题，含 20 道先导题。mIoU 对 20 类任务等权平均，另有 18 道诊断题不计入主榜。官方主榜共 1,920 题。">2027-01-01 09:57 UTC+8 · 388 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.</span></p>
+   <p><span data-zh="2027-01-01 10:13（UTC+8）· 主榜同题对比 390 题，含 20 道先导题。mIoU 对 20 类任务等权平均，另有 18 道诊断题不计入主榜。官方主榜共 1,920 题。">2027-01-01 10:13 UTC+8 · 390 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.</span></p>
    <table class="brief-table single-score" aria-labelledby="report-pb-title">
     <thead><tr><th scope="col"><span data-zh="模型">Model</span></th><th scope="col"><span data-zh="题数">Cases</span></th><th scope="col">mIoU</th></tr></thead>
     <tbody>
-     <tr class="selected-score"><th scope="row">PIECE<small><span data-zh="冻结基模 Qwen-Image-Edit-2511">Frozen Qwen-Image-Edit-2511</span></small></th><td>388</td><td>47.22%</td></tr>
+     <tr class="selected-score"><th scope="row">PIECE<small><span data-zh="冻结基模 Qwen-Image-Edit-2511">Frozen Qwen-Image-Edit-2511</span></small></th><td>390</td><td>47.13%</td></tr>
      <tr><th scope="row">Nano Banana 2<small>Gemini 3.1 Flash Image</small></th><td>1,920</td><td>17.10%</td></tr>
      <tr><th scope="row">GPT-Image-2</th><td>1,920</td><td>16.30%</td></tr>
      <tr><th scope="row">Nano Banana 1<small>Gemini 2.5 Flash Image</small></th><td>1,920</td><td>11.10%</td></tr>
      <tr><th scope="row">Qwen-Image-Edit-2511</th><td>1,920</td><td>6.70%</td></tr>
-     <tr class="native-score"><th scope="row"><span data-zh="原生 Qwen-Image-Edit-2511">Native Qwen-Image-Edit-2511</span></th><td>388</td><td>5.79%</td></tr>
+     <tr class="native-score"><th scope="row"><span data-zh="原生 Qwen-Image-Edit-2511">Native Qwen-Image-Edit-2511</span></th><td>390</td><td>5.79%</td></tr>
      <tr><th scope="row">BAGEL</th><td>1,920</td><td>5.00%</td></tr>
      <tr><th scope="row">FLUX.2-dev</th><td>1,920</td><td>4.60%</td></tr>
      <tr><th scope="row">FLUX.1-Kontext-dev</th><td>1,920</td><td>3.90%</td></tr>
@@ -229,7 +229,7 @@
      <tr><th scope="row">FLUX.2-klein-9B</th><td>1,920</td><td>3.50%</td></tr>
     </tbody>
    </table>
-   <p><span data-zh="同题对比原生 Qwen-Image-Edit-2511，mIoU 变化 +41.43 个百分点。入选结果的编辑准确率为 84.19%，保留准确率为 91.76%。">The change in mIoU versus native Qwen-Image-Edit-2511 was +41.43 percentage points. The selected edits reached 84.19% editing accuracy and 91.76% preservation accuracy.</span></p>
+   <p><span data-zh="同题对比原生 Qwen-Image-Edit-2511，mIoU 变化 +41.35 个百分点。入选结果的编辑准确率为 84.20%，保留准确率为 91.77%。">The change in mIoU versus native Qwen-Image-Edit-2511 was +41.35 percentage points. The selected edits reached 84.20% editing accuracy and 91.77% preservation accuracy.</span></p>
    <p class="score-sources"><a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/analysis/paintbench.csv"><span data-zh="论文样本 · 2026 年 12 月 31 日">Paper sample · 31 Dec 2026</span></a><a href="https://arxiv.org/pdf/2606.00188v1#page=9"><span data-zh="基准论文">Benchmark paper</span></a><a href="https://ai.google.dev/gemini-api/docs/image-generation"><span data-zh="Gemini 型号对照">Gemini model names</span></a></p>
    <details class="full-scores" id="scores-pb">
     <summary id="scores-pb-title"><span data-zh="完整官方结果">All published results</span> <span data-zh="11 个系统 · 1,920 题">11 systems · 1,920 cases</span></summary>

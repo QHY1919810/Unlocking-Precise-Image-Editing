@@ -16,7 +16,7 @@ Our base model trails GPT-Image-2 by a wide margin in two published full-benchma
 
 ## Benchmark results
 
-<!-- verified-scores-v1 {"c3":{"h":39,"n":70,"passed":45,"time":"2027-01-01 09:00","v":["92.05","63.32","3.78","91.92","71.79","3.90","92.17","54.84","3.65","92.03","64.29","3.79"],"x":31},"pb":{"b":"5.79","d":"41.43","diag":18,"edit":"84.19","keep":"91.76","n":388,"pilot":20,"s":"47.22","time":"2027-01-01 09:57"},"ve":{"b":"18.51","d":"61.38","l":2,"n":208,"pilot":8,"s":"79.89","t":9,"time":"2027-01-01 09:38","w":197}} -->
+<!-- verified-scores-v1 {"c3":{"h":39,"n":70,"passed":45,"time":"2027-01-01 09:00","v":["92.05","63.32","3.78","91.92","71.79","3.90","92.17","54.84","3.65","92.03","64.29","3.79"],"x":31},"pb":{"b":"5.79","d":"41.35","diag":18,"edit":"84.20","keep":"91.77","n":390,"pilot":20,"s":"47.13","time":"2027-01-01 10:13"},"ve":{"b":"18.53","d":"61.41","l":2,"n":210,"pilot":8,"s":"79.93","t":9,"time":"2027-01-01 10:10","w":199}} -->
 **Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
@@ -25,19 +25,19 @@ We compare our selected edits with native Qwen on the same requests in VeriEdit-
 
 #### VeriEdit-Bench
 
-2027-01-01 09:38 UTC+8 · 208 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
+2027-01-01 10:10 UTC+8 · 210 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
 
 | Model | Cases | Cell-mean H |
 | --- | ---: | ---: |
-| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **208** | **79.89** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **210** | **79.93** |
 | GPT-Image-2 | 1,740 | 47.13 |
 | FireRed-Edit | 1,740 | 21.85 |
 | Qwen-Image-Edit-2511 | 1,740 | 20.47 |
-| Native Qwen-Image-Edit-2511 | 208 | 18.51 |
+| Native Qwen-Image-Edit-2511 | 210 | 18.53 |
 | Qwen-Image-Edit | 1,740 | 16.26 |
 | FLUX.2-dev | 1,740 | 13.11 |
 
-Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.38 points. Our edits won 197 times, tied 9 times and lost 2 times.
+Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.41 points. Our edits won 199 times, tied 9 times and lost 2 times.
 
 [Paper sample · 31 Dec 2026](analysis/veriedit.csv) · [Benchmark paper](https://arxiv.org/pdf/2610.04381v1#page=14)
 
@@ -66,23 +66,23 @@ H is the harmonic mean of edit fidelity, preservation, localization and magnitud
 
 #### PaintBench
 
-2027-01-01 09:57 UTC+8 · 388 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
+2027-01-01 10:13 UTC+8 · 390 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
 
 | Model | Cases | mIoU |
 | --- | ---: | ---: |
-| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **388** | **47.22%** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **390** | **47.13%** |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 1,920 | 17.10% |
 | GPT-Image-2 | 1,920 | 16.30% |
 | Nano Banana 1<br>Gemini 2.5 Flash Image | 1,920 | 11.10% |
 | Qwen-Image-Edit-2511 | 1,920 | 6.70% |
-| Native Qwen-Image-Edit-2511 | 388 | 5.79% |
+| Native Qwen-Image-Edit-2511 | 390 | 5.79% |
 | BAGEL | 1,920 | 5.00% |
 | FLUX.2-dev | 1,920 | 4.60% |
 | FLUX.1-Kontext-dev | 1,920 | 3.90% |
 | LongCat-Image-Edit | 1,920 | 3.60% |
 | FLUX.2-klein-9B | 1,920 | 3.50% |
 
-The change in mIoU versus native Qwen-Image-Edit-2511 was +41.43 percentage points. The selected edits reached 84.19% editing accuracy and 91.76% preservation accuracy.
+The change in mIoU versus native Qwen-Image-Edit-2511 was +41.35 percentage points. The selected edits reached 84.20% editing accuracy and 91.77% preservation accuracy.
 
 [Paper sample · 31 Dec 2026](analysis/paintbench.csv) · [Benchmark paper](https://arxiv.org/pdf/2606.00188v1#page=9) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
 
