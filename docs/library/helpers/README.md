@@ -3,6 +3,7 @@
 A coding agent working on a precise image edit can measure where an object moved, look for changes in protected regions, then inspect a related experiment before modifying the next denoising program. These tools work locally without a GPU, network requests or model weights.
 
 * [measure.py](measure.py) compares your own aligned images. It needs NumPy and Pillow.
+* [displacement.py](displacement.py) checks signed motion errors and drift from corresponding points using the standard library.
 * [recolor.py](recolor.py) separates local color, tone and protected detail errors with NumPy.
 * [landmarks.py](landmarks.py) checks individual points, eye contrast and fine detail inside protected regions. It also needs NumPy and Pillow.
 * [lookup.py](lookup.py) searches [495 inspection sources](index.json) from three benchmarks with Python 3.10+ and the standard library. It can print a source file directly from [helpers.tar.xz](helpers.tar.xz) after checking both hashes.
@@ -29,6 +30,27 @@ For a new case, use single-frame opaque images on the same grid. Apply orientati
 | `target.*.edge_pixels` | Counts mask pixels with at least one non-mask four-connected neighbor. Pixels beyond the canvas count as background. This count alone cannot measure boundary alignment. |
 
 These are revision diagnostics. Keep official benchmark metrics separate. Inspect the candidate visually when another object shares the target color, a shape is clipped or the background changes.
+
+## Check a move with several landmarks
+
+A single centroid can hide a missed part, and opposite errors can cancel in an average. [displacement.py](displacement.py) checks individual points and reports the largest moving error and the largest stationary drift separately. It needs only Python 3.10+.
+
+Measure corresponding points on the original and the edit. Use the same canvas, origin and units for both. Positive x is rightward and positive y is downward. Keep a stationary reference near the object when possible. This synthetic example asks for an upward move of 2.5 pixels. The tip stays behind and the reference slips one pixel.
+
+```json
+{
+  "before": {"cap": [2, 7], "tip": [5, 4], "pin": [1, 3]},
+  "after": {"cap": [2, 4.5], "tip": [5, 4], "pin": [1, 4]},
+  "requested": [0, -2.5],
+  "stationary": ["pin"]
+}
+```
+
+Save the measurements as `points.json` and run `python docs/library/helpers/displacement.py points.json` at the repository root. Each signed residual is `after - before - requested`. The tip has error `[0, 2.5]` and the pin has error `[0, 1]`. A stationary point always has an expected displacement of zero.
+
+For independent motions, replace the vector with a map from every moving name to its requested vector. Omit the stationary names from this map. The `stationary` list is optional. The Python functions `displacement_errors` and `report` accept the same fields. The former returns signed error pairs, while the latter also gives Euclidean error lengths and the names sharing each nonzero maximum. A missing group has a null summary.
+
+The caller supplies the correspondences. Check that the same detail is visible in both images before measuring it. Correct motion can coexist with a duplicate at the old location, a broken edge or changed texture. Inspect the vacated area, boundaries and protected regions separately.
 
 ## Inspect small details in a registered pair
 
