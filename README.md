@@ -16,7 +16,7 @@ Can an editor move an object by the requested distance and still preserve its co
 
 ## Benchmark results
 
-<!-- verified-scores-v1 {"c3":{"h":39,"n":70,"passed":45,"time":"2027-01-01 09:00","v":["92.05","63.32","3.78","91.92","71.79","3.90","92.17","54.84","3.65","92.03","64.29","3.79"],"x":31},"pb":{"b":"5.81","d":"41.25","diag":18,"edit":"84.18","keep":"91.75","n":377,"pilot":20,"s":"47.07","time":"2027-01-01 08:55"},"ve":{"b":"18.62","d":"61.14","l":2,"n":206,"pilot":8,"s":"79.76","t":9,"time":"2027-01-01 07:56","w":195}} -->
+<!-- verified-scores-v1 {"c3":{"h":39,"n":70,"passed":45,"time":"2027-01-01 09:00","v":["92.05","63.32","3.78","91.92","71.79","3.90","92.17","54.84","3.65","92.03","64.29","3.79"],"x":31},"pb":{"b":"5.81","d":"41.28","diag":18,"edit":"84.23","keep":"91.76","n":380,"pilot":20,"s":"47.09","time":"2027-01-01 09:11"},"ve":{"b":"18.56","d":"61.31","l":2,"n":207,"pilot":8,"s":"79.87","t":9,"time":"2027-01-01 09:08","w":196}} -->
 **Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
@@ -25,19 +25,19 @@ We compare our selected edits with native Qwen on the same requests in VeriEdit-
 
 #### VeriEdit-Bench
 
-2027-01-01 07:56 UTC+8 · 206 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
+2027-01-01 09:08 UTC+8 · 207 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
 
 | Model | Cases | Cell-mean H |
 | --- | ---: | ---: |
-| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **206** | **79.76** |
+| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **207** | **79.87** |
 | GPT-Image-2 | 1,740 | 47.13 |
 | FireRed-Edit | 1,740 | 21.85 |
 | Qwen-Image-Edit-2511 | 1,740 | 20.47 |
-| Native Qwen-Image-Edit-2511 | 206 | 18.62 |
+| Native Qwen-Image-Edit-2511 | 207 | 18.56 |
 | Qwen-Image-Edit | 1,740 | 16.26 |
 | FLUX.2-dev | 1,740 | 13.11 |
 
-Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.14 points. Our edits won 195 times, tied 9 times and lost 2 times.
+Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.31 points. Our edits won 196 times, tied 9 times and lost 2 times.
 
 [Paper sample · 31 Dec 2026](analysis/veriedit.csv) · [Benchmark paper](https://arxiv.org/pdf/2610.04381v1#page=14)
 
@@ -66,23 +66,23 @@ H is the harmonic mean of edit fidelity, preservation, localization and magnitud
 
 #### PaintBench
 
-2027-01-01 08:55 UTC+8 · 377 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
+2027-01-01 09:11 UTC+8 · 380 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 18 diagnostic cases from mIoU. The published main track covers 1,920 requests.
 
 | Model | Cases | mIoU |
 | --- | ---: | ---: |
-| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **377** | **47.07%** |
+| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **380** | **47.09%** |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 1,920 | 17.10% |
 | GPT-Image-2 | 1,920 | 16.30% |
 | Nano Banana 1<br>Gemini 2.5 Flash Image | 1,920 | 11.10% |
 | Qwen-Image-Edit-2511 | 1,920 | 6.70% |
-| Native Qwen-Image-Edit-2511 | 377 | 5.81% |
+| Native Qwen-Image-Edit-2511 | 380 | 5.81% |
 | BAGEL | 1,920 | 5.00% |
 | FLUX.2-dev | 1,920 | 4.60% |
 | FLUX.1-Kontext-dev | 1,920 | 3.90% |
 | LongCat-Image-Edit | 1,920 | 3.60% |
 | FLUX.2-klein-9B | 1,920 | 3.50% |
 
-The change in mIoU versus native Qwen-Image-Edit-2511 was +41.25 percentage points. The selected edits reached 84.18% editing accuracy and 91.75% preservation accuracy.
+The change in mIoU versus native Qwen-Image-Edit-2511 was +41.28 percentage points. The selected edits reached 84.23% editing accuracy and 91.76% preservation accuracy.
 
 [Paper sample · 31 Dec 2026](analysis/paintbench.csv) · [Benchmark paper](https://arxiv.org/pdf/2606.00188v1#page=9) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
 
