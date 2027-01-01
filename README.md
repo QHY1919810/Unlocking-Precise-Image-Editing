@@ -7,7 +7,7 @@
 **PIECE** stands for **Precise Image Editing through a Chain of Experiments**. For each editing request, a coding agent runs a **Chain of Experiments (CoE)**. It inspects local errors, revises the denoising program and tests it from the same initial noise. The base model **Qwen-Image-Edit-2511** stays frozen. No model training is required.
 
 <!-- piece-library-start -->
-**Reusing code with an AI agent?** [Search 5,662 revisions](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) from 4,273 distinct Python sources. [Browse 43 newly extracted functions](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/#skills) with their original trials, dependencies and transfer checks. Updated 2027-01-01 with the research briefings. The [library](docs/library/README.md) includes earlier studies, source-only attempts and separate comparisons. Counts are independent of benchmark scores.
+**Reusing code with an AI agent?** [Search 5,683 revisions](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) from 4,292 distinct Python sources. [Browse 46 newly extracted functions](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/#skills) with their original trials, dependencies and transfer checks. Updated 2027-01-01 with the research briefings. The [library](docs/library/README.md) includes earlier studies, source-only attempts and separate comparisons. Counts are independent of benchmark scores.
 <!-- piece-library-end -->
 
 ## Quick start
@@ -83,7 +83,7 @@ Our base model trails GPT-Image-2 by a wide margin in two published full-benchma
 
 **[Subpixel positioning in a PaintBench edit](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/#geometry)** · The requested shift was 146.208 px. The program rounded it to 146 px and the heart’s [centroid](analysis/geometry.csv) moved 146.000 px, an absolute error of **0.208 px**. Position is only one part of the edit. [Boundary F1](analysis/pixels.csv) was 15.15% at a one-pixel tolerance and a CIE76 threshold of 5.
 
-<!-- verified-scores-v1 {"c3":{"h":48,"n":86,"passed":51,"time":"2027-01-01 20:53","v":["90.60","58.34","3.75","90.41","66.67","3.81","90.79","50.00","3.68","90.58","59.30","3.76"],"x":38},"pb":{"b":"5.71","d":"41.25","diag":21,"edit":"84.33","keep":"91.85","n":445,"pilot":20,"s":"46.96","time":"2027-01-01 21:39"},"ve":{"b":"18.05","d":"61.95","l":2,"n":237,"pilot":8,"s":"80.01","t":10,"time":"2027-01-01 21:20","w":225}} -->
+<!-- verified-scores-v1 {"c3":{"h":48,"n":86,"passed":51,"time":"2027-01-01 20:53","v":["90.60","58.34","3.75","90.41","66.67","3.81","90.79","50.00","3.68","90.58","59.30","3.76"],"x":38},"pb":{"b":"5.68","d":"41.33","diag":21,"edit":"84.33","keep":"91.86","n":446,"pilot":20,"s":"47.01","time":"2027-01-01 21:53"},"ve":{"b":"18.24","d":"61.82","l":2,"n":238,"pilot":8,"s":"80.06","t":10,"time":"2027-01-01 21:50","w":226}} -->
 **Evaluation in progress.** We update each table when the research briefing reports newly verified results. Times are shown separately for each benchmark.
 
 ### Published baselines
@@ -92,19 +92,19 @@ We compare our selected edits with native Qwen on the same requests in VeriEdit-
 
 #### VeriEdit-Bench
 
-2027-01-01 21:20 UTC+8 · 237 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
+2027-01-01 21:50 UTC+8 · 238 paired requests, including 8 pilot cases. H weights all 22 groups equally. Published results cover 1,740 requests.
 
 | Model | Cases | Cell-mean H |
 | --- | ---: | ---: |
-| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **237** | **80.01** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **238** | **80.06** |
 | GPT-Image-2 | 1,740 | 47.13 |
 | FireRed-Edit | 1,740 | 21.85 |
 | Qwen-Image-Edit-2511 | 1,740 | 20.47 |
-| Native Qwen-Image-Edit-2511 | 237 | 18.05 |
+| Native Qwen-Image-Edit-2511 | 238 | 18.24 |
 | Qwen-Image-Edit | 1,740 | 16.26 |
 | FLUX.2-dev | 1,740 | 13.11 |
 
-Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.95 points. Our edits won 225 times, tied 10 times and lost 2 times.
+Against native Qwen-Image-Edit-2511 on these requests, the change in H was +61.82 points. Our edits won 226 times, tied 10 times and lost 2 times.
 
 [Paper sample · 31 Dec 2026](analysis/veriedit.csv) · [Benchmark paper](https://arxiv.org/pdf/2610.04381v1#page=14)
 
@@ -133,23 +133,23 @@ H is the harmonic mean of edit fidelity, preservation, localization and magnitud
 
 #### PaintBench
 
-2027-01-01 21:39 UTC+8 · 445 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 21 diagnostic cases from mIoU. The published main track covers 1,920 requests.
+2027-01-01 21:53 UTC+8 · 446 paired requests, including 20 pilot cases. We weight the 20 tasks equally and exclude 21 diagnostic cases from mIoU. The published main track covers 1,920 requests.
 
 | Model | Cases | mIoU |
 | --- | ---: | ---: |
-| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **445** | **46.96%** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **446** | **47.01%** |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 1,920 | 17.10% |
 | GPT-Image-2 | 1,920 | 16.30% |
 | Nano Banana 1<br>Gemini 2.5 Flash Image | 1,920 | 11.10% |
 | Qwen-Image-Edit-2511 | 1,920 | 6.70% |
-| Native Qwen-Image-Edit-2511 | 445 | 5.71% |
+| Native Qwen-Image-Edit-2511 | 446 | 5.68% |
 | BAGEL | 1,920 | 5.00% |
 | FLUX.2-dev | 1,920 | 4.60% |
 | FLUX.1-Kontext-dev | 1,920 | 3.90% |
 | LongCat-Image-Edit | 1,920 | 3.60% |
 | FLUX.2-klein-9B | 1,920 | 3.50% |
 
-The change in mIoU versus native Qwen-Image-Edit-2511 was +41.25 percentage points. The selected edits reached 84.33% editing accuracy and 91.85% preservation accuracy.
+The change in mIoU versus native Qwen-Image-Edit-2511 was +41.33 percentage points. The selected edits reached 84.33% editing accuracy and 91.86% preservation accuracy.
 
 [Paper sample · 31 Dec 2026](analysis/paintbench.csv) · [Benchmark paper](https://arxiv.org/pdf/2606.00188v1#page=9) · [Gemini model names](https://ai.google.dev/gemini-api/docs/image-generation)
 
