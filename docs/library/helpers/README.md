@@ -3,6 +3,7 @@
 A coding agent working on a precise image edit can measure where an object moved, look for changes in protected regions, then inspect a related experiment before modifying the next denoising program. These tools work locally without a GPU, network requests or model weights.
 
 * [measure.py](measure.py) compares your own aligned images. It needs NumPy and Pillow.
+* [recolor.py](recolor.py) separates local color, tone and protected detail errors with NumPy.
 * [landmarks.py](landmarks.py) checks individual points, eye contrast and fine detail inside protected regions. It also needs NumPy and Pillow.
 * [lookup.py](lookup.py) searches [495 inspection sources](index.json) from three benchmarks with Python 3.10+ and the standard library. It can print a source file directly from [helpers.tar.xz](helpers.tar.xz) after checking both hashes.
 * [SHA256SUMS](SHA256SUMS) covers the index, source archive, scripts and guide.
@@ -54,6 +55,36 @@ From the repository root, run `python docs/library/helpers/landmarks.py source.p
 * Compare the edited and source luma Laplacians on the box interior. The amplitude ratio divides their Euclidean norms. Signed alignment is their cosine. A polarity flip can retain the same amplitude while reversing alignment. A zero denominator produces null. A one-pixel registration error can also lower alignment.
 
 These checks help locate details to inspect at full resolution. They do not assign a pass, determine edit quality or change benchmark scores.
+
+## Diagnose local recoloring
+
+[recolor.py](recolor.py) takes NumPy arrays and returns error maps. It is useful when a color change also washes out the pupil or shifts a reflection. It does not edit the image. For the same output, compare the color target, the original tone and each protected feature independently.
+
+From the repository root, supply aligned RGB arrays with shape `(height, width, 3)` on the same numerical scale. Use boolean masks on that grid. Measure the center, radii, slope, visible area and protected details on the current image.
+
+```python
+import numpy as np
+from docs.library.helpers.recolor import ellipse, guard_weights, iris_terms
+
+y, x = np.ogrid[:source.shape[0], :source.shape[1]]
+iris = (ellipse(x, y, cx, cy, rx, ry, slope) < 1) & visible
+editable = iris & ~(pupil | glint)
+terms = iris_terms(source, edited, iris, pupil, glint, target_rg, target_rb)
+weights = guard_weights(eye_region, pupil, glint, region_gain, pupil_gain, glint_gain)
+print("Color error", terms["hue"][editable].mean())
+print("Tone error", terms["tone"][editable].mean())
+protected = ~editable
+if protected.any():
+    loss = terms["outside"] + terms["pupil"] + terms["glint"]
+    print("Weighted preservation error", np.average(loss[protected], weights=weights[protected]))
+```
+
+* **Geometry.** `ellipse` returns a squared radius. Positive slope moves the center line down as x increases. This is a shear. A strict cutoff below one excludes the boundary. Clip the result to the visible iris to avoid supervising eyelids.
+* **Color and tone.** Supply desired R−G and R−B differences as scalars or full grids. The hue term sums their squared errors. Its units are squared channel differences. The tone term squares the luma change with weights 0.299, 0.587, 0.114. To test preservation, derive the gaps from the source in floating point before subtraction.
+* **Protection.** Glint and pupil masks must be disjoint. Both take priority over the iris. The three preservation maps report mean squared channel change per pixel. Each map is zero off its support. Report each small detail separately as well as any weighted average. Gains add to a base weight of one.
+* **Limits.** Use fixed registration or align the corresponding locations first. A moving glint can look like a color error. Squared errors scale with the square of the channel range. Compare like scales and inspect the edit visually.
+
+For related historical approaches, compare the soft region functions in C³-Edit c3_0089 B001 and c3_0094 B008 with the fixed RGB target in PaintBench paint_0426 B001. The helper is a separate measurement tool. Archive entries do not establish an improvement in model quality.
 
 ## Find the code behind a check
 
