@@ -1,14 +1,14 @@
-# Unlocking Precise Image Editing in Diffusion Models
+# PIECE — Unlocking Precise Image Editing in Diffusion Models
 
 **Haoyu Qiu · Zhejiang University**
 
 [**Project page**](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/) · [**Hugging Face Space**](https://huggingface.co/spaces/QHY111/Unlocking-Precise-Image-Editing) · [Inference and experiments](inference/) · [Program index](inference/CASES.md) · [Analysis files](docs/files/analysis.zip?raw=1)
 
+**PIECE** stands for **Precise Image Editing through a Chain of Experiments**. For each request, a coding agent runs a **Chain of Experiments (CoE)**. It inspects the edited image, identifies local errors and tests a revised denoising program from the same initial noise.
+
 **Frozen base model · Qwen-Image-Edit-2511**
 
 Our base model trails GPT-Image-2 by a wide margin in two published full-benchmark evaluations. Qwen-Image-Edit-2511 scores 20.47 versus 47.13 on VeriEdit-Bench (H) and 6.70% versus 16.30% on PaintBench (mIoU). We keep every model weight fixed and change only the denoising program.
-
-Can an editor move an object by the requested distance and still preserve its color and the background behind it? We study this question with a **Chain of Experiments (CoE)**. A coding agent tests and revises the denoising program for one editing request at a time.
 
 [Benchmark results](#benchmark-results) · [Published baselines](#published-baselines) · [Paired results](#paired-results) · [Run the analysis](#run-the-analysis) · [Data dictionary](analysis/README.md) · [Method history](analysis/method_history.md)
 
@@ -29,7 +29,7 @@ We compare our selected edits with native Qwen on the same requests in VeriEdit-
 
 | Model | Cases | Cell-mean H |
 | --- | ---: | ---: |
-| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **208** | **79.89** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **208** | **79.89** |
 | GPT-Image-2 | 1,740 | 47.13 |
 | FireRed-Edit | 1,740 | 21.85 |
 | Qwen-Image-Edit-2511 | 1,740 | 20.47 |
@@ -70,7 +70,7 @@ H is the harmonic mean of edit fidelity, preservation, localization and magnitud
 
 | Model | Cases | mIoU |
 | --- | ---: | ---: |
-| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 | **386** | **47.20%** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 | **386** | **47.20%** |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 1,920 | 17.10% |
 | GPT-Image-2 | 1,920 | 16.30% |
 | Nano Banana 1<br>Gemini 2.5 Flash Image | 1,920 | 11.10% |
@@ -115,7 +115,7 @@ All scores are percentages. The main track weights 20 tasks equally and excludes
 
 | Model | Mean<br>ISR | Mean<br>SIA | Mean<br>TAP | Hard<br>ISR | Hard<br>SIA | Hard<br>TAP | Extreme<br>ISR | Extreme<br>SIA | Extreme<br>TAP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Denoising as Autoresearch**<br>Frozen Qwen-Image-Edit-2511 · 70 cases | **92.05%** | **63.32%** | **3.78** | **91.92%** | **71.79%** | **3.90** | **92.17%** | **54.84%** | **3.65** |
+| **PIECE**<br>Frozen Qwen-Image-Edit-2511 · 70 cases | **92.05%** | **63.32%** | **3.78** | **91.92%** | **71.79%** | **3.90** | **92.17%** | **54.84%** | **3.65** |
 | GPT Image 2 | 87.54% | 47.92% | 2.93 | 87.80% | 54.45% | 3.05 | 87.28% | 41.38% | 2.80 |
 | C³-Edit Agent | 82.87% | 32.60% | 3.43 | 83.99% | 41.25% | 3.49 | 81.74% | 23.94% | 3.37 |
 | Nano Banana 2<br>Gemini 3.1 Flash Image | 82.41% | 32.82% | 3.09 | 83.32% | 39.32% | 3.16 | 81.50% | 26.32% | 3.02 |
@@ -189,7 +189,7 @@ Browse 15 development scenes, four recorded cockpit trials, two geometric measur
 
 Each benchmark example alternates between its input and selected edit, with the instruction below the image. Select either frame to hold it, or use the play button to resume. The page respects the browser’s reduced motion setting.
 
-## How a Chain of Experiments works
+## How PIECE uses a Chain of Experiments
 
 1. Run the native editor once and inspect the image against the request and the source.
 2. Identify a local error. Decide whether to keep the image or revise the inference program.
@@ -251,6 +251,6 @@ The MIT License here covers only the project's original code. Third-party code, 
 
 If you use this work in your research, please cite the project.
 
-> Haoyu Qiu. *Unlocking Precise Image Editing in Diffusion Models*. Zhejiang University, 2027.
+> Haoyu Qiu. *PIECE — Unlocking Precise Image Editing in Diffusion Models*. Zhejiang University, 2027.
 
 [Citation metadata for the analysis companion](CITATION.cff)

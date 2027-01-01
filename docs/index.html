@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unlocking Precise Image Editing in Diffusion Models · Haoyu Qiu</title>
-  <meta name="description" content="Haoyu Qiu, Zhejiang University. Explore 15 scenes, follow a Chain of Experiments and inspect edits from C3-Edit, VeriEdit-Bench and PaintBench.">
+  <title>PIECE — Unlocking Precise Image Editing in Diffusion Models · Haoyu Qiu</title>
+  <meta name="description" content="PIECE (Precise Image Editing through a Chain of Experiments) by Haoyu Qiu, Zhejiang University. Explore paired edits, denoising programs and benchmark results.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/helicopter-ours.png" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script src="stories.js" defer></script>
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=piece1">
+  <script src="stories.js?v=piece1" defer></script>
+  <script src="main.js?v=piece1" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -31,7 +31,7 @@
 </svg>
 <header class="nav">
   <div class="nav-inner">
-    <a class="wordmark" href="#top"><img src="mark.svg" alt="" width="36" height="36">Denoising as Autoresearch</a>
+    <a class="wordmark" href="#top"><img src="mark.svg" alt="" width="36" height="36">PIECE</a>
     <nav aria-label="Project">
       <a href="#gallery" data-zh="图集">Gallery</a><a href="#method" data-zh="方法">Method</a><a href="#c3-edit" data-zh="示例">Examples</a><a href="#results" data-zh="评测结果">Results</a>
     </nav>
@@ -41,7 +41,7 @@
 
 <main>
  <section class="hero wrap">
-   <h1>Unlocking <em>Precise Image Editing</em><br> in Diffusion Models</h1>
+   <h1>PIECE — Unlocking <em>Precise Image Editing</em><br> in Diffusion Models</h1>
    <div class="author"><strong>Haoyu Qiu</strong><span aria-hidden="true"></span><span data-zh="浙江大学">Zhejiang University</span></div>
    <div style="margin-top:12px;color:var(--blue);font-weight:650"><span data-zh="冻结基模">Frozen base model</span> · Qwen-Image-Edit-2511</div>
    <a class="precision-link" href="#geometry"><strong data-zh="心形平移实现亚像素级定位">Subpixel positioning in a PaintBench edit</strong><span data-zh="质心位移误差 0.208 像素">0.208 px centroid error</span><span aria-hidden="true">↓</span></a>
@@ -83,9 +83,9 @@
 
  <section id="method" class="section wrap">
   <div class="section-head">
-   <div class="eyebrow" data-zh="方法">Method</div>
-   <h2 data-zh="一张图上的连续实验">A Chain of Experiments</h2>
-   <p data-zh="智能体逐项核对编辑要求，找到局部偏差后修改去噪程序，再用相同的初始噪声重跑。模型权重始终冻结。每轮可以查看解码结果，但不能修改像素后送回生成过程。">A coding agent checks each detail against the request, revises the denoising program and reruns it from the same noise. The model weights stay fixed. The agent can inspect decoded images, but edited pixels cannot enter the generation process.</p>
+   <div class="eyebrow" data-zh="PIECE 方法">PIECE</div>
+   <h2 data-zh="通过实验链实现精确图像编辑">Precise Image Editing through a Chain of Experiments</h2>
+   <p data-zh="PIECE 为每条编辑请求构建一条实验链（Chain of Experiments，CoE）。编程智能体逐项核对编辑要求，找到局部偏差后修改去噪程序，再用相同的初始噪声重跑。模型权重始终冻结。每轮可以查看解码结果，但不能修改像素后送回生成过程。">PIECE uses a Chain of Experiments (CoE) for each editing request. A coding agent inspects the result, revises the denoising program and reruns it from the same initial noise. The model weights stay fixed. The agent can inspect decoded images, but edited pixels cannot enter the generation process.</p>
   </div>
   <div class="trace">
    <div class="trace-visual">
@@ -175,7 +175,7 @@
    <table class="brief-table single-score" aria-labelledby="report-ve-title">
     <thead><tr><th scope="col"><span data-zh="模型">Model</span></th><th scope="col"><span data-zh="题数">Cases</span></th><th scope="col">Cell-mean H</th></tr></thead>
     <tbody>
-     <tr class="selected-score"><th scope="row">Denoising as Autoresearch<small><span data-zh="冻结基模 Qwen-Image-Edit-2511">Frozen Qwen-Image-Edit-2511</span></small></th><td>208</td><td>79.89</td></tr>
+     <tr class="selected-score"><th scope="row">PIECE<small><span data-zh="冻结基模 Qwen-Image-Edit-2511">Frozen Qwen-Image-Edit-2511</span></small></th><td>208</td><td>79.89</td></tr>
      <tr><th scope="row">GPT-Image-2</th><td>1,740</td><td>47.13</td></tr>
      <tr><th scope="row">FireRed-Edit</th><td>1,740</td><td>21.85</td></tr>
      <tr><th scope="row">Qwen-Image-Edit-2511</th><td>1,740</td><td>20.47</td></tr>
@@ -216,7 +216,7 @@
    <table class="brief-table single-score" aria-labelledby="report-pb-title">
     <thead><tr><th scope="col"><span data-zh="模型">Model</span></th><th scope="col"><span data-zh="题数">Cases</span></th><th scope="col">mIoU</th></tr></thead>
     <tbody>
-     <tr class="selected-score"><th scope="row">Denoising as Autoresearch<small><span data-zh="冻结基模 Qwen-Image-Edit-2511">Frozen Qwen-Image-Edit-2511</span></small></th><td>386</td><td>47.20%</td></tr>
+     <tr class="selected-score"><th scope="row">PIECE<small><span data-zh="冻结基模 Qwen-Image-Edit-2511">Frozen Qwen-Image-Edit-2511</span></small></th><td>386</td><td>47.20%</td></tr>
      <tr><th scope="row">Nano Banana 2<small>Gemini 3.1 Flash Image</small></th><td>1,920</td><td>17.10%</td></tr>
      <tr><th scope="row">GPT-Image-2</th><td>1,920</td><td>16.30%</td></tr>
      <tr><th scope="row">Nano Banana 1<small>Gemini 2.5 Flash Image</small></th><td>1,920</td><td>11.10%</td></tr>
@@ -261,7 +261,7 @@
    <table class="brief-table level-scores" aria-labelledby="report-c3-title">
     <thead><tr><th rowspan="2" scope="col"><span data-zh="模型">Model</span></th><th colspan="3" scope="colgroup"><span data-zh="等权平均">Mean</span></th><th colspan="3" scope="colgroup"><span data-zh="困难">Hard</span></th><th colspan="3" scope="colgroup"><span data-zh="极难">Extreme</span></th></tr><tr><th scope="col">ISR</th><th scope="col">SIA</th><th scope="col">TAP</th><th scope="col">ISR</th><th scope="col">SIA</th><th scope="col">TAP</th><th scope="col">ISR</th><th scope="col">SIA</th><th scope="col">TAP</th></tr></thead>
     <tbody>
-     <tr class="selected-score"><th scope="row">Denoising as Autoresearch<small><span data-zh="冻结基模 Qwen-Image-Edit-2511 · 70 题">Frozen Qwen-Image-Edit-2511 · 70 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>92.05%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>63.32%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>3.78</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>91.92%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>71.79%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>3.90</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>92.17%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>54.84%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>3.65</td></tr>
+     <tr class="selected-score"><th scope="row">PIECE<small><span data-zh="冻结基模 Qwen-Image-Edit-2511 · 70 题">Frozen Qwen-Image-Edit-2511 · 70 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>92.05%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>63.32%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>3.78</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>91.92%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>71.79%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>3.90</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>92.17%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>54.84%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>3.65</td></tr>
      <tr><th scope="row">GPT Image 2<small><span data-zh="669 题">669 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>87.54%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>47.92%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>2.93</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>87.80%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>54.45%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>3.05</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>87.28%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>41.38%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>2.80</td></tr>
      <tr><th scope="row">C³-Edit Agent<small><span data-zh="669 题">669 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>82.87%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>32.60%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>3.43</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>83.99%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>41.25%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>3.49</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>81.74%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>23.94%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>3.37</td></tr>
      <tr><th scope="row">Nano Banana 2<small>Gemini 3.1 Flash Image</small><small><span data-zh="669 题">669 cases</span></small></th><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">ISR</span>82.41%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">SIA</span>32.82%</td><td><span class="split-label"><span data-zh="等权平均">Mean</span></span><span class="metric-label">TAP</span>3.09</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">ISR</span>83.32%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">SIA</span>39.32%</td><td><span class="split-label"><span data-zh="困难">Hard</span></span><span class="metric-label">TAP</span>3.16</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">ISR</span>81.50%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">SIA</span>26.32%</td><td><span class="split-label"><span data-zh="极难">Extreme</span></span><span class="metric-label">TAP</span>3.02</td></tr>
