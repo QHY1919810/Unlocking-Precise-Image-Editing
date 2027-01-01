@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Thin lines and local shadows** · [Choose a sampling direction and protect material boundaries](LOCAL_EDGES.md) with [three NumPy operators](local_edges.py) for directional contrast, strip smoothing and shifted coverage.
+
 **Texture across overlapping crops** · [Align multiscale texture and protect other materials](TEXTURE.md) with [two NumPy functions](texture.py) adapted from earlier street-scene experiments.
 
 **Fixed marks on moving fields** · [Move a background behind an indicator without duplicating it](OVERLAY.md) using the [transition fit and overlay transport](overlay.py) adapted from the cockpit experiment.
