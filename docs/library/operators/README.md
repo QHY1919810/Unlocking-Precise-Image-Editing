@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Border sampling** · [Handle borders, estimate profiles and measure robust residuals](SAMPLING.md) with [NumPy operators](sampling.py).
+
 **Spatial support** · [Choose reliable regions, extract smooth modes and locate local errors](SUPPORT.md) with [NumPy measurements](support.py).
 
 **Color calibration** · [Measure color mixtures, map feature changes and separate tint from brightness](CHROMATIC.md) with [NumPy color operators](chromatic.py).
