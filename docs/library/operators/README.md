@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Spatial support** · [Choose reliable regions, extract smooth modes and locate local errors](SUPPORT.md) with [NumPy measurements](support.py).
+
 **Color calibration** · [Measure color mixtures, map feature changes and separate tint from brightness](CHROMATIC.md) with [NumPy color operators](chromatic.py).
 
 **Panel and tile boundaries** · [Rotate a display, sample stripes and check tile seams](BOUNDARIES.md) with [NumPy maps and diagnostics](boundaries.py).
