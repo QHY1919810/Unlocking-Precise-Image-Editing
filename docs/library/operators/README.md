@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Panel registration** · [Rectify a plane, fit row and column exchanges or locate a small mark](REGISTRATION.md) with [three NumPy functions](registration.py) from RISE12 and VeriEdit VE8.
+
 **Surface measurements and tiles** · [Measure folds and dark marks or combine overlapping changes](SURFACES.md) with [three NumPy functions](surfaces.py) adapted from earlier fabric, herbal shop and rendering experiments.
 
 **Local residuals** · [Reduce contour errors, remove a sampled cast or inspect new detail](RESIDUALS.md) with [three NumPy functions](residuals.py) from the park, wave and station experiments.
