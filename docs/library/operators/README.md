@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Panel and tile boundaries** · [Rotate a display, sample stripes and check tile seams](BOUNDARIES.md) with [NumPy maps and diagnostics](boundaries.py).
+
 **Fine structure** · [Control local contrast, sample thin features and measure detail loss](STRUCTURE.md) with [NumPy feature operators](structure.py).
 
 **Warp geometry** · [Check folds, reduce a grid step, inspect visible taps and measure contour offsets](GEOMETRY.md) with [NumPy geometry functions](geometry.py).
