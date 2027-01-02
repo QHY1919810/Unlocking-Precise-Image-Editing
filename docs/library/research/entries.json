@@ -387,5 +387,103 @@
     "tests": "tests/test_caps.py",
     "scope": "offline",
     "evidence": "Offline reproduction of near and far edge measurements. A rejected example had more near-edge support than the accepted revision but much less support on the far side. No fluid simulation or optical accuracy claim."
+  },
+  {
+    "id": "cast",
+    "problem": "A moving highlight flashes an unexpected color",
+    "keywords": [
+      "color",
+      "cast",
+      "magenta",
+      "fringe",
+      "deficit",
+      "channel",
+      "flash",
+      "wet",
+      "rim",
+      "flicker",
+      "偏色",
+      "紫闪",
+      "高光",
+      "湿边",
+      "通道"
+    ],
+    "when": "The reflected colors and nearby material give a reason to expect a lower bound on one channel relative to the other two.",
+    "method": "Measure the selected channel against the weaker of its two peers. Set a margin in normalized RGB on comparable samples. Exclude genuine colored lights and protected markings. Use the penalty only where the color assumption holds.",
+    "limits": "A legitimate tint can produce the same deficit. A low count can coexist with a broken silhouette or missing transparent surface. Avoid transferring thresholds across exposures.",
+    "check": "Compare the signed peak and the count above the margin over matched support. Review playback, neighboring highlights, shape and occlusion separately.",
+    "callables": [
+      "docs.library.operators.highlights.channel_deficit_loss"
+    ],
+    "guide": "docs/library/operators/HIGHLIGHTS.md",
+    "tests": "tests/test_highlights.py",
+    "scope": "offline",
+    "evidence": "Offline derivative checks and reproduction of a green shortfall on a rejected frame. A later rejection had no such excess and failed on shape."
+  },
+  {
+    "id": "dimming",
+    "problem": "A bright lamp loses its glint when dimmed",
+    "keywords": [
+      "dimming",
+      "lamp",
+      "glint",
+      "light",
+      "attenuation",
+      "bright",
+      "ratio",
+      "reflection",
+      "灯光",
+      "车灯",
+      "衰减",
+      "高光",
+      "保护"
+    ],
+    "when": "The target is a reduction in brightness above a floor and RGB ratios should stay fixed in the chosen representation.",
+    "method": "Estimate a soft lamp region and separate protected glints. Reduce only the excess above the floor. Inspect the observation target before using it in an objective.",
+    "limits": "Arithmetic mean RGB depends on encoding. Clipped detail cannot be recovered by proportional dimming. A change of illuminant may require a color shift instead.",
+    "check": "Check the achieved drop, floor, channel ratios and fixed sites. Include black, partially protected and fully protected samples. Review cast light outside the lamp separately.",
+    "callables": [
+      "docs.library.operators.highlights.highlight_target"
+    ],
+    "guide": "docs/library/operators/HIGHLIGHTS.md",
+    "tests": "tests/test_highlights.py",
+    "scope": "offline",
+    "evidence": "An earlier protocol recorded active lamp targets across several revisions. Independent offline checks cover the generalized target. No matched model comparison."
+  },
+  {
+    "id": "retry",
+    "problem": "A local update saves work on the selected attempt but retries erase it",
+    "keywords": [
+      "retry",
+      "cost",
+      "prefix",
+      "calibration",
+      "fallback",
+      "sequence",
+      "reuse",
+      "throughput",
+      "decoder",
+      "timing",
+      "token",
+      "代价",
+      "复用",
+      "成本",
+      "重试",
+      "前缀",
+      "校准",
+      "回退",
+      "跳算"
+    ],
+    "when": "A local decoder stage has a known dependency radius and a full-pass fallback. Several attempts may share one accepted parent.",
+    "method": "Use the aligned crop area to estimate a candidate cost before computing it. For each attempt record the actual evaluated sites including calibration and discarded crops. Sum the full-pass site count minus evaluated sites over all attempts for the same stage.",
+    "limits": "Do not count calibration or discarded work twice when already included. Separate parent checks from candidate decoding. Grid sites cannot establish elapsed time, saved transformer calls or cross-condition cache validity.",
+    "check": "Test a crop that fails after computation and requires a full pass. Report the selected and retry-inclusive balances separately. Check full forward and backward calls, wall time, quality and preservation under matched conditions.",
+    "callables": [
+      "docs.library.operators.neighborhoods.local_window"
+    ],
+    "guide": "docs/library/operators/NEIGHBORHOODS.md",
+    "tests": "tests/test_neighborhoods.py",
+    "scope": "offline",
+    "evidence": "A recorded retry saved local decoder sites on the selected attempt. Including the rejected attempt reversed the balance on the same candidate passes. No matched speed measurement."
   }
 ]

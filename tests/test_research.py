@@ -42,7 +42,8 @@ class SharedResearchTests(unittest.TestCase):
                                 ("倒影 断带", "reflection"), ("hand occlusion", "visibility"),
                                 ("动量", "moment"), ("helicopter facade", "facade"),
                                 ("helicopter guidance", "overlap"), ("镜内 图案", "mirror"),
-                                ("空腔 远缘", "cavity")):
+                                ("空腔 远缘", "cavity"), ("高光 紫闪", "cast"),
+                                ("lamp dimming", "dimming"), ("重试 成本", "retry")):
             with self.subTest(query=query):
                 self.assertEqual([c["id"] for c in search([query])], [expected])
         self.assertEqual(search(["texture"], entry_id="reveal"), [])

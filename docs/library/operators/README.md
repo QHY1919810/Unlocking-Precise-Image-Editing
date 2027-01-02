@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Colored highlights** · [Channel deficits and protected light targets](HIGHLIGHTS.md) with [NumPy operators](highlights.py).
+
 **Overlapping guidance** · [Prediction drift and shared detail](GUIDANCE.md) with [NumPy operators](guidance.py).
 
 **Exposed surfaces** · [Side strips and detail in curved bands](STRIPS.md) with [NumPy operators](strips.py).

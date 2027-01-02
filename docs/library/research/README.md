@@ -34,6 +34,9 @@ Try fewer terms or consult the [source library](../README.md).
 | Repeated edge enhancement | [drift_trust and shared_detail](../operators/GUIDANCE.md) | Inspect the component shared by two cues |
 | Lost mirrored emblem | [quad_grid](../operators/REGISTRATION.md) | Check orientation and native stroke spacing |
 | Ambiguous cavity | [edge_offsets](../operators/CAPS.md) | Separate near and far evidence from interior highlights |
+| Color flash | [channel_deficit_loss](../operators/HIGHLIGHTS.md) | Exclude genuine tinted reflections and compare adjacent frames |
+| Dimmed glint | [highlight_target](../operators/HIGHLIGHTS.md) | Protect highlights and check channel ratios |
+| Costly retry | [local_window](../operators/NEIGHBORHOODS.md) | Include calibration and discarded crops in the work total |
 
 Read the trigger and limits before selecting a method. Define the intended
 change, the protected content, one expected failure and the fallback.
