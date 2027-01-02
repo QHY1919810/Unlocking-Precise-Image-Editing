@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Fine markings** · [Frequency moments, isolated points and ink projection](PATTERNS.md) with [NumPy operators](patterns.py).
+
 **Moving edges** · [Stroke protection, directional falloff and revealed detail](REVEAL.md) with [NumPy operators](reveal.py).
 
 **Local recomputation** · [Context windows, boundary checks and detail peaks](NEIGHBORHOODS.md) with [NumPy operators](neighborhoods.py).
