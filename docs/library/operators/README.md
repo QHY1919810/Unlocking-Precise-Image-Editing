@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Relighting checks** · [Move a color transition, suppress a line cast and check detail at multiple scales](RELIGHTING.md) with [NumPy operators](relighting.py).
+
 **Aircraft lighting and alignment** · [Calibrate haze, align shifted predictions, isolate line detail and project rings](AIRCRAFT.md) with [NumPy operators](aircraft.py).
 
 **Visibility and detail** · [Protect instruments, bridge narrow occlusions and measure texture](WINDOWS.md) with [NumPy window operators](windows.py).
