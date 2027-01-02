@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent zoom review · PIECE</title>
+<meta name="description" content="Require matched image crops, trusted tool returns and per-region observations before accepting new image edits.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+main.guide{width:min(840px,90%);margin:0 auto;padding:32px 0 80px;line-height:1.65}
+.guide nav{position:static;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.guide nav a:first-child{margin-right:auto;font-weight:750}
+.guide a{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.guide h1{font-size:clamp(2.2rem,6vw,4.1rem);letter-spacing:-.045em;line-height:1.08;margin:48px 0 18px}
+.guide h2{font-size:1.5rem;margin:34px 0 12px;letter-spacing:-.02em;line-height:1.3}
+.guide p{margin:12px 0}.guide .intro{font-size:1.15rem;color:var(--sub)}
+.guide pre{font: .88rem/1.6 var(--mono);margin:16px 0;padding:18px;background:#121c36;color:#f0f4ff;overflow:auto;border-radius:10px}
+.guide code{font-family:var(--mono);overflow-wrap:anywhere}
+.guide .review-scope{margin:24px 0;border-left:3px solid var(--blue);background:var(--wash);padding:10px 18px}
+.guide summary{cursor:pointer;color:var(--blue);font-weight:650}.guide details{margin-top:18px}
+.guide li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<main class="guide">
+<nav aria-label="Review resources">
+<a href="./">← PIECE</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/tools/zoom_review.py">Python gate</a>
+<a href="https://github.com/QHY1919810/Unlocking-Precise-Image-Editing/blob/main/tests/test_zoom_review.py">Synthetic tests</a>
+<a href="#zh" lang="zh">中文说明</a>
+</nav>
+<h1>Independent zoom review</h1>
+<p class="intro">A small gap can vanish in a full-frame preview. Check the same pixels in the original and the candidate at twice their native size, even when the editor reports no concerns.</p>
+<div class="review-scope">
+<strong>For new edits and retries</strong>
+<p>The acceptance service must require a successful verification before it accepts an edit. Keep full-frame, prior-edit and playback checks in place. This addition leaves archived trials, protocols and benchmark scores unchanged.</p>
+</div>
+
+<h2>1. Define the checks outside the editor</h2>
+<p>The supervising service pins the request, original, candidate and reviewer identity. Use one request per attempt. Select required regions from the task and earlier accepted edits. Include at least one target and one protected region. Add <code>inspect</code> regions for issues such as seams, shadows and mirror images.</p>
+<p>Use equal-size, upright, single-frame RGB PNGs. Boxes use pixel edges in left, top, right, bottom order, with right and bottom excluded. This synthetic example assumes a 64 × 48 canvas.</p>
+<pre><code>{
+  "task": "stripe",
+  "attempt": "revision-a",
+  "author": "editor",
+  "reviewer": "inspector",
+  "regions": [
+    {"name": "stripe", "role": "target", "box": [8, 8, 40, 32]},
+    {"name": "border", "role": "protect", "box": [40, 0, 64, 48]}
+  ]
+}</code></pre>
+<p>Run from the repository root with Python 3.10+ and Pillow 9.1 or newer. Pin a single renderer environment through verification. Use private working storage outside tracked files.</p>
+<pre><code>python -m unittest discover -s tests -p test_zoom_review.py -v
+python tools/zoom_review.py prepare request.json original.png candidate.png runs/review</code></pre>
+<p>Save the returned <code>plan</code> digest and fresh <code>challenge</code> under the service's control. Preparation creates a new directory. Each card shows the original on the left and the candidate on the right with nearest-neighbor enlargement. Large regions are tiled with overlap. The largest RGB channel change and the largest change outside the target add automatic views when present. These samples cannot cover every error.</p>
+
+<h2>2. Require actual image returns</h2>
+<p>Connect an independent review tool through a trusted adapter. Deliver every listed PNG unchanged to the assigned reviewer. The adapter writes one UTF-8 JSON object per line to a dedicated service-owned stream. Capture bytes from the tool result actually delivered. Never derive evidence from a file on disk, a tool request, an editor-supplied event file or a statement that someone looked.</p>
+<pre><code>{
+  "event": "unique-result-id",
+  "type": "tool_result",
+  "reviewer": "inspector",
+  "challenge": "&lt;fresh challenge&gt;",
+  "card": "view-0001",
+  "output": {"type": "image", "mime": "image/png", "data": "&lt;base64 PNG&gt;"}
+}</code></pre>
+<p>Examples are formatted for reading. Emit one complete object per line with a unique event ID. The service must authenticate the reviewer, bind the tool channel and prevent the editor from writing events or choosing their source. The fields alone cannot authenticate anyone. There is no built-in chat or session reader.</p>
+<pre><code>python tools/zoom_review.py checklist request.json original.png candidate.png runs/review --plan PLAN --events EVENTS</code></pre>
+<p>Replace PLAN with the pinned digest and EVENTS with the trusted stream path. The command checks every image payload and returns a ticket and blank items only after complete delivery. A missing or transcoded card blocks review. Preserve the candidate, resolve the evidence issue and retry the check.</p>
+
+<h2>3. Record a decision for every card</h2>
+<p>The reviewer describes what changed, where and whether relevant details survived. Append one authenticated <code>review</code> event with the ticket, all returned item IDs and an explicit list of unresolved concerns. This fragment shows one item. Keep the others in the real record.</p>
+<pre><code>{
+  "event": "unique-decision-id",
+  "type": "review",
+  "reviewer": "inspector",
+  "challenge": "&lt;fresh challenge&gt;",
+  "ticket": "&lt;checklist ticket&gt;",
+  "items": {
+    "view-0001": {
+      "status": "pass",
+      "observation": "The stripe reaches the upper corner without a gap."
+    }
+  },
+  "unresolved": []
+}</code></pre>
+<p>Use <code>pass</code>, <code>fail</code> or <code>uncertain</code>. Every card needs a distinct observation with at least eight letters or digits after normalization. Only all-pass decisions with no open concerns can be sealed. Preserve failed records. Start a new review with a new challenge when the inputs, scope or decision change.</p>
+
+<h2>4. Seal and recheck at acceptance</h2>
+<pre><code>python tools/zoom_review.py seal request.json original.png candidate.png runs/review --plan PLAN --events EVENTS
+python tools/zoom_review.py verify request.json original.png candidate.png runs/review --plan PLAN --events EVENTS --anchor RECEIPT</code></pre>
+<p>Pin the <code>receipt</code> digest returned by seal in the external acceptance record. Use it as RECEIPT. Keep the request, exact inputs, generated cards, manifest, immutable stream and sealed receipt together in private storage. On verification, recompute the crops and compare the recorded evidence and pinned digests. Any error or nonzero exit blocks acceptance. Match the returned candidate digest to the exact bytes being accepted. Recheck when a later edit depends on this result.</p>
+<p><strong>Trust boundary.</strong> The gate verifies recorded delivery and consistency. It cannot prove comprehension, identify every defect or withstand a writer who can replace both the trusted records and the independent pins. Keep credentials, raw events, images and task geometry private.</p>
+
+<section id="zh" lang="zh">
+<h2>独立强制放大验收</h2>
+<p>用于新任务和重试。验收服务事先绑定原图、候选图、任务、尝试编号、审查者、必看目标和保护区。即使生成者没有报告疑点，也要查看每张同坐标两倍放大图。左边是原图，右边是候选图。程序还会抽查变化最大处与目标外变化。</p>
+<ol>
+<li>验收端运行 <code>prepare</code>，独立保管清单摘要与本次审查编号。</li>
+<li>可信工具将每张原始 PNG 实际返回给审查者。适配器记录工具返回的图像字节。生成者自报、路径或摘要无法代替工具返回。</li>
+<li><code>checklist</code> 核对送达后发出逐图清单。审查者分别记录位置、变化和风险。任何漏看、重复观察、失败、存疑或遗留问题都阻止通过。</li>
+<li><code>seal</code> 封存证据，验收端独立保存回执摘要。正式接纳候选及后续使用父图时运行 <code>verify</code> 重算复查。证据不足时保留原候选，先补核证据。</li>
+</ol>
+<p>公开程序需要接入可信审查工具和独立保管的记录。程序能核对图像送达和记录完整性，无法证明理解，也无法抵御拥有相同写权限的人同时改写记录与外部摘要。全图、前序成果、物理连续性和回放检查仍须保留。历史评测与分数不变。</p>
+</section>
+</main>
+</body>
+</html>

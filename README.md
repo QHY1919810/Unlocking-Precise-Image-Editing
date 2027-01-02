@@ -14,6 +14,10 @@
 
 Search by the edit you need or the error you see. The [agent guide](AGENTS.md) lists the available tools.
 
+**Independent zoom review for new edits** · [Integration guide](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/zoom.html) · [Review gate](tools/zoom_review.py) · [Synthetic tests](tests/test_zoom_review.py)
+
+Before accepting a new edit, compare matching enlarged crops of the target and protected regions. The gate checks actual image payloads from a trusted review tool, separate observations and an externally pinned receipt. Historical runs and scores are unchanged.
+
 | What do you need? | Where to look | Offline search |
 | --- | --- | --- |
 | A technique for protecting text | [Method cards and NumPy operators](docs/library/operators/README.md) | `python .agents/skills/piece/scripts/find_method.py text --code --json` |

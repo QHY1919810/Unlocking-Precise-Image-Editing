@@ -4,6 +4,7 @@ PIECE is Precise Image Editing through a Chain of Experiments (CoE). The base is
 
 | Goal | Entry point |
 | --- | --- |
+| Enforce independent zoom review for new edits | [Review gate](tools/zoom_review.py) · [Evidence contract](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/zoom.html) |
 | Check known failures before generation | `python docs/library/research/lookup.py texture drift --json` · [Shared research](docs/library/research/README.md) |
 | Search the full source snapshot | python .agents/skills/piece/scripts/find_code.py chart recolor --json · [Archive layout](docs/library/README.md) |
 | Look up newly extracted functions | python .agents/skills/piece/scripts/find_learned.py --json · [Case and line references](docs/library/learned.json) |
