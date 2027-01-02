@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Contact geometry** · [Projected caps and edge evidence](CAPS.md) with [NumPy operators](caps.py).
+
 **Fine markings** · [Frequency moments, isolated points and ink projection](PATTERNS.md) with [NumPy operators](patterns.py).
 
 **Moving edges** · [Stroke protection, directional falloff and revealed detail](REVEAL.md) with [NumPy operators](reveal.py).
