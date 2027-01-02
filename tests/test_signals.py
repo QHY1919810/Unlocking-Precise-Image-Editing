@@ -1,10 +1,14 @@
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np = None
+else:
+    from docs.library.operators.signals import curvature_spread, phase_loss, stroke_alignment
 
-from docs.library.operators.signals import curvature_spread, phase_loss, stroke_alignment
 
-
+@unittest.skipIf(np is None, "Install NumPy for signal tests")
 class SignalTests(unittest.TestCase):
     def test_full_spectrum(self):
         rng = np.random.default_rng(21)
