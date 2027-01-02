@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Local alignment and surfaces** · [Align detail, match material statistics and adjust contact tone](APPEARANCE.md) with [three NumPy operators](appearance.py) from the concert and studio experiments.
+
 **Connected parts** · [Move a linkage without stretching the shaft width](LINKAGE.md) with [NumPy operators](linkage.py) for inverse coordinates, vacancy filling and ordered joint placement.
 
 **Thin lines and local shadows** · [Choose a sampling direction and protect material boundaries](LOCAL_EDGES.md) with [three NumPy operators](local_edges.py) for directional contrast, strip smoothing and shifted coverage.
