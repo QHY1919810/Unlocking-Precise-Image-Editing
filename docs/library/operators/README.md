@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Regional calibration** · [Select shared material, compare directed edges and balance flat tones](CALIBRATION.md) with [NumPy weights and gradients](calibration.py).
+
 **Signal checks** · [Compare periodic shifts, faded strokes and fine detail](SIGNALS.md) with [NumPy measurements](signals.py).
 
 **Color and outlines** · [Inspect local contrast, channel bias and spacing along an ellipse](DIAGNOSTICS.md) with [three NumPy measurements](diagnostics.py) from C³-Edit, PaintBench and VeriEdit.
