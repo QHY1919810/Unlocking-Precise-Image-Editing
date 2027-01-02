@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Aircraft lighting and alignment** · [Calibrate haze, align shifted predictions, isolate line detail and project rings](AIRCRAFT.md) with [NumPy operators](aircraft.py).
+
 **Visibility and detail** · [Protect instruments, bridge narrow occlusions and measure texture](WINDOWS.md) with [NumPy window operators](windows.py).
 
 **Border sampling** · [Handle borders, estimate profiles and measure robust residuals](SAMPLING.md) with [NumPy operators](sampling.py).
