@@ -1,0 +1,178 @@
+[
+  {
+    "id": "reveal",
+    "problem": "Background remains visible as a ghost outline",
+    "keywords": [
+      "reveal",
+      "disocclusion",
+      "occlusion",
+      "seam",
+      "exposed",
+      "background",
+      "ghost",
+      "遮挡",
+      "旧轮廓",
+      "显露",
+      "背景",
+      "残影"
+    ],
+    "when": "An object moves away or a layer becomes transparent.",
+    "method": "Subtract the new occupancy from the old one. Exclude protected strokes and select known donors on the same material. Estimate a bounded low-frequency prior only where supported.",
+    "limits": "Crossing a material boundary transfers the wrong tone. No support leaves input unchanged. A single donor supplies no slope.",
+    "check": "Hide a known patch and check recovery, then inspect the old contour, seam, shadow and protected strokes separately.",
+    "callables": [
+      "docs.library.operators.reveal.reveal_plane",
+      "docs.library.operators.reveal.static_clearance"
+    ],
+    "guide": "docs/library/operators/REVEAL.md",
+    "tests": "tests/test_reveal.py",
+    "scope": "offline",
+    "evidence": "Offline fits and exclusion tests. No evidence of recovered hidden detail."
+  },
+  {
+    "id": "texture",
+    "problem": "Dot counts recover while the pattern drifts",
+    "keywords": [
+      "texture",
+      "phase",
+      "dots",
+      "registration",
+      "drift",
+      "纹理",
+      "漂移",
+      "点阵",
+      "高频"
+    ],
+    "when": "A repeated pattern shifts, smears or loses isolated points after alignment.",
+    "method": "Match coordinates, origin, support and weights. Compare complex coefficients at corresponding frequencies. Compare isolated point locations on shared valid crosses.",
+    "limits": "Magnitude loses phase. Counts lose correspondence. Cropping, resampling and aliasing can defeat the comparison.",
+    "check": "Translate a periodic signal and check phase as well as magnitude. Report reference count, candidate count and overlap. Inspect lines and diagonals separately.",
+    "callables": [
+      "docs.library.operators.patterns.frequency_moments",
+      "docs.library.operators.patterns.point_contrast"
+    ],
+    "guide": "docs/library/operators/PATTERNS.md",
+    "tests": "tests/test_patterns.py",
+    "scope": "offline",
+    "evidence": "Transform identities tested offline. Point statistics reproduced on rejected edits, including a count increase with less overlap."
+  },
+  {
+    "id": "prefix",
+    "problem": "Local reuse changes nominally static output",
+    "keywords": [
+      "local",
+      "reuse",
+      "crop",
+      "halo",
+      "cache",
+      "prefix",
+      "mismatch",
+      "global",
+      "空掩码",
+      "局部复用",
+      "复用失效",
+      "解码",
+      "前缀",
+      "全局依赖"
+    ],
+    "when": "A deterministic shape-preserving stage has known finite support and identical upstream conditions.",
+    "method": "Derive the total dependency radius. Include every changed cell and apply the original padding. Use the aligned window and check all supported unchanged sites. Recompute in full on a failed check.",
+    "limits": "Global mixing, changed conditions or crop-dependent coordinates invalidate the shortcut even with an empty mask. A clean border cannot prove locality.",
+    "check": "Compare with a full pass at edges and disconnected regions. Perturb a supported unchanged site and require fallback. Count failed work in any timing.",
+    "callables": [
+      "docs.library.operators.neighborhoods.local_window",
+      "docs.library.operators.neighborhoods.checked_refresh"
+    ],
+    "guide": "docs/library/operators/NEIGHBORHOODS.md",
+    "tests": "tests/test_neighborhoods.py",
+    "scope": "offline",
+    "evidence": "Exact finite-support regression only. No end-to-end timing or decoder equivalence claim."
+  },
+  {
+    "id": "drift",
+    "problem": "A sequence drifts after an invalid parent or missed motion",
+    "keywords": [
+      "drift",
+      "rollback",
+      "parent",
+      "motion",
+      "reflection",
+      "refresh",
+      "frame",
+      "时序",
+      "父链",
+      "断链",
+      "漂移",
+      "撤回",
+      "反射"
+    ],
+    "when": "A new frame follows a revision, gap, rejection or change in occlusion.",
+    "method": "Check identity, order, settings and decoded agreement with the immediate accepted parent. On failure use a fresh encoding of the actual input. Combine motion, reveal, occlusion, reflections and shadows before expanding the mask.",
+    "limits": "The caller verifies provenance. A rejected or missing parent cannot supply state. The mask cannot bound global mixing or guarantee unchanged decoded pixels.",
+    "check": "Exercise fresh and verified branches separately. Check the active core under protection and inspect static detail against both the previous frame and the initial reference.",
+    "callables": [
+      "docs.library.operators.temporal.refresh_mask",
+      "docs.library.operators.temporal.terminal_prediction"
+    ],
+    "guide": "docs/library/operators/TEMPORAL.md",
+    "tests": "tests/test_temporal.py",
+    "scope": "offline",
+    "evidence": "Offline final-step arithmetic and mask tests. Historical frame decisions do not measure speed or fidelity."
+  },
+  {
+    "id": "impact",
+    "problem": "A plausible silhouette hides a second contact arc",
+    "keywords": [
+      "impact",
+      "contact",
+      "arc",
+      "silhouette",
+      "edge",
+      "droplet",
+      "接触",
+      "水滴",
+      "亮弧",
+      "边缘"
+    ],
+    "when": "A body reaches a plane and a clipped spheroid under orthographic projection is a defensible approximation.",
+    "method": "Predict the outline and near rim separately. Search for vertical differences around finite projected rows and retain missing columns.",
+    "limits": "A geometric rim may be hidden. A reflection can win the edge search. No contact dynamics or visibility model is inferred.",
+    "check": "Report found columns over requested columns and error over detections. Inspect a wider band for duplicate arcs and compare adjacent frames.",
+    "callables": [
+      "docs.library.operators.caps.cap_sections",
+      "docs.library.operators.caps.edge_offsets"
+    ],
+    "guide": "docs/library/operators/CAPS.md",
+    "tests": "tests/test_caps.py",
+    "scope": "offline",
+    "evidence": "Offline geometry and edge checks. Rejected examples retained residual arcs even with plausible upper boundaries."
+  },
+  {
+    "id": "marking",
+    "problem": "A stationary marking fades during a nearby edit",
+    "keywords": [
+      "marking",
+      "aircraft",
+      "hangar",
+      "sign",
+      "contrast",
+      "paint",
+      "飞机",
+      "机库",
+      "标记",
+      "文字",
+      "对比度"
+    ],
+    "when": "A small marking has distinct reference samples for the ink and its surrounding material.",
+    "method": "Use disjoint samples in the current input. Exclude protected sites from both samples and the target. Project the centered residual onto a regularized contrast direction and bound the coefficient.",
+    "limits": "Weak contrast suppresses the update. Clipping can shift the mean. This operation cannot reconstruct missing glyphs.",
+    "check": "Test equal references and zero target weights. Check the change outside the target and review stroke shape and readability separately.",
+    "callables": [
+      "docs.library.operators.patterns.ink_projection"
+    ],
+    "guide": "docs/library/operators/PATTERNS.md",
+    "tests": "tests/test_patterns.py",
+    "scope": "offline",
+    "evidence": "SceneLift hangar AK087 motivates the projection. Offline bounds and exclusions checked. No recognition or quality claim."
+  }
+]

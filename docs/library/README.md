@@ -1,5 +1,7 @@
 # PIECE experiment library for image editing agents
 
+[Shared research](research/README.md) · Check symptoms and failure cases before generation and record what changed after review.
+
 [Search the library](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/library/) · [Download the Skill](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/files/piece.zip) · [Read the 26 task guides](https://qhy1919810.github.io/Unlocking-Precise-Image-Editing/cases/) · [JSON catalog](index.json)
 
 Find an editing operation by the error you see. Use the method cards to choose an intervention, then compare real revisions and measure what changed. The frozen base model in the current PIECE workflow is Qwen-Image-Edit-2511.
