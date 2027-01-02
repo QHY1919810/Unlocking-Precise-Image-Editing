@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Local recomputation** · [Context windows, boundary checks and detail peaks](NEIGHBORHOODS.md) with [NumPy operators](neighborhoods.py).
+
 **Motion and visibility** · [Contact masks, optimizer history and direction-aware features](TRACKING.md) with [NumPy operators](tracking.py).
 
 **Image-to-video** · [Motion masks, verified parent state and full refresh](TEMPORAL.md) with [NumPy operators](temporal.py).
