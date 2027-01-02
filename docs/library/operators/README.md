@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Color and outlines** · [Inspect local contrast, channel bias and spacing along an ellipse](DIAGNOSTICS.md) with [three NumPy measurements](diagnostics.py) from C³-Edit, PaintBench and VeriEdit.
+
 **Reflections and curved strips** · [Compare mirrored features, follow a curved band or reproject layers](CORRESPONDENCE.md) with [three NumPy functions](correspondence.py) from the C³-Edit pilot.
 
 **Regional losses** · [Check displacement, palette fidelity and tone ramps](OBJECTIVES.md) with [three NumPy losses and their derivatives](objectives.py) adapted from VeriEdit Strict and the PaintBench pilot.
