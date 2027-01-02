@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Reflections and curved strips** · [Compare mirrored features, follow a curved band or reproject layers](CORRESPONDENCE.md) with [three NumPy functions](correspondence.py) from the C³-Edit pilot.
+
 **Regional losses** · [Check displacement, palette fidelity and tone ramps](OBJECTIVES.md) with [three NumPy losses and their derivatives](objectives.py) adapted from VeriEdit Strict and the PaintBench pilot.
 
 **Panel registration** · [Rectify a plane, fit row and column exchanges or locate a small mark](REGISTRATION.md) with [three NumPy functions](registration.py) from RISE12 and VeriEdit VE8.
