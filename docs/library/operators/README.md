@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Boundary sampling** · [Packed change counts and budgeted measurement rows](PROBES.md) with [NumPy operators](probes.py).
+
 **Colored highlights** · [Channel deficits and protected light targets](HIGHLIGHTS.md) with [NumPy operators](highlights.py).
 
 **Overlapping guidance** · [Prediction drift and shared detail](GUIDANCE.md) with [NumPy operators](guidance.py).

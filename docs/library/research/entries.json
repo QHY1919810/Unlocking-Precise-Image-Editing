@@ -485,5 +485,68 @@
     "tests": "tests/test_neighborhoods.py",
     "scope": "offline",
     "evidence": "A recorded retry saved local decoder sites on the selected attempt. Including the rejected attempt reversed the balance on the same candidate passes. No matched speed measurement."
+  },
+  {
+    "id": "packing",
+    "problem": "Counting changed area misses affected blocks",
+    "keywords": [
+      "packed",
+      "mask",
+      "block",
+      "change",
+      "footprint",
+      "union",
+      "overlap",
+      "token",
+      "grid",
+      "跨块",
+      "触及",
+      "分块",
+      "占用",
+      "并集"
+    ],
+    "when": "A moving object, shadow or reflection touches multiple grid blocks. Old and new regions may overlap.",
+    "method": "Register all masks to the same grid and include both the old and new footprints. Count distinct changed cells per block and exclude every block with a positive count.",
+    "limits": "Dividing total area by block area misses straddling cells. Adding mask totals double counts overlap. Padding, layout offsets and multiple grids require separate mapping.",
+    "check": "Place a change at a four-block corner. Repeat one mask and verify that counts remain unchanged and sum to the union area. Check distant effects separately.",
+    "callables": [
+      "docs.library.operators.probes.packed_counts"
+    ],
+    "guide": "docs/library/operators/PROBES.md",
+    "tests": "tests/test_probes.py",
+    "scope": "offline",
+    "evidence": "Offline coordinate enumeration and square-block comparisons. Two earlier plans reproduced the number of excluded blocks. No model reuse was tested."
+  },
+  {
+    "id": "sampling",
+    "problem": "A byte limit biases boundary measurements toward one edge",
+    "keywords": [
+      "sampling",
+      "budget",
+      "shell",
+      "halo",
+      "context",
+      "boundary",
+      "diagnostic",
+      "kv",
+      "projection",
+      "预算",
+      "外圈",
+      "采样",
+      "边缘",
+      "投影",
+      "观测"
+    ],
+    "when": "Paired diagnostic rows share a spatial grid and a known payload cost per sampled location.",
+    "method": "Count every stored row, branch and shared index in the per-location price. Select nearby shells first and distribute an incomplete shell using exact midpoint ranks. Keep distances paired with the returned local indices.",
+    "limits": "A boundary sample cannot estimate a global hit rate. Payload omits allocation overhead. Matching initial noise or unchanged masks cannot prove matching projection inputs. Unknown rows remain unverified.",
+    "check": "Test an insufficient budget, a border and a partial shell. Check row mapping, stage, branch, conditioning and position before any comparison. Keep full computation when dependencies are uncertain.",
+    "callables": [
+      "docs.library.operators.probes.boundary_rows"
+    ],
+    "guide": "docs/library/operators/PROBES.md",
+    "tests": "tests/test_probes.py",
+    "scope": "offline",
+    "evidence": "Offline distance and byte accounting with two historical plans. Neither plan contained observed key or value projections or supported a speed claim."
   }
 ]

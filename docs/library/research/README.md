@@ -37,6 +37,8 @@ Try fewer terms or consult the [source library](../README.md).
 | Color flash | [channel_deficit_loss](../operators/HIGHLIGHTS.md) | Exclude genuine tinted reflections and compare adjacent frames |
 | Dimmed glint | [highlight_target](../operators/HIGHLIGHTS.md) | Protect highlights and check channel ratios |
 | Costly retry | [local_window](../operators/NEIGHBORHOODS.md) | Include calibration and discarded crops in the work total |
+| Missed grid blocks | [packed_counts](../operators/PROBES.md) | Check overlapping masks and straddling changes |
+| Biased boundary measurements | [boundary_rows](../operators/PROBES.md) | Verify local row mapping and the paired payload |
 
 Read the trigger and limits before selecting a method. Define the intended
 change, the protected content, one expected failure and the fallback.
