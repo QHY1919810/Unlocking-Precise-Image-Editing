@@ -577,5 +577,35 @@
     "tests": "tests/test_separation.py",
     "scope": "offline",
     "evidence": "Scalar replay of historical gap penalties plus independent spatial sums and finite differences on 63 input planes. No recognition or editing gain was tested."
+  },
+  {
+    "id": "rowcheck",
+    "problem": "Two probes report equal inputs on only part of a changing sample",
+    "keywords": [
+      "bf16",
+      "bfloat16",
+      "rows",
+      "comparison",
+      "projection",
+      "kv",
+      "overlap",
+      "nonfinite",
+      "行号",
+      "投影",
+      "对齐",
+      "交集",
+      "缺测"
+    ],
+    "when": "Two observations have a verified relationship, matching measurement context and known positions in the same grid.",
+    "method": "Join the samples by position. Check both sides for nonfinite words before comparing raw bfloat16 bits. Report shared, one-sided and missing coverage separately.",
+    "limits": "Even perfect equality on the intersection can coexist with an unsuccessful edit. Neither the rest of the grid nor the output of a projection is verified by this check.",
+    "check": "Permute one sample and test missing rows, repeated indices, a changed branch and signed zero. Keep full computation when lineage or dependencies are uncertain. Verify image quality independently.",
+    "callables": [
+      "docs.library.operators.rowcheck.compare_rows"
+    ],
+    "guide": "docs/library/operators/ROWCHECK.md",
+    "tests": "tests/test_rowcheck.py",
+    "scope": "offline",
+    "evidence": "Index replay matched three historical sample overlaps. Independent checks covered 66 image-derived inputs and all single-word bfloat16 patterns. No model computation was skipped in these tests."
   }
 ]

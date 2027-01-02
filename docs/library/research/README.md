@@ -40,6 +40,7 @@ Try fewer terms or consult the [source library](../README.md).
 | Missed grid blocks | [packed_counts](../operators/PROBES.md) | Check overlapping masks and straddling changes |
 | Biased boundary measurements | [boundary_rows](../operators/PROBES.md) | Verify local row mapping and the paired payload |
 | A letter closes up | [separation_loss](../operators/SEPARATION.md) | Inspect the gap, the whole string and nearby marks |
+| Two probes sample different positions | [compare_rows](../operators/ROWCHECK.md) | Verify context and report missing positions separately |
 
 Read the trigger and limits before selecting a method. Define the intended
 change, the protected content, one expected failure and the fallback.
