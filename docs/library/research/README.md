@@ -39,6 +39,7 @@ Try fewer terms or consult the [source library](../README.md).
 | Costly retry | [local_window](../operators/NEIGHBORHOODS.md) | Include calibration and discarded crops in the work total |
 | Missed grid blocks | [packed_counts](../operators/PROBES.md) | Check overlapping masks and straddling changes |
 | Biased boundary measurements | [boundary_rows](../operators/PROBES.md) | Verify local row mapping and the paired payload |
+| A letter closes up | [separation_loss](../operators/SEPARATION.md) | Inspect the gap, the whole string and nearby marks |
 
 Read the trigger and limits before selecting a method. Define the intended
 change, the protected content, one expected failure and the fallback.

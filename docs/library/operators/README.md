@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Narrow lettering gaps** · [Compare local means and protect neighboring marks](SEPARATION.md) with a [NumPy loss and gradient](separation.py).
+
 **Boundary sampling** · [Packed change counts and budgeted measurement rows](PROBES.md) with [NumPy operators](probes.py).
 
 **Colored highlights** · [Channel deficits and protected light targets](HIGHLIGHTS.md) with [NumPy operators](highlights.py).

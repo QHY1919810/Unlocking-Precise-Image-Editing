@@ -548,5 +548,34 @@
     "tests": "tests/test_probes.py",
     "scope": "offline",
     "evidence": "Offline distance and byte accounting with two historical plans. Neither plan contained observed key or value projections or supported a speed claim."
+  },
+  {
+    "id": "lettering",
+    "problem": "A narrow opening between strokes disappears despite a stable mean tone",
+    "keywords": [
+      "lettering",
+      "stroke",
+      "gap",
+      "thin",
+      "contrast",
+      "glyph",
+      "counter",
+      "笔画",
+      "间隙",
+      "字形",
+      "明暗",
+      "细线"
+    ],
+    "when": "Two registered patches have a known brightness order and reliable support on the current input.",
+    "method": "Choose the brighter side first. Remove protected samples, normalize each side separately and inspect each signed difference. Penalize only the shortfall below its local margin.",
+    "limits": "Shifting masks, glare or inverted polarity can reward the wrong shape. A shared sample receives all incident derivatives. Decoder updates can affect excluded regions.",
+    "check": "Swap polarity, remove one side and perturb protected cells. Inspect the complete text, adjacent marks and openings under magnification. Discard the measurement if registration fails.",
+    "callables": [
+      "docs.library.operators.separation.separation_loss"
+    ],
+    "guide": "docs/library/operators/SEPARATION.md",
+    "tests": "tests/test_separation.py",
+    "scope": "offline",
+    "evidence": "Scalar replay of historical gap penalties plus independent spatial sums and finite differences on 63 input planes. No recognition or editing gain was tested."
   }
 ]
