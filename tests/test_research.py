@@ -38,7 +38,9 @@ class SharedResearchTests(unittest.TestCase):
     def test_retrieval(self):
         for query, expected in (("texture DRIFT", "texture"), ("显露 背景", "reveal"),
                                 ("checked_refresh", "prefix"), ("断链", "drift"),
-                                ("contact arc", "impact"), ("飞机", "marking")):
+                                ("contact arc", "impact"), ("飞机", "marking"),
+                                ("倒影 断带", "reflection"), ("hand occlusion", "visibility"),
+                                ("动量", "moment"), ("helicopter", "facade")):
             with self.subTest(query=query):
                 self.assertEqual([c["id"] for c in search([query])], [expected])
         self.assertEqual(search(["texture"], entry_id="reveal"), [])

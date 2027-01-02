@@ -27,6 +27,10 @@ Try fewer terms or consult the [source library](../README.md).
 | Drift after rollback | [refresh_mask and terminal_prediction](../operators/TEMPORAL.md) | Verify the parent and inspect static detail |
 | Extra contact arc | [cap_sections and edge_offsets](../operators/CAPS.md) | Count misses and inspect competing edges |
 | Faded marking | [ink_projection](../operators/PATTERNS.md) | Check weak contrast and protected strokes |
+| Flat reflection | [side_prior and band_stats](../operators/STRIPS.md) | Check detail inside the band and both sides |
+| Hand occlusion | [contact_masks](../operators/TRACKING.md) | Separate blocked sites from off-frame motion |
+| Stale optimizer state | [seed_moments](../operators/TRACKING.md) | Check trust and direction before reuse |
+| Broken perspective lines | [steer_features](../operators/TRACKING.md) | Check the slope and protected crossings |
 
 Read the trigger and limits before selecting a method. Define the intended
 change, the protected content, one expected failure and the fallback.

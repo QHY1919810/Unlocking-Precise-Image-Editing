@@ -174,5 +174,124 @@
     "tests": "tests/test_patterns.py",
     "scope": "offline",
     "evidence": "SceneLift hangar AK087 motivates the projection. Offline bounds and exclusions checked. No recognition or quality claim."
+  },
+  {
+    "id": "reflection",
+    "problem": "A reflection becomes a flat stripe below a moving boundary",
+    "keywords": [
+      "reflection",
+      "reflection-band",
+      "rim",
+      "tone",
+      "strips",
+      "exposed",
+      "water",
+      "highlight",
+      "反射",
+      "倒影",
+      "水面",
+      "断带",
+      "等色",
+      "亮弧"
+    ],
+    "when": "A curved boundary moves and clear samples of the same material remain on both sides.",
+    "method": "Relocate the boundary in the current view. Exclude old footprints, highlights and protected details from side strips. Interpolate only supported low frequencies. Compare bands at signed offsets from the rim on shared support.",
+    "limits": "Contaminated strips spread the wrong tone. Without reliable donors or geometry, leave the area unresolved and inspect it. A smooth prior cannot supply fine texture.",
+    "check": "Hide visible material and check the residual. Report band counts, means and deviations on each frame. Inspect the old outline, the sides and motion in playback separately.",
+    "callables": [
+      "docs.library.operators.strips.side_prior",
+      "docs.library.operators.strips.band_stats"
+    ],
+    "guide": "docs/library/operators/STRIPS.md",
+    "tests": "tests/test_strips.py",
+    "scope": "offline",
+    "evidence": "Offline interpolation checks and reproduction of band statistics on accepted and rejected frames. One rejection had little side error but lost contrast inside the reflection."
+  },
+  {
+    "id": "visibility",
+    "problem": "A moving object disappears behind a hand or exits the frame",
+    "keywords": [
+      "visibility",
+      "release",
+      "hand",
+      "occlusion",
+      "contact",
+      "offscreen",
+      "layer",
+      "motion",
+      "遮挡",
+      "离手",
+      "层次",
+      "支撑",
+      "出画"
+    ],
+    "when": "A foreground layer can hide a moving body while the background remains stationary or registered.",
+    "method": "Supply separate body and foreground masks before and after the motion. Use forward displacement at source sites. Keep exposure and coverage on the background grid separate from blocked and off-frame body sites.",
+    "limits": "A fixed front layer wins intersections. Split the interval or revise masks if depth order changes. Missing or unreliable flow leaves correspondence unknown.",
+    "check": "Compare layer labels at both times. Test foreground overlap, off-frame landings and a layer change without background exposure. Review contact gaps and hand motion visually.",
+    "callables": [
+      "docs.library.operators.tracking.contact_masks"
+    ],
+    "guide": "docs/library/operators/TRACKING.md",
+    "tests": "tests/test_tracking.py",
+    "scope": "offline",
+    "evidence": "Offline label checks on measured trajectories with simulated partial occlusion. Visibility alone cannot establish physical release."
+  },
+  {
+    "id": "moment",
+    "problem": "Optimizer history crosses an unreliable motion boundary",
+    "keywords": [
+      "moment",
+      "optimizer",
+      "momentum",
+      "history",
+      "stale",
+      "state",
+      "warm",
+      "start",
+      "动量",
+      "优化器",
+      "历史状态",
+      "回退"
+    ],
+    "when": "A matching accepted predecessor exists and a local displacement is credible on the feature grid.",
+    "method": "Check lineage, optimizer convention and geometry. Exclude revealed and uncertain sites. Shift with no wrap and gate by update count, gradient direction and relative magnitude. Use fresh state on mismatch.",
+    "limits": "One integer shift cannot represent a split, first contact or a complex deformation. Abstain in those regions. Loading history alone gives no evidence of use.",
+    "check": "Record eligible and used sites, skipped updates, retries and time separately. Test opposed gradients, expired counts, off-grid samples and a zero trust mask.",
+    "callables": [
+      "docs.library.operators.tracking.seed_moments"
+    ],
+    "guide": "docs/library/operators/TRACKING.md",
+    "tests": "tests/test_tracking.py",
+    "scope": "offline",
+    "evidence": "Offline checks with proxy gradients. Earlier trials recorded both nonzero reuse without skipped updates and zero reuse during contact. No timing claim."
+  },
+  {
+    "id": "facade",
+    "problem": "Slanted rows break into disconnected strokes",
+    "keywords": [
+      "helicopter",
+      "facade",
+      "perspective",
+      "slanted",
+      "directional",
+      "strokes",
+      "直升机",
+      "透视",
+      "立面",
+      "斜线",
+      "方向"
+    ],
+    "when": "Short strokes share a known local slope on a feature grid and both sides have valid neighbors.",
+    "method": "Estimate vertical displacement per column on the current grid. Mask unrelated structures. Blend along the slope only at supported sites and preserve each feature vector norm.",
+    "limits": "A wrong slope mixes adjacent lines. Missing neighbors or near cancellation require fallback. Preserving vector length cannot guarantee legibility.",
+    "check": "Check protected sites and invalid donors. Compare line continuity, spacing and crossing details. Include zero vectors and opposed neighbors in regression tests.",
+    "callables": [
+      "docs.library.operators.tracking.steer_features"
+    ],
+    "guide": "docs/library/operators/TRACKING.md",
+    "tests": "tests/test_tracking.py",
+    "scope": "offline",
+    "evidence": "SceneLift helicopter AN169 recorded directional edits alongside another adjustment. Independent offline interpolation and norm checks do not isolate a visual benefit."
   }
 ]
