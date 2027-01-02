@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Visibility and detail** · [Protect instruments, bridge narrow occlusions and measure texture](WINDOWS.md) with [NumPy window operators](windows.py).
+
 **Border sampling** · [Handle borders, estimate profiles and measure robust residuals](SAMPLING.md) with [NumPy operators](sampling.py).
 
 **Spatial support** · [Choose reliable regions, extract smooth modes and locate local errors](SUPPORT.md) with [NumPy measurements](support.py).
