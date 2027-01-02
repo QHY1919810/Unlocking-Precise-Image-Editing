@@ -31,6 +31,9 @@ Try fewer terms or consult the [source library](../README.md).
 | Hand occlusion | [contact_masks](../operators/TRACKING.md) | Separate blocked sites from off-frame motion |
 | Stale optimizer state | [seed_moments](../operators/TRACKING.md) | Check trust and direction before reuse |
 | Broken perspective lines | [steer_features](../operators/TRACKING.md) | Check the slope and protected crossings |
+| Repeated edge enhancement | [drift_trust and shared_detail](../operators/GUIDANCE.md) | Inspect the component shared by two cues |
+| Lost mirrored emblem | [quad_grid](../operators/REGISTRATION.md) | Check orientation and native stroke spacing |
+| Ambiguous cavity | [edge_offsets](../operators/CAPS.md) | Separate near and far evidence from interior highlights |
 
 Read the trigger and limits before selecting a method. Define the intended
 change, the protected content, one expected failure and the fallback.

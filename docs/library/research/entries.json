@@ -293,5 +293,99 @@
     "tests": "tests/test_tracking.py",
     "scope": "offline",
     "evidence": "SceneLift helicopter AN169 recorded directional edits alongside another adjustment. Independent offline interpolation and norm checks do not isolate a visual benefit."
+  },
+  {
+    "id": "overlap",
+    "problem": "Two guidance signals reinforce the same edge",
+    "keywords": [
+      "helicopter",
+      "guidance",
+      "shared",
+      "detail",
+      "overlap",
+      "contrast",
+      "material",
+      "regression",
+      "直升机",
+      "引导",
+      "重复增强",
+      "轮廓",
+      "材质"
+    ],
+    "when": "Two aligned cues may contribute the same local contrast and a previous prediction is comparable.",
+    "method": "Compare like predictions on supported sites. Estimate the nonnegative component of the detail cue aligned with the guide. Inspect that component before deciding whether to subtract any of it.",
+    "limits": "A low drift score can occur when both predictions are wrong. A shared edge may be intentional. Withhold transfer when units or alignment differ.",
+    "check": "Check protected neighbors, weak or reversed guides and the first step without comparable history. Measure the coefficient and resulting change separately. Inspect the original edge at full size.",
+    "callables": [
+      "docs.library.operators.guidance.drift_trust",
+      "docs.library.operators.guidance.shared_detail"
+    ],
+    "guide": "docs/library/operators/GUIDANCE.md",
+    "tests": "tests/test_guidance.py",
+    "scope": "offline",
+    "evidence": "SceneLift helicopter AN175 recorded a zero correction followed by active corrections. Offline weighted least squares checks used feature proxies. No isolated quality gain."
+  },
+  {
+    "id": "mirror",
+    "problem": "A small reflected symbol loses its identity despite correct placement",
+    "keywords": [
+      "mirror",
+      "reflection",
+      "perspective",
+      "emblem",
+      "identity",
+      "small",
+      "mark",
+      "planar",
+      "反射",
+      "镜像",
+      "镜内",
+      "图案",
+      "透视",
+      "身份"
+    ],
+    "when": "A planar marking appears in a second view at a different scale and its corners can be identified.",
+    "method": "Match corners separately in both views. Map each to a common sampling grid and verify the winding against an asymmetric landmark. Check the actual reflected footprint at native resolution.",
+    "limits": "A correct reversal can still collapse small strokes. Rectification cannot restore missing detail. Reject ambiguous corners, nonplanar surfaces and occluded landmarks.",
+    "check": "Reverse the corner order and verify the expected flip. Compare spacing, gaps and neighboring marks at native scale. Check both views and the protected area independently.",
+    "callables": [
+      "docs.library.operators.registration.quad_grid"
+    ],
+    "guide": "docs/library/operators/REGISTRATION.md",
+    "tests": "tests/test_registration.py",
+    "scope": "offline",
+    "evidence": "Offline projective mapping checks. A rejected edit preserved order but lost the reflected emblem. This observation does not establish that the mapping was used in that edit."
+  },
+  {
+    "id": "cavity",
+    "problem": "A hollow surface still reads as a raised cap",
+    "keywords": [
+      "rim",
+      "cavity",
+      "concavity",
+      "refraction",
+      "far",
+      "edge",
+      "water",
+      "depth",
+      "occlusion",
+      "空腔",
+      "折射",
+      "凹面",
+      "远缘",
+      "近缘",
+      "液面"
+    ],
+    "when": "The visible topology changes and separate near and far boundary predictions are available.",
+    "method": "Project both boundaries in the current view. Search for their edges separately on visible columns. Compare the interior and former outline with the parent frame.",
+    "limits": "An internal reflection can dominate either search. Overlapping windows can select the same edge twice. Withhold the shape judgment when visibility or edge identity is uncertain.",
+    "check": "Report both detection counts and the share within the chosen distance and strength limits. Inspect the ends, interior contrast, occlusion order and continuity in playback.",
+    "callables": [
+      "docs.library.operators.caps.edge_offsets"
+    ],
+    "guide": "docs/library/operators/CAPS.md",
+    "tests": "tests/test_caps.py",
+    "scope": "offline",
+    "evidence": "Offline reproduction of near and far edge measurements. A rejected example had more near-edge support than the accepted revision but much less support on the far side. No fluid simulation or optical accuracy claim."
   }
 ]

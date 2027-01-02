@@ -40,11 +40,14 @@ class SharedResearchTests(unittest.TestCase):
                                 ("checked_refresh", "prefix"), ("断链", "drift"),
                                 ("contact arc", "impact"), ("飞机", "marking"),
                                 ("倒影 断带", "reflection"), ("hand occlusion", "visibility"),
-                                ("动量", "moment"), ("helicopter", "facade")):
+                                ("动量", "moment"), ("helicopter facade", "facade"),
+                                ("helicopter guidance", "overlap"), ("镜内 图案", "mirror"),
+                                ("空腔 远缘", "cavity")):
             with self.subTest(query=query):
                 self.assertEqual([c["id"] for c in search([query])], [expected])
         self.assertEqual(search(["texture"], entry_id="reveal"), [])
         self.assertEqual(search(entry_id="pre"), [])
+        self.assertTrue({"facade", "overlap"} <= {c["id"] for c in search(["helicopter"])})
 
     def test_scope(self):
         with patch.object(Path, "read_text", return_value='[{"scope":"hypothesis"}]'):

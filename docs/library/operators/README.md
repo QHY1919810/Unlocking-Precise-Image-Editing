@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Overlapping guidance** · [Prediction drift and shared detail](GUIDANCE.md) with [NumPy operators](guidance.py).
+
 **Exposed surfaces** · [Side strips and detail in curved bands](STRIPS.md) with [NumPy operators](strips.py).
 
 **Contact geometry** · [Projected caps and edge evidence](CAPS.md) with [NumPy operators](caps.py).
