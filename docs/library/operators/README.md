@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Warp geometry** · [Check folds, reduce a grid step, inspect visible taps and measure contour offsets](GEOMETRY.md) with [NumPy geometry functions](geometry.py).
+
 **Regional calibration** · [Select shared material, compare directed edges and balance flat tones](CALIBRATION.md) with [NumPy weights and gradients](calibration.py).
 
 **Signal checks** · [Compare periodic shifts, faded strokes and fine detail](SIGNALS.md) with [NumPy measurements](signals.py).
