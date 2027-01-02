@@ -1,0 +1,310 @@
+{
+ "name": "A",
+ "camera": "11",
+ "seed": 1216,
+ "cfg": 4.0,
+ "prompt": "ddf75b57f6dbbb5565bc4e9a106ecf3b8c466badd889e5b4e6a6678c5bb34852",
+ "noise": "bc9154424c85a9f917872353999a1d59ccf4c1a39404e6da5d0d116c849a0f15",
+ "model": "Qwen-Image-Edit-2511",
+ "weight": "FP8 linear / BF16",
+ "size": [
+  960,
+  720
+ ],
+ "cond": "a1d9b6de3544d1ddfc3743b2736659a3201269f4c62b038dfa39e2d5c998b54b",
+ "sigma": [
+  1.0,
+  0.9795975685119629,
+  0.9584962129592896,
+  0.9366592168807983,
+  0.9140476584434509,
+  0.890619158744812,
+  0.8663291931152344,
+  0.8411288261413574,
+  0.8149664402008057,
+  0.7877853512763977,
+  0.7595252394676208,
+  0.7301203608512878,
+  0.6994998455047607,
+  0.6675865650177002,
+  0.6342970728874207,
+  0.5995401740074158,
+  0.5632168650627136,
+  0.5252186059951782,
+  0.48542702198028564,
+  0.44371193647384644,
+  0.39993053674697876,
+  0.35392528772354126,
+  0.3055223822593689,
+  0.2545294165611267,
+  0.20073270797729492,
+  0.1438944935798645,
+  0.08374929428100586,
+  0.019999980926513672,
+  0.0
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "before": "bc9154424c85a9f917872353999a1d59ccf4c1a39404e6da5d0d116c849a0f15",
+   "pred": "2258d9674ec49b8d5079d65d509f114dafae5e668d481ba73ac144dcd723f726",
+   "sigma": 1.0,
+   "after": "008bc43c8423c977936c8f9a1791903c468c5a7a659124a144b92403025171e8",
+   "delta": 0.0,
+   "seconds": 10.95
+  },
+  {
+   "n": 2,
+   "before": "008bc43c8423c977936c8f9a1791903c468c5a7a659124a144b92403025171e8",
+   "pred": "ae718aaecc61251941ec687017527ce5c9830b95beba1ab2181bee185c41ecbd",
+   "sigma": 0.9795975685119629,
+   "after": "14ea2bf685705eeaff581a5d5ecbd48738cfe816de45dba5157046a5ae8f48e6",
+   "delta": 0.0,
+   "seconds": 7.782
+  },
+  {
+   "n": 3,
+   "before": "14ea2bf685705eeaff581a5d5ecbd48738cfe816de45dba5157046a5ae8f48e6",
+   "pred": "e25c82e04440147c12b08b36d1dafffa73320991501b2d2bb09d9e0f52177a34",
+   "sigma": 0.9584962129592896,
+   "after": "1783aec1e72b944078cd90767fd0e879fb326ec11f5bc08a2dc28ade18ae5d8f",
+   "delta": 0.0,
+   "seconds": 8.41
+  },
+  {
+   "n": 4,
+   "before": "1783aec1e72b944078cd90767fd0e879fb326ec11f5bc08a2dc28ade18ae5d8f",
+   "pred": "095bdfe2f0224f8d848dcd8bc7c245fd8c3c98793bd9860f622aabe79e9c1126",
+   "sigma": 0.9366592168807983,
+   "after": "802b8e97094fbadcbcec72c2590ec8864c6e0d68be5c4c97f00d7e2148bba1af",
+   "delta": 0.0,
+   "seconds": 6.862
+  },
+  {
+   "n": 5,
+   "before": "802b8e97094fbadcbcec72c2590ec8864c6e0d68be5c4c97f00d7e2148bba1af",
+   "pred": "7ac235a7b74802797748393080d834543a1ea76ed6498f983617cdfc40f39d45",
+   "sigma": 0.9140476584434509,
+   "after": "8e8fbd67cc369968fda2f55cd8d417c0be26f67c7de73df2bff26fe61e187296",
+   "delta": 0.0,
+   "seconds": 5.958
+  },
+  {
+   "n": 6,
+   "before": "8e8fbd67cc369968fda2f55cd8d417c0be26f67c7de73df2bff26fe61e187296",
+   "pred": "2f255da63ed3effff6a0c6b54285634253d1e8f184002b6c03382778301ae951",
+   "sigma": 0.890619158744812,
+   "after": "28250bb2a5c25d50605a3f951a00e7215cb2efca60c235c17f9f14b3c1f75f05",
+   "delta": 0.0,
+   "seconds": 8.218
+  },
+  {
+   "n": 7,
+   "before": "28250bb2a5c25d50605a3f951a00e7215cb2efca60c235c17f9f14b3c1f75f05",
+   "pred": "35325952f7d7e2af1dc90d673a9acc76d953f03f496a867419968b3de5c05ed5",
+   "sigma": 0.8663291931152344,
+   "after": "3790cc6bf1939bf775a6746c4e1f1ee386b100952db201051727df1366947d92",
+   "delta": 0.0,
+   "seconds": 5.971
+  },
+  {
+   "n": 8,
+   "before": "3790cc6bf1939bf775a6746c4e1f1ee386b100952db201051727df1366947d92",
+   "pred": "098cfe5d32d62d3bebe995ebc0bc397f2a58c564b94478c28eebd5ba8c60cc80",
+   "sigma": 0.8411288261413574,
+   "after": "3d3597a0b03485c08e46d0ed81c109d7e7b733e295311724263ba0e905e7d065",
+   "delta": 0.0,
+   "seconds": 5.903
+  },
+  {
+   "n": 9,
+   "before": "3d3597a0b03485c08e46d0ed81c109d7e7b733e295311724263ba0e905e7d065",
+   "pred": "071194d993349968533cf934e369c5368be57563cab4c98ec73fbff9088ab048",
+   "sigma": 0.8149664402008057,
+   "after": "92b664b416b6f84da15101998a64aa692e85d0a36f51959687b203001d78d322",
+   "delta": 0.0,
+   "seconds": 5.922
+  },
+  {
+   "n": 10,
+   "before": "92b664b416b6f84da15101998a64aa692e85d0a36f51959687b203001d78d322",
+   "pred": "35017aba72ee4b7c4f8df8250c16a0fbb5f7f947f08f218eaa615de5ecca3633",
+   "sigma": 0.7877853512763977,
+   "after": "db99916319e118835a2d24ecff068910a23da3e7d78c55268f1ea9ffd797919a",
+   "delta": 0.0,
+   "seconds": 5.382
+  },
+  {
+   "n": 11,
+   "before": "db99916319e118835a2d24ecff068910a23da3e7d78c55268f1ea9ffd797919a",
+   "pred": "f54df46e33c4073ee6fbe5e9f8d8a9666f4422c305f756d5d73a6b28022ab36a",
+   "sigma": 0.7595252394676208,
+   "after": "db06777d79e60a6401a9c2c13635603b39c0028cee7746939965ed3f28558128",
+   "delta": 0.0,
+   "seconds": 5.396
+  },
+  {
+   "n": 12,
+   "before": "db06777d79e60a6401a9c2c13635603b39c0028cee7746939965ed3f28558128",
+   "pred": "48dd57f3d5ec5c4cef99a5e3b40dc71d60c9f15025b1b6f1036a1d30ba4a4a59",
+   "sigma": 0.7301203608512878,
+   "after": "2b8c85f2cad9dc34216019ad3e0bc355e813530e8350710b90209f58afe8d524",
+   "delta": 0.0,
+   "seconds": 5.558
+  },
+  {
+   "n": 13,
+   "before": "2b8c85f2cad9dc34216019ad3e0bc355e813530e8350710b90209f58afe8d524",
+   "pred": "9e5fa492b6f575373df62d9b39398c648e1054cca0a08ca54f7672aff7670c7b",
+   "sigma": 0.6994998455047607,
+   "after": "b43fa8da4cd44173916c62deff76744baf9180c239a55d5254f3cf330f5b74f0",
+   "delta": 0.0,
+   "seconds": 5.352
+  },
+  {
+   "n": 14,
+   "before": "b43fa8da4cd44173916c62deff76744baf9180c239a55d5254f3cf330f5b74f0",
+   "pred": "6b72c8d544cfd35c835bab6b8a0ffb3b0d4fd0540aadb35aa2d7c6e8b6704648",
+   "sigma": 0.6675865650177002,
+   "after": "830c5cf3da0faeaabf9ead71f79576acc4d84b78549025bb88d3bb4c0ec0830a",
+   "delta": 0.0,
+   "seconds": 4.64
+  },
+  {
+   "n": 15,
+   "before": "830c5cf3da0faeaabf9ead71f79576acc4d84b78549025bb88d3bb4c0ec0830a",
+   "pred": "9fa80499c8b99ec0de435920daf82f2082b1a21d79f318354b9699a55f480e62",
+   "sigma": 0.6342970728874207,
+   "after": "e4b091fc64c6130f240db42a6f62d0d67ec771ebd8fa7809424c20a8b4dc259d",
+   "delta": 0.0,
+   "seconds": 5.258
+  },
+  {
+   "n": 16,
+   "before": "e4b091fc64c6130f240db42a6f62d0d67ec771ebd8fa7809424c20a8b4dc259d",
+   "pred": "435cc86c0c0fc76399f0a4467d92b2c37421d54b6ccdde6152e2f5705e3d4eb9",
+   "sigma": 0.5995401740074158,
+   "after": "f19f5dd62a5069398bf00ffd3253d74a89bfb8eab43ddd9396d5fdd7fa8dd2a6",
+   "delta": 0.0,
+   "seconds": 5.445
+  },
+  {
+   "n": 17,
+   "before": "f19f5dd62a5069398bf00ffd3253d74a89bfb8eab43ddd9396d5fdd7fa8dd2a6",
+   "pred": "e3181259a7014e1ae63e487e9cdbff260589298817309eff34b83699bae372b4",
+   "sigma": 0.5632168650627136,
+   "after": "ac789662906ccd25a479b9adddc2d97a218c1c1983dabe93a9fb33eb5fa11a06",
+   "delta": 0.0,
+   "seconds": 5.032
+  },
+  {
+   "n": 18,
+   "before": "ac789662906ccd25a479b9adddc2d97a218c1c1983dabe93a9fb33eb5fa11a06",
+   "pred": "1d133606350272d3b4fdeb35176f2471867850b6076bb90ff1195c32f868f0e7",
+   "sigma": 0.5252186059951782,
+   "after": "8ec5eb620134a6769770ff9742fb473631b6d0b49774cd9ed7435dd1d2add489",
+   "delta": 0.0,
+   "seconds": 5.304
+  },
+  {
+   "n": 19,
+   "before": "8ec5eb620134a6769770ff9742fb473631b6d0b49774cd9ed7435dd1d2add489",
+   "pred": "f1400f46825c32b84fae9afb6c52ee85669a608fe4ceca4b530daf7c5badb45f",
+   "sigma": 0.48542702198028564,
+   "after": "3b343a58a8641ec517bb973584e58bfbb29716ff09b520a8c3bfb09d94950ece",
+   "delta": 0.0,
+   "seconds": 5.044
+  },
+  {
+   "n": 20,
+   "before": "3b343a58a8641ec517bb973584e58bfbb29716ff09b520a8c3bfb09d94950ece",
+   "pred": "9eb75c14b62388fe873154486c5ac3eef60f8e8892e19d58ef159d1732792c4b",
+   "sigma": 0.44371193647384644,
+   "after": "70f7c402befc0ca7980e68f88fbcfa476061ea9a84281a23141c3b500a8b5228",
+   "delta": 0.0,
+   "seconds": 5.311
+  },
+  {
+   "n": 21,
+   "before": "70f7c402befc0ca7980e68f88fbcfa476061ea9a84281a23141c3b500a8b5228",
+   "pred": "48fcddee800f6e0bcbe8ef9ca2e63292043538fdc716bcaf0438d3aa802ad11b",
+   "sigma": 0.39993053674697876,
+   "after": "bf07aa3c49607cc93e8acd436bca1f0e1e6dfbf028f84bd1914725857fe30258",
+   "delta": 0.0,
+   "seconds": 5.07
+  },
+  {
+   "n": 22,
+   "before": "bf07aa3c49607cc93e8acd436bca1f0e1e6dfbf028f84bd1914725857fe30258",
+   "pred": "84cacb35c024fd892c616a664dbaa9469c37d606b74ac34a60e1a05278ce6c95",
+   "sigma": 0.35392528772354126,
+   "historical_step22_match": true,
+   "after": "5093fc17b1442eb94024f41f6fe148fc8742bc341b0728f5cd34842c509ab7f1",
+   "delta": 0.0,
+   "seconds": 5.328
+  },
+  {
+   "n": 23,
+   "before": "5093fc17b1442eb94024f41f6fe148fc8742bc341b0728f5cd34842c509ab7f1",
+   "pred": "66e2b4850d6d618aa4d6cdf9b87bfe6d5d66c7674f123879c42e6ae298cf700a",
+   "sigma": 0.3055223822593689,
+   "after": "dda4f9fe4ec8ac96cec3c678d8120f1eb6062309e20a3ef1a7ec9017ddce02e2",
+   "delta": 0.0,
+   "seconds": 5.063
+  },
+  {
+   "n": 24,
+   "before": "dda4f9fe4ec8ac96cec3c678d8120f1eb6062309e20a3ef1a7ec9017ddce02e2",
+   "pred": "85b9a82d3736e1a88fc1140e24aa06f8e15c0c343c8892bdd160adafeb7d7db0",
+   "sigma": 0.2545294165611267,
+   "after": "e4f94674fa148767c59d6477810de3223b648cbd0def7e296187e5fa1b81114a",
+   "delta": 0.0,
+   "seconds": 4.983
+  },
+  {
+   "n": 25,
+   "before": "e4f94674fa148767c59d6477810de3223b648cbd0def7e296187e5fa1b81114a",
+   "pred": "58c5bea282ac80771499118aa5fa221118d3fc0e82420835a7e4bd1b10df158f",
+   "sigma": 0.20073270797729492,
+   "after": "953216964a6f2812530d7f6bf61bedc5e8210e01d1acc9eb1972c2ba057a4a9a",
+   "delta": 0.0,
+   "seconds": 4.763
+  },
+  {
+   "n": 26,
+   "before": "953216964a6f2812530d7f6bf61bedc5e8210e01d1acc9eb1972c2ba057a4a9a",
+   "pred": "0a150de7c90ca8fd51fee0e3b0c7ca3f675a01d1b1e57203338a12d99e978cce",
+   "sigma": 0.1438944935798645,
+   "after": "9ef4c0ec6b35978e3520e4596f09428b7ea286227fc290bc05e98679fca893ba",
+   "delta": 0.0,
+   "seconds": 5.414
+  },
+  {
+   "n": 27,
+   "before": "9ef4c0ec6b35978e3520e4596f09428b7ea286227fc290bc05e98679fca893ba",
+   "pred": "40d501256257dc9301196774ee93042157695b578018fcc77090df2b4f78bc4f",
+   "sigma": 0.08374929428100586,
+   "after": "30f5c8a5d3a47df564e21d7e720e84454ce96ae4d7796c0671d40da4b566a68d",
+   "delta": 0.0,
+   "seconds": 5.375
+  },
+  {
+   "n": 28,
+   "before": "30f5c8a5d3a47df564e21d7e720e84454ce96ae4d7796c0671d40da4b566a68d",
+   "pred": "e1a87202b8c1dcd200cdad5c73d7d8136198b1f76edfcc2a4862e16195d1c580",
+   "sigma": 0.019999980926513672,
+   "after": "e1a87202b8c1dcd200cdad5c73d7d8136198b1f76edfcc2a4862e16195d1c580",
+   "delta": 0.0,
+   "seconds": 5.039
+  }
+ ],
+ "gpu": "NVIDIA RTX A6000",
+ "start": 1,
+ "first": "bc9154424c85a9f917872353999a1d59ccf4c1a39404e6da5d0d116c849a0f15",
+ "maxdiff": 0,
+ "mae": 0.0,
+ "load_s": 19.948,
+ "run_s": 166.051,
+ "peak_GiB": 7.993,
+ "sha256": "243b4e69223ba318a7920770e2698efbbdab1e14e10a72b41e7727e774b7cd80"
+}
