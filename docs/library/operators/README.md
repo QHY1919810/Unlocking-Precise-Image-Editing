@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Localized corrections** · [Control spill, anchor a bias estimate, feather a polygon and check motion](LOCALIZATION.md) with [NumPy operators](localization.py).
+
 **Relighting checks** · [Move a color transition, suppress a line cast and check detail at multiple scales](RELIGHTING.md) with [NumPy operators](relighting.py).
 
 **Aircraft lighting and alignment** · [Calibrate haze, align shifted predictions, isolate line detail and project rings](AIRCRAFT.md) with [NumPy operators](aircraft.py).
