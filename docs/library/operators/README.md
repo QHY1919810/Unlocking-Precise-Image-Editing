@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Local residuals** · [Reduce contour errors, remove a sampled cast or inspect new detail](RESIDUALS.md) with [three NumPy functions](residuals.py) from the park, wave and station experiments.
+
 **Local frequency bands** · [Compare detail across similar regions or recover aligned strokes](BANDS.md) using [two NumPy corrections](bands.py) from the chess and Kowloon experiments.
 
 **Local alignment and surfaces** · [Align detail, match material statistics and adjust contact tone](APPEARANCE.md) with [three NumPy operators](appearance.py) from the concert and studio experiments.
