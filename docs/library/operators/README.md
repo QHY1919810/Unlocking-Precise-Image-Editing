@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Color calibration** · [Measure color mixtures, map feature changes and separate tint from brightness](CHROMATIC.md) with [NumPy color operators](chromatic.py).
+
 **Panel and tile boundaries** · [Rotate a display, sample stripes and check tile seams](BOUNDARIES.md) with [NumPy maps and diagnostics](boundaries.py).
 
 **Fine structure** · [Control local contrast, sample thin features and measure detail loss](STRUCTURE.md) with [NumPy feature operators](structure.py).
