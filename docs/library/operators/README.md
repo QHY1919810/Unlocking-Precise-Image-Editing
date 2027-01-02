@@ -6,6 +6,8 @@ Search the development experiments by the error you see. For example, a shop pri
 
 ## Choose a starting point
 
+**Moving edges** · [Stroke protection, directional falloff and revealed detail](REVEAL.md) with [NumPy operators](reveal.py).
+
 **Local recomputation** · [Context windows, boundary checks and detail peaks](NEIGHBORHOODS.md) with [NumPy operators](neighborhoods.py).
 
 **Motion and visibility** · [Contact masks, optimizer history and direction-aware features](TRACKING.md) with [NumPy operators](tracking.py).
